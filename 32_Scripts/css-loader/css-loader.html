@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de loaders CSS — Spinners, barres et écrans de chargement</title>
+    <meta name="description" content="Créez des indicateurs de chargement, barres de progression et points animés en CSS pur. Choisissez un style, personnalisez les couleurs et la vitesse, puis copiez le CSS et le HTML en un clic. Sans JavaScript.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="css-loader.html">
+  <link rel="alternate" hreflang="x-default" href="css-loader.html">
+  <link rel="alternate" hreflang="en" href="css-loader.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/css-loader">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/css-loader">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/css-loader">
+                                                    <meta property="og:title" content="Générateur de loaders CSS — Spinners, barres et écrans de chargement">
+    <meta property="og:description" content="Créez des indicateurs de chargement, barres de progression et points animés en CSS pur. Personnalisez les couleurs et la vitesse, puis copiez le CSS et le HTML en un clic. Sans JavaScript.">
+    <meta property="og:image" content="https://csstools.io/MetaImage.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csstools.io/css-loader">
+    <meta property="og:site_name" content="CSSTools.io">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Générateur de loaders CSS — Spinners, barres et écrans de chargement">
+    <meta name="twitter:description" content="Créez des indicateurs de chargement, barres de progression et points animés en CSS pur. Personnalisez les couleurs et la vitesse, puis copiez le CSS et le HTML en un clic. Sans JavaScript.">
+    <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+    <meta name="keywords" content="css loader generator, css spinner, css loading animation, pure css loader, css spinner generator">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="fonts.css" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CSS Loader Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Generate pure CSS loaders, spinners and loading animations with live preview and instant code copy.",
+      "url": "https://csstools.io/css-loader"
+    }
+    </script>
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d;
+        --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0;
+        --font: "Syne", sans-serif; --mono: "DM Mono", monospace;
+      }
+      :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+      :root.light header { background: rgba(255,255,255,0.88); }
+      .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; flex-shrink: 0; margin-left: 8px; }
+      .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+      .theme-toggle .icon-sun { display: none; }
+      .theme-toggle .icon-moon { display: block; }
+      :root.light .theme-toggle .icon-sun { display: block; }
+      :root.light .theme-toggle .icon-moon { display: none; }
+      body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; }
+      .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; transition: top 0.2s; }
+      .skip-link:focus { top: 0; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+      .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      nav { display: flex; gap: 6px; }
+      .nav-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.18s; letter-spacing: 0.04em; font-family: var(--font); }
+      .nav-link:hover { color: var(--text); border-color: var(--accent); }
+      .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+      main { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: calc(100vh - 70px); }
+      .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
+      .section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+      .loader-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .loader-thumb { background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 14px 8px; cursor: pointer; transition: all 0.18s; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .loader-thumb:hover { border-color: var(--accent); }
+      .loader-thumb.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+      .loader-thumb-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+      .loader-thumb.active .loader-thumb-label { color: var(--accent); }
+      .control-group { display: flex; flex-direction: column; gap: 12px; }
+      .control-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .control-name { font-size: 0.75rem; font-weight: 600; color: var(--muted); min-width: 52px; }
+      .control-val { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); min-width: 40px; text-align: right; }
+      input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 4px; background: var(--border); outline: none; cursor: pointer; }
+      input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 2px solid #fff; cursor: pointer; }
+      input[type="color"] { width: 36px; height: 28px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; padding: 2px; background: var(--surface2); }
+      .color-row { display: flex; align-items: center; gap: 10px; }
+      .color-hex { font-family: var(--mono); font-size: 0.8rem; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; width: 90px; outline: none; }
+      .preview-panel { display: flex; flex-direction: column; }
+      .preview-box { flex: 1; min-height: 280px; display: flex; align-items: center; justify-content: center; background: var(--bg); border-bottom: 1px solid var(--border); }
+      .preview-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+      .code-section { background: var(--surface); border-top: 1px solid var(--border); padding: 20px 24px; }
+      .code-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .code-tabs { display: flex; gap: 4px; }
+      .code-tab { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.7rem; font-weight: 700; padding: 5px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+      .code-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+      .copy-btn { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 7px 16px; border-radius: 8px; cursor: pointer; transition: opacity 0.15s; letter-spacing: 0.04em; }
+      .copy-btn:hover { opacity: 0.88; }
+      .code-block { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; font-family: var(--mono); font-size: 0.8rem; color: #a8b8ff; white-space: pre; overflow-x: auto; min-height: 80px; line-height: 1.7; }
+      .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 32px; }
+      .info-inner { max-width: 760px; }
+      .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+      .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; color: var(--text); }
+      .info-inner p { font-size: 0.86rem; color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+      .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+      .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .info-inner ol, .info-inner ul { padding-left: 1.4em; }
+      .info-inner li { font-size: 0.86rem; color: var(--muted); line-height: 1.8; margin-bottom: 6px; }
+      pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; line-height: 1.7; }
+      .faq-list { max-width: 760px; margin: 8px 0 24px; }
+      .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+      .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; transition: transform 0.2s; }
+      .faq-item[open] summary::after { content: '−'; }
+      .faq-item summary:hover { color: var(--accent); }
+      .faq-body { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+      .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+      .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+      .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .last-updated-badge { text-align: center; padding: 10px; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); }
+      footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; }
+      .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+      .f-logo { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+      .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+      .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+      .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+      .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+      .footer-links a:hover { opacity: 1; }
+      .tool-icon { font-size: 0.8rem; }
+      .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+      .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+      .footer-legal { display: flex; gap: 16px; }
+      .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+      .footer-legal a:hover { color: var(--text); }
+
+      /* Mini loader previews in thumbs */
+      .mini-loader { display: flex; align-items: center; justify-content: center; height: 32px; }
+      @keyframes ml-spin { to { transform: rotate(360deg); } }
+      @keyframes ml-pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(0.5);opacity:0.4} }
+      @keyframes ml-bounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+      @keyframes ml-bar { 0%,80%,100%{transform:scaleY(0.4)} 40%{transform:scaleY(1)} }
+      @keyframes ml-dots { 0%,80%,100%{opacity:0.2;transform:scale(0.7)} 40%{opacity:1;transform:scale(1)} }
+      @keyframes ml-ring { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+      @keyframes ml-dual { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+      @keyframes ml-ripple { 0%{transform:scale(0);opacity:1} 100%{transform:scale(1);opacity:0} }
+      @keyframes ml-flip { 0%{transform:perspective(120px) rotateX(0)} 50%{transform:perspective(120px) rotateX(-180deg)} 100%{transform:perspective(120px) rotateX(-180deg) rotateY(-180deg)} }
+      @keyframes ml-chase { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+      @keyframes ml-wave { 0%,40%,100%{transform:scaleY(0.4)} 20%{transform:scaleY(1)} }
+      @keyframes ml-fade { 0%,39%,100%{opacity:0} 40%{opacity:1} }
+
+      /* Sidebar nav */
+      :root { --sb-w: 240px; }
+      #navSidebar { position: fixed; top: 0; left: 0; height: 100vh; width: var(--sb-w); background: var(--surface); border-right: 1px solid var(--border); z-index: 200; display: flex; flex-direction: column; transform: translateX(calc(-1 * var(--sb-w))); transition: transform 0.28s cubic-bezier(.4,0,.2,1); overflow: hidden; }
+      #sbTab { position: fixed; top: 16px; right: 16px; z-index: 201; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; width: 44px; height: 44px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; transition: background .15s, border-color .15s, box-shadow .15s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+      #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+      #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+      body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+      body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .hb { display: block; width: 8px; height: 1.5px; background: currentColor; border-radius: 2px; }
+      .sb-head { padding: 18px 16px 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+      .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sb-body { flex: 1; overflow-y: auto; padding: 8px 0; }
+      .sb-section-label { font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+      .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+      .sb-link:hover { color: var(--text); background: var(--surface2); }
+      .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+      .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+      .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+      .sb-link:hover .sb-icon { background: var(--border); }
+      .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+      .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+      .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+      .sb-theme-btn:hover { border-color: var(--accent); }
+      .sb-theme-btn .icon-sun { display: none; }
+      .sb-theme-btn .icon-moon { display: inline; }
+      :root.light .sb-theme-btn .icon-sun { display: inline; }
+      :root.light .sb-theme-btn .icon-moon { display: none; }
+      #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+      #sbOverlay.visible { display: block; }
+      #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+      :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+      .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      .sbtb-right { display: flex; gap: 8px; align-items: center; }
+      .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+      .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+      body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+      body.sb-open { padding-left: var(--sb-w); }
+      @media (max-width: 768px) {
+        body, body.sb-open { padding-left: 0 !important; }
+        #sbTopBar { display: flex; }
+        #sbTab { display: none; }
+        #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+        body.sb-open #navSidebar { transform: translateX(0) !important; }
+        main { grid-template-columns: 1fr; }
+        .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 340px; }
+        .info-section { padding: 36px 16px; }
+        .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      }
+    </style>
+  
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+  <body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="css-loader.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/css-loader" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/css-loader" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/css-loader" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <aside class="sidebar" aria-label="Réglages du loader">
+      <div>
+        <h1 class="section-label" style="font-size:0.8rem;color:var(--text); margin-top: 0;">Générateur de loaders CSS</h1>
+        <div class="section-label">Choisissez un style</div>
+        <div class="loader-grid" id="loaderGrid"></div>
+      </div>
+      <div>
+        <div class="section-label">Personnaliser</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">Couleur</span>
+            <div class="color-row">
+              <input type="color" id="colorPicker" value="#7c6fff" oninput="updateColor(this.value)">
+              <input class="color-hex" type="text" id="colorHex" value="#7c6fff" maxlength="7" oninput="updateColorHex(this.value)">
+            </div>
+          </div>
+          <div class="control-row">
+            <span class="control-name">Taille</span> <input type="range" min="24" max="80" value="48" id="sizeSlider" oninput="updateSize(this.value)"> <span class="control-val" id="sizeVal">48px</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">Vitesse</span> <input type="range" min="4" max="20" value="8" id="speedSlider" oninput="updateSpeed(this.value)"> <span class="control-val" id="speedVal">0.8s</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">Épaisseur</span> <input type="range" min="2" max="10" value="4" id="thickSlider" oninput="updateThick(this.value)"> <span class="control-val" id="thickVal">4px</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="preview-panel">
+      <div class="preview-box" id="previewBox" style="flex-direction:column;gap:16px;">
+        <div id="liveLoader"></div>
+        <div class="preview-label" id="previewLabel">Spinner</div>
+      </div>
+      <div class="code-section">
+        <div class="code-header">
+          <div class="code-tabs">
+            <button class="code-tab active" id="tabHTML" onclick="setTab('html')">HTML</button>
+            <button class="code-tab" id="tabCSS" onclick="setTab('css')">CSS</button>
+            <button class="code-tab" id="tabAll" onclick="setTab('all')">HTML + CSS</button>
+          </div>
+          <span style="display:inline-flex;gap:8px;align-items:center;"><button class="copy-btn" onclick="copyCode()">Copier le code</button> <a href="../html-viewer/html-viewer.html" class="copy-btn" id="viewerBtn" onclick="return openInViewer(event)" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);text-decoration:none;display:inline-flex;align-items:center;" title="Ouvrir ce CSS dans une page de test en direct">&#9654; Tester dans le visualiseur HTML</a></span>
+        </div>
+        <div class="code-block" id="codeBlock"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var state = { type: 'spinner', color: '#7c6fff', size: 48, speed: 0.8, thick: 4, tab: 'html' };
+
+    var loaders = [
+      { id: 'spinner',   label: 'Indicateur rotatif',    mini: '<div style="width:24px;height:24px;border:3px solid rgba(124,111,255,0.2);border-top-color:#7c6fff;border-radius:50%;animation:ml-spin 0.8s linear infinite"></div>' },
+      { id: 'ring',      label: 'Anneau',       mini: '<div style="width:24px;height:24px;border:3px solid transparent;border-top-color:#7c6fff;border-bottom-color:#7c6fff;border-radius:50%;animation:ml-spin 0.9s linear infinite"></div>' },
+      { id: 'dots',      label: 'Points',       mini: '<div style="display:flex;gap:4px">' + [0,1,2].map(i=>`<div style="width:7px;height:7px;border-radius:50%;background:#7c6fff;animation:ml-bounce 1.2s ${i*0.16}s ease-in-out infinite both"></div>`).join('') + '</div>' },
+      { id: 'bars',      label: 'Barres',       mini: '<div style="display:flex;gap:3px;align-items:center">' + [0,1,2,3].map(i=>`<div style="width:4px;height:18px;background:#7c6fff;border-radius:2px;animation:ml-bar 1.2s ${i*0.1}s ease-in-out infinite"></div>`).join('') + '</div>' },
+      { id: 'pulse',     label: 'Pulsation',      mini: '<div style="width:22px;height:22px;border-radius:50%;background:#7c6fff;animation:ml-pulse 1s ease-in-out infinite"></div>' },
+      { id: 'ripple',    label: 'Ondulation',     mini: '<div style="position:relative;width:24px;height:24px"><div style="position:absolute;inset:0;border-radius:50%;border:2px solid #7c6fff;animation:ml-ripple 1s ease-out infinite"></div><div style="position:absolute;inset:0;border-radius:50%;border:2px solid #7c6fff;animation:ml-ripple 1s 0.4s ease-out infinite"></div></div>' },
+      { id: 'dual',      label: 'Double anneau',  mini: '<div style="width:22px;height:22px;border:3px solid rgba(124,111,255,0.3);border-top-color:#7c6fff;border-bottom-color:#ff6fb0;border-radius:50%;animation:ml-spin 0.8s linear infinite"></div>' },
+      { id: 'flip',      label: 'Retournement',       mini: '<div style="width:20px;height:20px;background:#7c6fff;border-radius:3px;animation:ml-flip 1.2s ease-in-out infinite"></div>' },
+      { id: 'wave',      label: 'Vague',       mini: '<div style="display:flex;gap:3px;align-items:center">' + [0,1,2,3,4].map(i=>`<div style="width:3px;height:16px;background:#7c6fff;border-radius:2px;animation:ml-wave 1.2s ${i*0.1}s ease-in-out infinite"></div>`).join('') + '</div>' },
+      { id: 'fadeCircle',label: 'Fondu',       mini: '<div style="position:relative;width:24px;height:24px">' + Array.from({length:8},(_,i)=>`<div style="position:absolute;width:3px;height:8px;background:#7c6fff;border-radius:2px;top:0;left:50%;transform-origin:50% 12px;transform:rotate(${i*45}deg);animation:ml-fade 0.8s ${i*0.1}s linear infinite"></div>`).join('') + '</div>' },
+      { id: 'squares',   label: 'Carrés',    mini: '<div style="display:grid;grid-template-columns:1fr 1fr;gap:3px">' + [0,1,2,3].map(i=>`<div style="width:10px;height:10px;background:#7c6fff;animation:ml-pulse 1s ${i*0.2}s ease-in-out infinite"></div>`).join('') + '</div>' },
+      { id: 'gradient',  label: 'Dégradé',   mini: '<div style="width:22px;height:22px;border-radius:50%;background:conic-gradient(#7c6fff,#ff6fb0,transparent);animation:ml-spin 0.8s linear infinite"></div>' },
+    ];
+
+    function renderGrid() {
+      var g = document.getElementById('loaderGrid');
+      g.innerHTML = loaders.map(function(l) {
+        return '<button class="loader-thumb' + (state.type === l.id ? ' active' : '') + '" onclick="selectType(\'' + l.id + '\')" aria-label="Select ' + l.label + ' loader">' +
+          '<div class="mini-loader">' + l.mini + '</div>' +
+          '<div class="loader-thumb-label">' + l.label + '</div>' +
+          '</button>';
+      }).join('');
+    }
+
+    function selectType(t) { state.type = t; renderGrid(); renderLoader(); updateCode(); }
+    function updateColor(v) { state.color = v; document.getElementById('colorHex').value = v; renderLoader(); updateCode(); }
+    function updateColorHex(v) { if (/^#[0-9a-fA-F]{6}$/.test(v)) { state.color = v; document.getElementById('colorPicker').value = v; renderLoader(); updateCode(); } }
+    function updateSize(v) { state.size = parseInt(v); document.getElementById('sizeVal').textContent = v + 'px'; renderLoader(); updateCode(); }
+    function updateSpeed(v) { state.speed = (parseInt(v) / 10).toFixed(1); document.getElementById('speedVal').textContent = state.speed + 's'; renderLoader(); updateCode(); }
+    function updateThick(v) { state.thick = parseInt(v); document.getElementById('thickVal').textContent = v + 'px'; renderLoader(); updateCode(); }
+
+    function getLoaderHTML() {
+      var c = state.color, s = state.size, sp = state.speed, t = state.thick;
+      var r = (c + '33');
+      switch(state.type) {
+        case 'spinner': return { html: '<div class="css-loader"></div>', css: '.css-loader {\n  width: ' + s + 'px;\n  height: ' + s + 'px;\n  border: ' + t + 'px solid ' + r + ';\n  border-top-color: ' + c + ';\n  border-radius: 50%;\n  animation: spin ' + sp + 's linear infinite;\n}\n@keyframes spin {\n  to { transform: rotate(360deg); }\n}' };
+        case 'ring': return { html: '<div class="css-loader"></div>', css: '.css-loader {\n  width: ' + s + 'px;\n  height: ' + s + 'px;\n  border: ' + t + 'px solid transparent;\n  border-top-color: ' + c + ';\n  border-bottom-color: ' + c + ';\n  border-radius: 50%;\n  animation: spin ' + sp + 's linear infinite;\n}\n@keyframes spin {\n  to { transform: rotate(360deg); }\n}' };
+        case 'dots': return { html: '<div class="css-loader"><div></div><div></div><div></div></div>', css: '.css-loader {\n  display: flex;\n  gap: ' + Math.round(s * 0.18) + 'px;\n  align-items: center;\n}\n.css-loader div {\n  width: ' + Math.round(s * 0.28) + 'px;\n  height: ' + Math.round(s * 0.28) + 'px;\n  border-radius: 50%;\n  background: ' + c + ';\n  animation: bounce 1.2s ease-in-out infinite both;\n}\n.css-loader div:nth-child(1) { animation-delay: -0.32s; }\n.css-loader div:nth-child(2) { animation-delay: -0.16s; }\n@keyframes bounce {\n  0%, 80%, 100% { transform: scale(0); }\n  40% { transform: scale(1); }\n}' };
+        case 'bars': return { html: '<div class="css-loader"><div></div><div></div><div></div><div></div></div>', css: '.css-loader {\n  display: flex;\n  gap: ' + Math.round(s * 0.1) + 'px;\n  align-items: center;\n  height: ' + s + 'px;\n}\n.css-loader div {\n  width: ' + Math.round(s * 0.14) + 'px;\n  height: 100%;\n  background: ' + c + ';\n  border-radius: 2px;\n  animation: bars 1.2s ease-in-out infinite;\n}\n.css-loader div:nth-child(1) { animation-delay: -0.3s; }\n.css-loader div:nth-child(2) { animation-delay: -0.2s; }\n.css-loader div:nth-child(3) { animation-delay: -0.1s; }\n@keyframes bars {\n  0%, 80%, 100% { transform: scaleY(0.4); }\n  40% { transform: scaleY(1); }\n}' };
+        case 'pulse': return { html: '<div class="css-loader"></div>', css: '.css-loader {\n  width: ' + s + 'px;\n  height: ' + s + 'px;\n  border-radius: 50%;\n  background: ' + c + ';\n  animation: pulse ' + sp + 's ease-in-out infinite;\n}\n@keyframes pulse {\n  0%, 100% { transform: scale(1); opacity: 1; }\n  50% { transform: scale(0.5); opacity: 0.4; }\n}' };
+        case 'ripple': return { html: '<div class="css-loader"><div></div><div></div></div>', css: '.css-loader {\n  position: relative;\n  width: ' + s + 'px;\n  height: ' + s + 'px;\n}\n.css-loader div {\n  position: absolute;\n  inset: 0;\n  border-radius: 50%;\n  border: ' + t + 'px solid ' + c + ';\n  animation: ripple ' + sp + 's ease-out infinite;\n}\n.css-loader div:nth-child(2) { animation-delay: ' + (parseFloat(sp) * 0.5).toFixed(1) + 's; }\n@keyframes ripple {\n  0% { transform: scale(0); opacity: 1; }\n  100% { transform: scale(1); opacity: 0; }\n}' };
+        case 'dual': return { html: '<div class="css-loader"></div>', css: '.css-loader {\n  width: ' + s + 'px;\n  height: ' + s + 'px;\n  border: ' + t + 'px solid rgba(124,111,255,0.2);\n  border-top-color: ' + c + ';\n  border-bottom-color: #ff6fb0;\n  border-radius: 50%;\n  animation: spin ' + sp + 's linear infinite;\n}\n@keyframes spin {\n  to { transform: rotate(360deg); }\n}' };
+        case 'flip': return { html: '<div class="css-loader"></div>', css: '.css-loader {\n  width: ' + s + 'px;\n  height: ' + s + 'px;\n  background: ' + c + ';\n  border-radius: 4px;\n  animation: flip ' + (parseFloat(sp)*1.5).toFixed(1) + 's ease-in-out infinite;\n}\n@keyframes flip {\n  0% { transform: perspective(120px) rotateX(0deg) rotateY(0deg); }\n  50% { transform: perspective(120px) rotateX(-180deg) rotateY(0deg); }\n  100% { transform: perspective(120px) rotateX(-180deg) rotateY(-180deg); }\n}' };
+        case 'wave': return { html: '<div class="css-loader"><div></div><div></div><div></div><div></div><div></div></div>', css: '.css-loader {\n  display: flex;\n  gap: ' + Math.round(s*0.08) + 'px;\n  align-items: center;\n  height: ' + s + 'px;\n}\n.css-loader div {\n  width: ' + Math.round(s*0.1) + 'px;\n  height: ' + Math.round(s*0.7) + 'px;\n  background: ' + c + ';\n  border-radius: 2px;\n  animation: wave 1.2s ease-in-out infinite;\n}\n.css-loader div:nth-child(1){animation-delay:-1.2s}\n.css-loader div:nth-child(2){animation-delay:-1.1s}\n.css-loader div:nth-child(3){animation-delay:-1.0s}\n.css-loader div:nth-child(4){animation-delay:-0.9s}\n.css-loader div:nth-child(5){animation-delay:-0.8s}\n@keyframes wave {\n  0%, 40%, 100% { transform: scaleY(0.4); }\n  20% { transform: scaleY(1); }\n}' };
+        case 'fadeCircle': return { html: '<div class="css-loader">' + Array.from({length:8},(_,i)=>'<div></div>').join('') + '</div>', css: '.css-loader {\n  position: relative;\n  width: ' + s + 'px;\n  height: ' + s + 'px;\n}\n.css-loader div {\n  position: absolute;\n  width: ' + Math.round(s*0.1) + 'px;\n  height: ' + Math.round(s*0.28) + 'px;\n  background: ' + c + ';\n  border-radius: 2px;\n  top: 0;\n  left: 50%;\n  transform-origin: 50% ' + Math.round(s/2) + 'px;\n  animation: fade ' + sp + 's linear infinite;\n}\n.css-loader div:nth-child(1){transform:rotate(0deg);animation-delay:0s}\n.css-loader div:nth-child(2){transform:rotate(45deg);animation-delay:0.1s}\n.css-loader div:nth-child(3){transform:rotate(90deg);animation-delay:0.2s}\n.css-loader div:nth-child(4){transform:rotate(135deg);animation-delay:0.3s}\n.css-loader div:nth-child(5){transform:rotate(180deg);animation-delay:0.4s}\n.css-loader div:nth-child(6){transform:rotate(225deg);animation-delay:0.5s}\n.css-loader div:nth-child(7){transform:rotate(270deg);animation-delay:0.6s}\n.css-loader div:nth-child(8){transform:rotate(315deg);animation-delay:0.7s}\n@keyframes fade {\n  0%, 39%, 100% { opacity: 0.15; }\n  40% { opacity: 1; }\n}' };
+        case 'squares': return { html: '<div class="css-loader"><div></div><div></div><div></div><div></div></div>', css: '.css-loader {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: ' + Math.round(s*0.08) + 'px;\n  width: ' + s + 'px;\n  height: ' + s + 'px;\n}\n.css-loader div {\n  background: ' + c + ';\n  border-radius: 3px;\n  animation: pulse 1s ease-in-out infinite;\n}\n.css-loader div:nth-child(1){animation-delay:0s}\n.css-loader div:nth-child(2){animation-delay:0.2s}\n.css-loader div:nth-child(3){animation-delay:0.4s}\n.css-loader div:nth-child(4){animation-delay:0.6s}\n@keyframes pulse {\n  0%, 100% { opacity: 1; transform: scale(1); }\n  50% { opacity: 0.4; transform: scale(0.7); }\n}' };
+        case 'gradient': return { html: '<div class="css-loader"></div>', css: '.css-loader {\n  width: ' + s + 'px;\n  height: ' + s + 'px;\n  border-radius: 50%;\n  background: conic-gradient(' + c + ', #ff6fb0, transparent);\n  animation: spin ' + sp + 's linear infinite;\n}\n@keyframes spin {\n  to { transform: rotate(360deg); }\n}' };
+        default: return { html: '<div class="css-loader"></div>', css: '.css-loader {}' };
+      }
+    }
+
+    function renderLoader() {
+      var box = document.getElementById('liveLoader');
+      var data = getLoaderHTML();
+      // inject keyframes + live style
+      var styleEl = document.getElementById('liveStyle');
+      if (!styleEl) { styleEl = document.createElement('style'); styleEl.id = 'liveStyle'; document.head.appendChild(styleEl); }
+      styleEl.textContent = data.css.replace(/\.css-loader/g, '#liveLoader > *:first-child, #liveLoader');
+      box.innerHTML = data.html;
+      var label = loaders.find(function(l){return l.id===state.type;});
+      document.getElementById('previewLabel').textContent = label ? label.label : '';
+    }
+
+    function setTab(t) {
+      state.tab = t;
+      var tabMap = { html: 'tabHTML', css: 'tabCSS', all: 'tabAll' };
+      ['html','css','all'].forEach(function(id) {
+        var el = document.getElementById(tabMap[id]);
+        if (el) el.classList.toggle('active', id === t);
+      });
+      updateCode();
+    }
+
+    function updateCode() {
+      var data = getLoaderHTML();
+      var out = '';
+      if (state.tab === 'html') out = data.html;
+      else if (state.tab === 'css') out = data.css;
+      else out = '<!-- HTML -->\n' + data.html + '\n\n/* CSS */\n' + data.css;
+      document.getElementById('codeBlock').textContent = out;
+    }
+
+    function copyCode() {
+      var el = document.getElementById('codeBlock');
+      var text = el.innerText || el.textContent || '';
+      if (!text.trim()) return;
+      var btn = document.querySelector('.copy-btn');
+      function showCopied() {
+        btn.textContent = '✓ Copié !';
+        btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+        setTimeout(function(){
+          btn.textContent = 'Copier le code';
+          btn.style.background = '';
+        }, 2000);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(function() {
+          fallbackCopy(text); showCopied();
+        });
+      } else {
+        fallbackCopy(text); showCopied();
+      }
+    }
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+
+    renderGrid();
+    renderLoader();
+    updateCode();
+  </script>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Loaders et spinners CSS : le guide complet</h2>
+      <p>Un loader CSS (aussi appelé spinner CSS ou animation de chargement) est une animation en CSS pur qui indique à l’utilisateur qu’un traitement est en cours. Utiliser du CSS plutôt que des GIF ou des bibliothèques JavaScript n’ajoute aucune dépendance, offre une résolution parfaite sur tous les écrans et un contrôle total de la couleur, de la vitesse et de la taille via les propriétés personnalisées.</p>
+      <p>Utilisez le générateur ci-dessus pour choisir parmi 12 styles de loader, ajuster la couleur de votre marque, la taille et la vitesse d'animation, puis copiez le HTML et le CSS à intégrer directement dans votre projet.</p>
+
+      <p><strong>Vous cherchez autre chose ?</strong> « CSS loader » désigne aussi deux outils sans rapport : <strong>css-loader</strong> pour webpack, qui permet aux fichiers JavaScript d'importer du CSS, et le plugin <strong>CSS Loader</strong> pour Steam Deck, qui applique des thèmes personnalisés à l'interface Steam. Cette page porte sur les animations de chargement réalisées en CSS.</p>
+
+      <h3>Comment utiliser ce générateur de loaders CSS</h3>
+      <ol>
+        <li><strong>Choisissez un style</strong> — cliquez sur l'une des 12 vignettes : Spinner, Ring, Dots, Bars, Pulse, Ripple, Dual Ring, Flip, Wave, Fade, Squares ou Gradient.</li>
+        <li><strong>Choisissez votre couleur</strong> — sélectionnez-la sur le cercle chromatique ou saisissez une valeur hexadécimale. L’aperçu en direct se met à jour instantanément.</li>
+        <li><strong>Ajustez la taille et la vitesse</strong> — faites glisser les curseurs pour définir la taille en pixels et la durée de l'animation en secondes.</li>
+        <li><strong>Réglez l’épaisseur</strong> — contrôle la largeur de la bordure des loaders en anneau.</li>
+        <li><strong>Copiez le code</strong> — basculez entre les onglets HTML, CSS et combiné, puis collez dans votre projet.</li>
+      </ol>
+
+      <h3>Spinner CSS (astuce des bordures)</h3>
+      <p>Le loader CSS le plus courant est une bordure circulaire dont un seul côté est coloré. L'astuce consiste à donner à trois côtés une couleur transparente ou claire et à un côté la couleur de votre marque, puis à le faire tourner avec une animation CSS :</p>
+      <pre>.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(124, 111, 255, 0.2);
+  border-top-color: #7c6fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}</pre>
+
+      <h3>Points de chargement CSS</h3>
+      <p>Trois points qui rebondissent sont un motif classique pour indiquer un chargement asynchrone. Chaque point utilise la même animation avec des valeurs d'<code>animation-delay</code> décalées pour créer l'effet de vague :</p>
+      <pre>.dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.dots div {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #7c6fff;
+  animation: bounce 1.2s ease-in-out infinite both;
+}
+.dots div:nth-child(1) { animation-delay: -0.32s; }
+.dots div:nth-child(2) { animation-delay: -0.16s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}</pre>
+
+      <h3>Loader CSS à barres</h3>
+      <p>Les loaders à barres (aussi appelés loaders égaliseur ou audio) utilisent des transformations <code>scaleY</code> sur une rangée de rectangles étroits. Échelonner le délai crée l’illusion d’une vague :</p>
+      <pre>.bars {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 48px;
+}
+.bars div {
+  width: 6px;
+  height: 100%;
+  background: #7c6fff;
+  border-radius: 2px;
+  animation: bars 1.2s ease-in-out infinite;
+}
+.bars div:nth-child(1) { animation-delay: -0.3s; }
+.bars div:nth-child(2) { animation-delay: -0.2s; }
+.bars div:nth-child(3) { animation-delay: -0.1s; }
+@keyframes bars {
+  0%, 80%, 100% { transform: scaleY(0.4); }
+  40% { transform: scaleY(1); }
+}</pre>
+
+      <h3>Écran de chargement pleine page</h3>
+      <p>Un écran de chargement recouvre toute la page pendant son chargement, puis disparaît en fondu. Placez n’importe quel loader du générateur ci-dessus dans l’overlay, et masquez-le une fois la page entièrement chargée :</p>
+      <pre>&lt;div id="loading-screen" role="status" aria-label="Loading"&gt;
+  &lt;div class="spinner"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #0d0d14;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+#loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+&lt;script&gt;
+  window.addEventListener('load', () =&gt; {
+    document.getElementById('loading-screen').classList.add('hidden');
+  });
+&lt;/script&gt;</pre>
+      <p>Gardez des écrans de chargement courts. Si votre page est généralement prête en moins d'une seconde, un écran de chargement plein écran donne l'impression qu'elle est <em>plus</em> lente ; un petit spinner en ligne ou une mise en page squelette est souvent un meilleur choix.</p>
+
+      <h3>Barre de chargement CSS (barre de progression)</h3>
+      <p>Une barre de chargement indique la progression de 0 à 100 %. Quand vous connaissez la progression (un envoi de fichier ou un processus en plusieurs étapes), pilotez la largeur avec une propriété personnalisée CSS et mettez-la à jour depuis JavaScript :</p>
+      <pre>&lt;div class="loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--progress: 40%"&gt;&lt;/div&gt;
+
+.loading-bar {
+  height: 6px;
+  background: #e4e4ee;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.loading-bar::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: var(--progress, 0%);
+  background: linear-gradient(90deg, #7c6fff, #ff6fb0);
+  transition: width 0.3s ease;
+}
+
+/* JavaScript: bar.style.setProperty('--progress', '75%') */</pre>
+      <p>Quand vous ne savez pas combien de temps cela va prendre, utilisez une barre de chargement <strong>indéterminée</strong> : un court segment qui glisse le long de la piste, comme la fine barre en haut de nombreuses applications web :</p>
+      <pre>.loading-bar.indeterminate::before {
+  width: 40%;
+  animation: loading-bar 1.2s ease-in-out infinite;
+}
+@keyframes loading-bar {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}</pre>
+
+      <h3>Loaders CSS accessibles</h3>
+      <p>Les loaders CSS purs sont invisibles pour les lecteurs d'écran, sauf si vous ajoutez des attributs ARIA. Entourez toujours votre loader d'un rôle et d'un libellé :</p>
+      <pre>&lt;div role="status" aria-label="Loading"&gt;
+  &lt;div class="css-loader"&gt;&lt;/div&gt;
+  &lt;span class="visually-hidden"&gt;Loading...&lt;/span&gt;
+&lt;/div&gt;</pre>
+      <p>La classe <code>visually-hidden</code> masque le texte visuellement tout en le conservant dans l'arbre d'accessibilité. Utilisez <code>role="status"</code> (poli) pour les tâches en arrière-plan et <code>role="alert"</code> pour les mises à jour urgentes. Consultez notre <a href="https://csstools.io/blog/css-loader-animations">analyse approfondie des animations de loaders CSS</a> pour en savoir plus sur les bonnes pratiques d'accessibilité.</p>
+
+      <h3>Réduire les animations</h3>
+      <p>Respectez les utilisateurs qui préfèrent un mouvement réduit en mettant en pause ou en remplaçant les animations lorsque la media query <code>prefers-reduced-motion</code> est activée :</p>
+      <pre>@media (prefers-reduced-motion: reduce) {
+  .css-loader {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}</pre>
+
+      <h3>Utiliser les propriétés personnalisées CSS pour les thèmes</h3>
+      <p>Paramétrez votre loader avec des propriétés personnalisées CSS pour que la couleur et la vitesse puissent être modifiées depuis un élément parent — idéal pour les design tokens et le mode sombre :</p>
+      <pre>.css-loader {
+  --loader-color: #7c6fff;
+  --loader-speed: 0.8s;
+  --loader-size: 48px;
+
+  width: var(--loader-size);
+  height: var(--loader-size);
+  border: 4px solid transparent;
+  border-top-color: var(--loader-color);
+  border-radius: 50%;
+  animation: spin var(--loader-speed) linear infinite;
+}
+
+/* Override per-instance */
+.loader-small { --loader-size: 24px; --loader-speed: 0.6s; }
+.loader-danger { --loader-color: #e84393; }</pre>
+      <p>Pour en savoir plus sur cette technique, consultez notre <a href="https://csstools.io/blog/css-variables-guide">guide des propriétés personnalisées CSS</a>.</p>
+
+      <h3>Loaders CSS ou bibliothèques JavaScript</h3>
+      <p>Les loaders CSS purs présentent plusieurs avantages par rapport aux solutions JavaScript comme Lottie ou Three.js : aucun poids de bundle JavaScript, aucune dépendance à l'exécution, un premier rendu plus rapide et une compatibilité complète avec les navigateurs. Le compromis est que les animations très complexes (tracés qui se transforment, systèmes de particules) restent plus faciles à exprimer en JavaScript. Pour des loaders simples à moyennement complexes, le CSS est toujours le bon choix.</p>
+      <p>Envie de créer des animations plus complexes ? Découvrez notre <a href="../animations/animations.html">Générateur d'animations CSS</a> pour des animations à base de keyframes avec contrôle complet de la courbe d'accélération.</p>
+
+      <h3>Foire aux questions</h3>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Quel est le spinner CSS le plus simple ?</summary><div class="faq-body"><p>Le spinner le plus simple est une <code>div</code> avec <code>border-radius: 50%</code>, une <code>border</code> dont un côté est coloré et les autres transparents, et une animation de rotation <code>@keyframes</code>. Il ne demande qu'un seul élément HTML et environ 8 lignes de CSS, sans aucune dépendance.</p></div></details>
+        <details class="faq-item"><summary>Comment centrer un loader CSS dans la page ?</summary><div class="faq-body"><p>Enveloppez-le dans un conteneur avec <code>display: flex; align-items: center; justify-content: center; height: 100vh;</code> pour un centrage plein écran. Pour un centrage en ligne dans un bouton ou une carte, utilisez <code>display: inline-flex; vertical-align: middle;</code> sur le loader lui-même.</p></div></details>
+        <details class="faq-item"><summary>Comment changer la couleur du spinner CSS ?</summary><div class="faq-body"><p>Remplacez <code>border-top-color</code> (ou <code>border-color</code> pour les loaders en anneau) par n’importe quelle couleur CSS. Utiliser une propriété personnalisée CSS comme <code>--loader-color: #7c6fff</code> facilite l’application d’un thème à plusieurs instances.</p></div></details>
+        <details class="faq-item"><summary>Puis-je utiliser des loaders CSS dans React ou Vue ?</summary><div class="faq-body"><p>Oui — le HTML et le CSS générés ici fonctionnent dans n'importe quel framework. Dans React, utilisez <code>className</code> au lieu de <code>class</code>. Dans Vue ou Svelte, placez le CSS dans un bloc <code>&lt;style&gt;</code>. Grâce aux propriétés personnalisées CSS, vous pouvez piloter le loader depuis JavaScript via <code>element.style.setProperty('--loader-color', value)</code>.</p></div></details>
+        <details class="faq-item"><summary>Les loaders CSS fonctionnent-ils dans tous les navigateurs ?</summary><div class="faq-body"><p>Tous les loaders générés ici utilisent des animations CSS (prises en charge par Chrome 43+, Firefox 16+, Safari 9+) et des transformations (support universel). Le spinner à dégradé utilise <code>conic-gradient</code>, qui nécessite Chrome 69+, Firefox 83+, Safari 12.1+. Tous les autres styles bénéficient d’une prise en charge quasi universelle.</p></div></details>
+        <details class="faq-item"><summary>Comment arrêter un loader CSS une fois le contenu chargé ?</summary><div class="faq-body"><p>L'approche la plus propre consiste à basculer une classe qui masque le loader : ajoutez <code>.hidden { display: none; }</code> à votre CSS, puis appelez <code>loaderEl.classList.add('hidden')</code> en JavaScript une fois vos données chargées. Vous pouvez aussi utiliser <code>animation-play-state: paused</code> pour figer l'animation plutôt que de la masquer.</p></div></details>
+          <details class="faq-item"><summary>Qu'est-ce qu'un loader CSS ?</summary><div class="faq-body"><p>Un loader CSS est un indicateur de chargement, comme un spinner, des points qui pulsent ou une barre de progression, dessiné et animé uniquement en CSS. Il n’a besoin ni d’images ni de JavaScript et reste net à toutes les tailles.</p></div></details>
+          <details class="faq-item"><summary>Les loaders CSS affectent-ils les performances ?</summary><div class="faq-body"><p>Très peu, si elles animent <code>transform</code> et <code>opacity</code>, que les navigateurs peuvent exécuter sans recalculer la mise en page. Évitez d'animer <code>width</code>, <code>height</code>, <code>top</code> ou <code>margin</code>, et supprimez ou masquez le loader une fois le contenu chargé.</p></div></details>
+      </div>
+
+      <p>Vous cherchez d'autres techniques d'animation ? Lisez notre <a href="https://csstools.io/blog/css-loader-animations">guide des animations de loaders CSS</a> ou explorez le <a href="../animations/animations.html">générateur d'animations CSS</a> pour un contrôle complet des keyframes.</p>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-06">juin 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">CSSTools.io</div>
+        <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des loaders, des dégradés, des ombres et plus encore.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../gradient/gradient.html"><span class="tool-icon" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon" aria-hidden="true">▶</span><span>Animations</span></a></li>
+          <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon" aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+          <li><a href="../css-transform/css-transform.html"><span class="tool-icon" aria-hidden="true">⤢</span><span>Transformations CSS</span></a></li>
+          <li><a href="../color-palette/color-palette.html"><span class="tool-icon" aria-hidden="true">🎨</span><span>Palette de couleurs</span></a></li>
+          <li><a href="../button-generator/button-generator.html"><span class="tool-icon" aria-hidden="true">⬜</span><span>Générateur de boutons</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/blog/css-loader-animations"><span aria-hidden="true">📝</span> Guide des loaders CSS</a></li>
+          <li><a href="https://csstools.io/blog/css-animation-performance"><span aria-hidden="true">📝</span> Performance des animations</a></li>
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/about"><span aria-hidden="true">ℹ</span> À propos</a></li>
+          <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+      <div class="footer-legal">
+        <a href="https://csstools.io/privacy">Politique de confidentialité</a> <a href="https://csstools.io/terms">Conditions d'utilisation</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://csstools.io/" },
+      { "@type": "ListItem", "position": 2, "name": "CSS Loader Generator", "item": "https://csstools.io/css-loader" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"What is the simplest CSS spinner?","acceptedAnswer":{"@type":"Answer","text":"The simplest spinner is a div with border-radius: 50%, a border where one side is colored and the rest are transparent, and a @keyframes rotate animation. It requires just one HTML element and about 8 lines of CSS with no dependencies."}},
+    {"@type":"Question","name":"How do I center a CSS loader on the page?","acceptedAnswer":{"@type":"Answer","text":"Wrap it in a container with display: flex; align-items: center; justify-content: center; height: 100vh; for full-screen centering."}},
+    {"@type":"Question","name":"How do I change the CSS spinner color?","acceptedAnswer":{"@type":"Answer","text":"Change the border-top-color (or border-color for ring loaders) to any CSS color value. Using a CSS custom property like --loader-color: #7c6fff makes it easy to theme across multiple instances."}},
+    {"@type":"Question","name":"Can I use CSS loaders in React or Vue?","acceptedAnswer":{"@type":"Answer","text":"Yes — the HTML and CSS generated here works in any framework. In React, use className instead of class. In Vue or Svelte, drop the CSS into a style block."}},
+    {"@type":"Question","name":"Do CSS loaders work on all browsers?","acceptedAnswer":{"@type":"Answer","text":"All loaders generated here use CSS animations supported in Chrome 43+, Firefox 16+, Safari 9+. The gradient spinner uses conic-gradient which requires Chrome 69+, Firefox 83+, Safari 12.1+."}},
+    {"@type":"Question","name":"How do I stop a CSS loader when content has loaded?","acceptedAnswer":{"@type":"Answer","text":"Toggle a class that hides the loader: add .hidden { display: none; } to your CSS, then call loaderEl.classList.add('hidden') in JavaScript once your data has loaded."}},
+      {"@type":"Question","name":"What is a CSS loader?","acceptedAnswer":{"@type":"Answer","text":"A CSS loader is a loading indicator, such as a spinner, pulsing dots or a progress bar, drawn and animated with CSS alone. It needs no images or JavaScript and stays sharp at any size."}},
+      {"@type":"Question","name":"Do CSS loaders affect performance?","acceptedAnswer":{"@type":"Answer","text":"Very little, if they animate transform and opacity, which browsers can run without re-laying out the page. Avoid animating width, height, top or margin, and remove or hide the loader once content has loaded."}}
+  ]}
+  </script>
+
+  <script>
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+  <script src="notifications.js" defer=""></script>
+
+  <script>
+  /* ── Test in HTML Viewer ───────────────────────────────────── */
+  (function(){
+    var TOOL = "CSS Loader Generator";
+    function b64u(s){var b=new TextEncoder().encode(s),bin='';for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    function page(base, css, html, bodyCss){
+      return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + TOOL + ' test</title>\n  <style>\n'
+        + '    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; ' + bodyCss + ' }\n'
+        + '    /* Demo styles: change or remove these */\n' + base.replace(/^/gm,'    ') + '\n\n'
+        + '    /* Your CSS from the ' + TOOL + ' */\n' + css.trim().replace(/^/gm,'    ') + '\n  </style>\n</head>\n<body>\n'
+        + html.replace(/^/gm,'  ') + '\n</body>\n</html>';
+    }
+    function build(){ var d=getLoaderHTML(); return page('', d.css, d.html, 'background: #14141f;'); }
+    window.openInViewer = function(e){
+      if(e) e.preventDefault();
+      var url = '/html-viewer#code=' + b64u(build()) + '&from=' + encodeURIComponent(TOOL);
+      window.open(url, '_blank', 'noopener');
+      return false;
+    };
+  })();
+  </script>
+</body>
+</html>

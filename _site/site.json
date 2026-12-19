@@ -1,0 +1,21 @@
+{
+ "id": "000_Html_32_Scripts",
+ "titre": "La Planche à tracer — 36 outils CSS, HTML et JavaScript, hors-ligne",
+ "date": "2026-12-19",
+ "medias": 45,
+ "types": [
+  "outils web",
+  "code",
+  "captures",
+  "musique"
+ ],
+ "apercu": "_site/apercu.jpg",
+ "curseur": {
+  "forme": "plume vectorielle de Bézier 26 px (bec fendu bleu de plan avec œil, corps jaune surligneur) pointée en haut à gauche, qui s'incline selon la vitesse",
+  "centre": "point d'ancrage carré 7 px craie #f2f7ff cerné de bleu de plan #0e3a66 et d'un liseré craie, qui grossit en jaune au clic",
+  "couleur": "bleu de plan #0e3a66 + rouge correcteur #c2261c + jaune surligneur #ffd43b + violet de Bézier #3a2fb0 ; sur fond sombre cyan calque #7fdcff, jaune #ffd43b, corail #ff8a7a",
+  "trainee": "tracé vectoriel lissé (courbes quadratiques par les milieux) jalonné d'un point d'ancrage carré tous les 64 px, poignées de tangente sur le dernier, qui passe en pointillés puis s'efface (canvas, 160 max)",
+  "survol": "cadre de sélection à 8 poignées collé à l'élément survolé + signe « + » sur la plume + cote de mesure (Ouvrir, Lancer, Voir, Écouter, Déplier · largeur × hauteur) ; viseur de recadrage (4 repères de coupe et croix) sur les images ; caret en I à empattements sur les champs",
+  "clic": "rectangle de sélection en pointillés à 8 poignées qui s'ouvre + gerbe de 8 à 14 confettis géométriques (carrés, ronds, triangles, losanges, pilules) aux couleurs du nuancier"
+ }
+}

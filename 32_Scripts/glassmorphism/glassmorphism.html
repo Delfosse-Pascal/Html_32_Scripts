@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Glassmorphism CSS — Effet de verre dépoli</title>
+    <meta name="description" content="Créez des cartes et panneaux d’interface en verre dépoli avec le glassmorphism CSS. Ajustez le flou, la transparence, la bordure et l’arrière-plan, prévisualisez en direct et copiez instantanément le code backdrop-filter.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="glassmorphism.html">
+  <link rel="alternate" hreflang="x-default" href="glassmorphism.html">
+  <link rel="alternate" hreflang="en" href="glassmorphism.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/glassmorphism">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/glassmorphism">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/glassmorphism">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Générateur de Glassmorphism CSS — Effet de verre dépoli">
+    <meta property="og:description" content="Créez des cartes et panneaux d’interface en verre dépoli avec le glassmorphism CSS. Ajustez le flou, la transparence et la bordure, puis copiez instantanément le code backdrop-filter.">
+    <meta property="og:image" content="https://csstools.io/OgImage.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csstools.io/glassmorphism">
+    <meta property="og:site_name" content="CSSTools.io">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Générateur de Glassmorphism CSS — Effet de verre dépoli">
+    <meta name="twitter:description" content="Créez des cartes et panneaux d’interface en verre dépoli avec le glassmorphism CSS. Ajustez le flou, la transparence et la bordure, puis copiez instantanément le code backdrop-filter.">
+    <meta name="twitter:image" content="https://csstools.io/OgImage.png">
+
+    <!-- Performance -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link href="fonts.css" rel="stylesheet">
+
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CSSTools.io",
+      "url": "https://csstools.io/",
+      "description": "Online CSS tools for developers and designers."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CSS Glassmorphism Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Create stunning glassmorphism CSS effects online. Adjust blur, opacity and border to generate frosted glass UI components instantly.",
+      "url": "https://csstools.io/glassmorphism"
+    }
+    </script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #0a0a0f;
+        --surface: #13131a;
+        --surface2: #1c1c28;
+        --border: #2a2a3d;
+        --text: #f0f0ff;
+        --muted: #7070a0;
+        --accent: #7c6fff;
+        --accent2: #ff6fb0;
+        --font: "Syne", sans-serif;
+        --mono: "DM Mono", monospace;
+      }
+      
+    /* Light Theme */
+    :root.light {
+      --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2;
+      --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a;
+      --accent: #6c5ce7; --accent2: #e84393;
+    }
+    :root.light header { background: rgba(255,255,255,0.88); }
+
+    /* Theme Toggle */
+    .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; flex-shrink: 0; margin-left: 8px; }
+    .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root.light .theme-toggle .icon-sun { display: block; }
+    :root.light .theme-toggle .icon-moon { display: none; }
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Skip Link */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--accent);
+        color: #fff;
+        padding: 8px 16px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.8rem;
+        z-index: 1000;
+        border-radius: 0 0 8px 0;
+        transition: top 0.2s;
+      }
+      .skip-link:focus { top: 0; }
+
+      /* Visually Hidden */
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      header {
+        padding: 18px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        background: rgba(10, 10, 15, 0.85);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .logo {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-decoration: none;
+      }
+      .logo span {
+        font-weight: 400;
+        -webkit-text-fill-color: #7070a0;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+      }
+      .nav-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        transition: all 0.18s;
+        letter-spacing: 0.04em;
+        font-family: var(--font);
+      }
+      .nav-link:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+      .nav-link.active {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border-color: transparent;
+        color: #fff;
+      }
+      .badge {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        text-transform: uppercase;
+      }
+
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        overflow-y: auto;
+      }
+      .section-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .control-group {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .control-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .control-name {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--muted);
+        min-width: 80px;
+      }
+      .control-val {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--accent);
+        min-width: 42px;
+        text-align: right;
+      }
+      input[type="range"] {
+        flex: 1;
+        -webkit-appearance: none;
+        height: 4px;
+        border-radius: 4px;
+        background: var(--border);
+        outline: none;
+        cursor: pointer;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border: 2px solid #fff;
+        box-shadow: 0 2px 8px rgba(124, 111, 255, 0.4);
+        cursor: pointer;
+        transition: transform 0.1s;
+      }
+      input[type="range"]::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+      }
+      .color-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .color-swatch {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 2px solid var(--border);
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        flex-shrink: 0;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+      }
+      .color-swatch input[type="color"] {
+        position: absolute;
+        inset: -4px;
+        width: calc(100% + 8px);
+        height: calc(100% + 8px);
+        opacity: 0;
+        cursor: pointer;
+        border: none;
+      }
+      .swatch-fill {
+        position: absolute;
+        inset: 0;
+        border-radius: 6px;
+        pointer-events: none;
+      }
+      .color-hex {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--text);
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 10px;
+        outline: none;
+        width: 100%;
+      }
+      .bg-presets {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .bg-preset {
+        height: 52px;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.18s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.7);
+        text-transform: uppercase;
+      }
+      .bg-preset:hover {
+        border-color: rgba(255, 255, 255, 0.4);
+        transform: scale(1.03);
+      }
+      .bg-preset.active {
+        border-color: #fff;
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+      .preview-panel {
+        display: flex;
+        flex-direction: column;
+      }
+      .preview-box {
+        flex: 1;
+        min-height: 380px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        transition: background 0.4s;
+        overflow: hidden;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.6;
+        pointer-events: none;
+      }
+      .blob-1 {
+        width: 260px;
+        height: 260px;
+        background: #7c6fff;
+        top: -60px;
+        left: -60px;
+      }
+      .blob-2 {
+        width: 220px;
+        height: 220px;
+        background: #ff6fb0;
+        bottom: -50px;
+        right: 40px;
+      }
+      .blob-3 {
+        width: 180px;
+        height: 180px;
+        background: #0ff0fc;
+        top: 40px;
+        right: -30px;
+      }
+      #glassCard {
+        width: 260px;
+        padding: 28px 28px 24px;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        z-index: 2;
+        transition: all 0.2s;
+        overflow: hidden;
+        text-align: center;
+      }
+      #glassCard h3 {
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+        width: 100%;
+        word-break: break-word;
+      }
+      #glassCard p {
+        font-size: 0.76rem;
+        opacity: 0.72;
+        text-align: center;
+        line-height: 1.6;
+        max-width: 100%;
+      }
+      #glassCard .glass-btn {
+        margin-top: 10px;
+        padding: 9px 26px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        font-family: var(--font);
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: default;
+        letter-spacing: 0.04em;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+      .preview-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.2);
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+      }
+      .code-section {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 18px 24px;
+      }
+      .code-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .copy-btn {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: #fff;
+        font-family: var(--font);
+        font-size: 0.75rem;
+        font-weight: 700;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+      .copy-btn:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+      }
+      .copy-btn.copied {
+        background: #22c55e;
+      }
+      .code-block {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        color: #a8b8ff;
+        line-height: 1.7;
+        overflow-x: auto;
+        white-space: pre;
+      }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+      /* INFO + FOOTER */
+      .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 32px; }
+      .info-inner { max-width: 1100px; margin: 0 auto; }
+      .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+      .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+      .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; color: var(--text); }
+      .info-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+      .info-table th { text-align: left; padding: 8px 12px; background: var(--surface2); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .info-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); font-family: var(--mono); }
+      footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; }
+      .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+      .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+      .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+      .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+      .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+      .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+      .footer-links a:hover { opacity: 1; }
+      .tool-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+      .icon-gradient { background: linear-gradient(135deg, #7c6fff, #ff6fb0); }
+      .icon-shadow { background: linear-gradient(135deg, #1c1c28, #3a3a5c); border: 1px solid #3a3a5c; }
+      .icon-glass { background: linear-gradient(135deg, rgba(124,111,255,0.25), rgba(255,111,176,0.25)); border: 1px solid rgba(255,255,255,0.15); }
+      .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+      .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+      .footer-legal { display: flex; gap: 16px; }
+      .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+      .footer-legal a:hover { color: var(--text); }
+    
+    .last-updated-badge { text-align: center; padding: 8px; font-size: 0.68rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; transition: transform 0.2s; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 0 18px 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  
+    /* === Tool Page Mobile === */
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; min-height: auto; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px; max-height: none; overflow-y: visible; }
+      .preview-panel { min-height: 50vh; }
+      .preview-box { min-height: 250px; }
+      .code-section { padding: 16px; }
+      .code-block { font-size: 0.72rem; padding: 14px; }
+    }
+    @media (max-width: 768px) {
+      header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+      .logo { font-size: 1.05rem; }
+      nav { gap: 4px; flex-wrap: wrap; width: 100%; order: 3; }
+      .nav-link { font-size: 0.62rem; padding: 5px 9px; border-radius: 6px; }
+      .badge { display: none; }
+      .lang-select { font-size: 0.62rem; padding: 5px 6px; }
+      .theme-toggle { width: 32px; height: 32px; font-size: 0.9rem; }
+      .sidebar { padding: 16px; gap: 18px; }
+      .type-tabs { gap: 4px; }
+      .type-tab { font-size: 0.68rem; padding: 7px 4px; }
+      .presets-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .preset { height: 38px; }
+      .preview-box { min-height: 220px; padding: 16px; }
+      .preview-card { padding: 20px 24px; max-width: 240px; }
+      .preview-card h2 { font-size: 1.1rem; }
+      .preview-card p { font-size: 0.75rem; }
+      .code-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .code-tabs { flex-wrap: wrap; }
+      .copy-btn { width: 100%; text-align: center; justify-content: center; }
+      .info-section { padding: 36px 16px; }
+      .info-inner h2 { font-size: 1.15rem; }
+      .info-inner p { font-size: 0.82rem; }
+      .info-table { font-size: 0.7rem; display: block; overflow-x: auto; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .last-updated-badge { font-size: 0.62rem; }
+    }
+    @media (max-width: 480px) {
+      nav { gap: 3px; }
+      .nav-link { font-size: 0.58rem; padding: 4px 7px; }
+      .preview-box { min-height: 180px; }
+      .color-stop { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+      .stop-hex { width: 70px; font-size: 0.72rem; }
+    }
+
+  
+    /* Hamburger nav (responsive) */
+    .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+    .nav-hamburger:hover { border-color: var(--accent); }
+    .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    @media (max-width: 860px) {
+      header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; }
+      .nav-hamburger { display: flex; }
+      nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+      nav.mobile-open { max-height: 80vh; overflow-y: auto; }
+      nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+      nav .nav-link:last-of-type { border-bottom: none !important; }
+      nav .nav-link.active, nav .nav-link[aria-current=page] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; }
+      .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; }
+    }
+
+  
+  /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+</style>
+    <meta name="keywords" content="glassmorphism generator, glassmorphism css, frosted glass css, backdrop filter blur, glass effect css, glassmorphism ui">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the CSS Glassmorphism Generator",
+  "description": "Step-by-step guide to generating CSS with the CSS Glassmorphism Generator on CSSTools.io",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Choose a background preset",
+      "text": "Select one of the background presets (Dark, Violet, Ocean, Mint, Sunset, Peach) or set a custom color to create a colorful backdrop for the glass effect."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Adjust blur and opacity",
+      "text": "Use the Blur slider (10\u201320px recommended) and Opacity slider (10\u201325% for realistic glass) to control how translucent the card appears."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Set border and radius",
+      "text": "Increase the Border slider to add a subtle white border around the glass card. Adjust Radius to control how rounded the corners are."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Copy the generated CSS",
+      "text": "Click Copy Code to copy the complete CSS including backdrop-filter and -webkit-backdrop-filter for cross-browser support. Paste it into your stylesheet."
+    }
+  ]
+}
+  </script>
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+  <body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="glassmorphism.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/glassmorphism" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/glassmorphism" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/glassmorphism" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    
+
+    <main id="main-content">
+      <aside class="sidebar" aria-label="Contrôles du glassmorphism">
+        <h1 class="section-label" style="font-size: 0.8rem; color: var(--text); margin-top: 0;">Générateur de Glassmorphism CSS</h1>
+        <div>
+          <div class="section-label">Réglages de la carte</div>
+          <div class="control-group">
+            <div class="control-row">
+              <span class="control-name">Flou</span> <input type="range" min="0" max="40" value="16" id="glassBlur" oninput="updateGlass()"> <span class="control-val" id="glassBlurVal">16px</span>
+            </div>
+            <div class="control-row">
+              <span class="control-name">Opacité</span> <input type="range" min="0" max="60" value="15" id="glassOpacity" oninput="updateGlass()"> <span class="control-val" id="glassOpacityVal">15%</span>
+            </div>
+            <div class="control-row">
+              <span class="control-name">Bordure</span> <input type="range" min="0" max="100" value="20" id="glassBorder" oninput="updateGlass()"> <span class="control-val" id="glassBorderVal">20%</span>
+            </div>
+            <div class="control-row">
+              <span class="control-name">Rayon</span> <input type="range" min="0" max="40" value="20" id="glassRadius" oninput="updateGlass()"> <span class="control-val" id="glassRadiusVal">20px</span>
+            </div>
+            <div class="control-row">
+              <span class="control-name">Saturation</span>
+              <input type="range" min="100" max="300" value="180" id="glassSat" oninput="updateGlass()">
+              <span class="control-val" id="glassSatVal">180%</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Couleur du verre</div>
+          <div class="color-row">
+            <div class="color-swatch">
+              <div class="swatch-fill" id="glassBgFill" style="background: #ffffff"></div>
+              <input type="color" value="#ffffff" id="glassBgPicker" oninput="onGlassBg(this.value)">
+            </div>
+            <input class="color-hex" type="text" id="glassBgHex" value="#ffffff" maxlength="7" oninput="onGlassBgHex(this.value)">
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Couleur du texte</div>
+          <div class="color-row">
+            <div class="color-swatch">
+              <div class="swatch-fill" id="glassTextFill" style="background: #ffffff"></div>
+              <input type="color" value="#ffffff" id="glassTextPicker" oninput="onGlassText(this.value)">
+            </div>
+            <input class="color-hex" type="text" id="glassTextHex" value="#ffffff" maxlength="7" oninput="onGlassTextHex(this.value)">
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Préréglage d’arrière-plan</div>
+          <div class="bg-presets">
+            <div class="bg-preset active" style="background: linear-gradient(135deg, #1a1a2e, #16213e)" onclick="setBgPreset(this, 'linear-gradient(135deg,#1a1a2e,#16213e)')">Sombre</div>
+            <div class="bg-preset" style="background: linear-gradient(135deg, #7c6fff, #ff6fb0)" onclick="setBgPreset(this, 'linear-gradient(135deg,#7c6fff,#ff6fb0)')">Violet</div>
+            <div class="bg-preset" style="background: linear-gradient(135deg, #0ff0fc, #0070f3)" onclick="setBgPreset(this, 'linear-gradient(135deg,#0ff0fc,#0070f3)')">Océan</div>
+            <div class="bg-preset" style="background: linear-gradient(135deg, #43e97b, #38f9d7)" onclick="setBgPreset(this, 'linear-gradient(135deg,#43e97b,#38f9d7)')">Menthe</div>
+            <div class="bg-preset" style="background: linear-gradient(135deg, #f9d423, #ff4e50)" onclick="setBgPreset(this, 'linear-gradient(135deg,#f9d423,#ff4e50)')">Coucher de soleil</div>
+            <div class="bg-preset" style="background: linear-gradient(135deg, #fa709a, #fee140)" onclick="setBgPreset(this, 'linear-gradient(135deg,#fa709a,#fee140)')">Pêche</div>
+          </div>
+        </div>
+      </aside>
+      <div class="preview-panel">
+        <div class="preview-box" id="previewBox" style="background: linear-gradient(135deg, #1a1a2e, #16213e)">
+          <div class="blob blob-1"></div>
+          <div class="blob blob-2"></div>
+          <div class="blob blob-3"></div>
+          <div id="glassCard">
+            <h3>Glassmorphism</h3>
+            <p>Un effet de verre dépoli pour un design d’interface moderne et élégant.</p>
+            <div class="glass-btn">Commencer</div>
+          </div>
+          <div class="preview-label">Aperçu du glassmorphism</div>
+        </div>
+        <div class="code-section">
+          <div class="code-header">
+            <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);">CSS généré</div>
+            <div style="display:flex;gap:8px;">
+              <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copier le code</button> <a href="../html-viewer/html-viewer.html" class="copy-btn" id="viewerBtn" onclick="return openInViewer(event)" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);text-decoration:none;display:inline-flex;align-items:center;" title="Ouvrir ce CSS dans une page de test en direct">&#9654; Tester dans le visualiseur HTML</a>
+              <button class="copy-btn" id="shareBtn" onclick="shareURL()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);">&#128279; Partager</button>
+            </div>
+          </div>
+          <div class="code-block" id="codeBlock"></div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      let glassBgColor = "#ffffff", glassTextColor = "#ffffff";
+      function hexToRgb(hex) {
+        return {
+          r: parseInt(hex.slice(1, 3), 16),
+          g: parseInt(hex.slice(3, 5), 16),
+          b: parseInt(hex.slice(5, 7), 16),
+        };
+      }
+      function updateGlass() {
+        const blur = parseInt(document.getElementById("glassBlur").value),
+          opacity = parseInt(document.getElementById("glassOpacity").value);
+        const border = parseInt(document.getElementById("glassBorder").value),
+          radius = parseInt(document.getElementById("glassRadius").value);
+        const sat = parseInt(document.getElementById("glassSat").value);
+        document.getElementById("glassBlurVal").textContent = blur + "px";
+        document.getElementById("glassOpacityVal").textContent = opacity + "%";
+        document.getElementById("glassBorderVal").textContent = border + "%";
+        document.getElementById("glassRadiusVal").textContent = radius + "px";
+        document.getElementById("glassSatVal").textContent = sat + "%";
+        const alpha = (opacity / 100).toFixed(2),
+          borderAlpha = (border / 100).toFixed(2),
+          rgb = hexToRgb(glassBgColor);
+        const card = document.getElementById("glassCard");
+        card.style.background = `rgba(${rgb.r},${rgb.g},${rgb.b},${alpha})`;
+        card.style.backdropFilter = `blur(${blur}px) saturate(${sat}%)`;
+        card.style.webkitBackdropFilter = `blur(${blur}px) saturate(${sat}%)`;
+        card.style.border = `1px solid rgba(255,255,255,${borderAlpha})`;
+        card.style.borderRadius = radius + "px";
+        card.style.color = glassTextColor;
+        if (typeof syncURL === 'function') syncURL();
+        document.getElementById("codeBlock").textContent = `.glass-card {\n  background: rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha});\n  backdrop-filter: blur(${blur}px) saturate(${sat}%);\n  -webkit-backdrop-filter: blur(${blur}px) saturate(${sat}%);\n  border: 1px solid rgba(255, 255, 255, ${borderAlpha});\n  border-radius: ${radius}px;\n  color: ${glassTextColor};\n}`;
+      }
+      function onGlassBg(val) {
+        glassBgColor = val;
+        document.getElementById("glassBgFill").style.background = val;
+        document.getElementById("glassBgHex").value = val;
+        updateGlass();
+      }
+      function onGlassBgHex(val) {
+        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+          glassBgColor = val;
+          document.getElementById("glassBgFill").style.background = val;
+          document.getElementById("glassBgPicker").value = val;
+          updateGlass();
+        }
+      }
+      function onGlassText(val) {
+        glassTextColor = val;
+        document.getElementById("glassTextFill").style.background = val;
+        document.getElementById("glassTextHex").value = val;
+        updateGlass();
+      }
+      function onGlassTextHex(val) {
+        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+          glassTextColor = val;
+          document.getElementById("glassTextFill").style.background = val;
+          document.getElementById("glassTextPicker").value = val;
+          updateGlass();
+        }
+      }
+      function setBgPreset(el, bg) {
+        document.querySelectorAll(".bg-preset").forEach((p) => p.classList.remove("active"));
+        el.classList.add("active");
+        document.getElementById("previewBox").style.background = bg;
+      }
+      function copyCode() {
+        navigator.clipboard.writeText(document.getElementById("codeBlock").textContent).then(() => {
+          const btn = document.getElementById("copyBtn");
+          btn.textContent = "Copié !";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Copier le code";
+            btn.classList.remove("copied");
+          }, 2000);
+        });
+      }
+
+      // ── Stateful URL ─────────────────────────────────────
+      function syncURL() {
+        const blur    = document.getElementById('glassBlur').value;
+        const opacity = document.getElementById('glassOpacity').value;
+        const border  = document.getElementById('glassBorder').value;
+        const radius  = document.getElementById('glassRadius').value;
+        const sat     = document.getElementById('glassSat').value;
+        const bg      = glassBgColor.replace('#','');
+        const text    = glassTextColor.replace('#','');
+        const params  = new URLSearchParams({ blur, opacity, border, radius, sat, bg, text });
+        history.replaceState(null, '', '?' + params.toString());
+      }
+      function shareURL() {
+        const url = window.location.href;
+        navigator.clipboard.writeText(url).then(() => {
+          const btn = document.getElementById('shareBtn');
+          const prev = btn.textContent;
+          btn.textContent = 'Lien copié !';
+          btn.classList.add('copied');
+          setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 2000);
+        });
+      }
+      (function loadFromURL() {
+        const p = new URLSearchParams(window.location.search);
+        if (!p.has('blur') && !p.has('opacity')) return;
+        if (p.has('blur'))    { document.getElementById('glassBlur').value    = p.get('blur');    }
+        if (p.has('opacity')) { document.getElementById('glassOpacity').value = p.get('opacity'); }
+        if (p.has('border'))  { document.getElementById('glassBorder').value  = p.get('border');  }
+        if (p.has('radius'))  { document.getElementById('glassRadius').value  = p.get('radius');  }
+        if (p.has('sat'))     { document.getElementById('glassSat').value     = p.get('sat');     }
+        if (p.has('bg')) {
+          const bg = '#' + p.get('bg');
+          glassBgColor = bg;
+          document.getElementById('glassBgPicker').value = bg;
+          document.getElementById('glassBgHex').value    = bg;
+          document.getElementById('glassBgFill').style.background = bg;
+        }
+        if (p.has('text')) {
+          const tc = '#' + p.get('text');
+          glassTextColor = tc;
+          document.getElementById('glassTextPicker').value = tc;
+          document.getElementById('glassTextHex').value    = tc;
+          document.getElementById('glassTextFill').style.background = tc;
+        }
+      })();
+      // ─────────────────────────────────────────────────────
+      updateGlass();
+
+    </script>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Glassmorphism CSS : guide complet</h2>
+      <p>Le glassmorphism est une tendance de design d’interface qui simule du verre dépoli : une surface semi-transparente avec une vue floutée de ce qui se trouve derrière. Popularisé par macOS Big Sur d’Apple en 2020, c’est aujourd’hui l’un des styles les plus répandus dans les interfaces web modernes, les tableaux de bord et les applications.</p>
+      <p>Utilisez le générateur ci-dessus pour régler visuellement le flou, l'opacité, la bordure et le rayon, puis copiez le CSS complet de votre composant glassmorphism.</p>
+
+      <h3>Comment utiliser ce générateur de glassmorphism</h3>
+      <ol class="howto-list">
+        <li><strong>Choisissez un arrière-plan</strong> — Le glassmorphism ne fonctionne que sur un fond coloré ou photographique. Essayez les préréglages Dark, Violet, Ocean, Mint, Sunset ou Peach, ou importez le vôtre.</li>
+        <li><strong>Réglez le verre</strong> — Ajustez le flou (12–20px est idéal), l’opacité (10–25 % pour un verre clair), la bordure, le rayon et la saturation jusqu’à obtenir un bel effet de verre dépoli.</li>
+        <li><strong>Copiez le CSS</strong> — Le générateur inclut automatiquement <code>backdrop-filter</code> et <code>-webkit-backdrop-filter</code> pour la prise en charge de Safari.</li>
+      </ol>
+
+      <h3>Le CSS de base</h3>
+      <p>Le glassmorphism ne demande que quatre propriétés CSS qui travaillent ensemble :</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">.glass {
+  /* 1. Semi-transparent background */
+  background: rgba(255, 255, 255, 0.12);
+
+  /* 2. Blur what's behind the element */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); /* Safari */
+
+  /* 3. Subtle light border */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  /* 4. Rounded corners */
+  border-radius: 16px;
+}</pre>
+
+      <h3>Comment fonctionne backdrop-filter</h3>
+      <p><code>backdrop-filter</code> applique des effets graphiques (flou, luminosité, saturation, etc.) à la zone rendue derrière l'élément. Pour que le flou soit visible, l'élément lui-même doit être au moins partiellement transparent — c'est pourquoi le <code>background: rgba()</code> semi-transparent est indispensable. Sans lui, vous ne verriez qu'une couleur unie.</p>
+      <p>C'est différent de <code>filter: blur()</code>, qui floute l'élément lui-même et son contenu. <code>backdrop-filter</code> n'affecte que ce qui se trouve derrière.</p>
+
+      <h3>Glassmorphism pour arrière-plans sombres</h3>
+      <p>Sur fond sombre, remplacez les couleurs d'arrière-plan et de bordure basées sur le blanc par du blanc à opacité réduite, voire une teinte sombre :</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Dark glassmorphism */
+.glass-dark {
+  background: rgba(10, 10, 20, 0.4);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+/* Coloured glass tint */
+.glass-purple {
+  background: rgba(124, 111, 255, 0.15);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(124, 111, 255, 0.25);
+  border-radius: 16px;
+}</pre>
+
+      <h3>Composant carte en glassmorphism</h3>
+      <p>Un exemple complet de carte avec padding, texte et ombre :</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  color: #fff;
+}</pre>
+
+      <h3>Conseils pour de meilleurs résultats</h3>
+      <p><strong>Utilisez toujours un arrière-plan riche</strong> — le glassmorphism n'est joli que s'il y a quelque chose à flouter derrière l'élément. Placez-le sur un dégradé, une image ou un fond coloré. Il ne produit rien sur un fond blanc uni.</p>
+      <p><strong>Gardez une opacité d'arrière-plan faible</strong> — 8–20 % est la zone idéale pour la plupart des cas. Des valeurs plus élevées donnent l'impression d'une carte pleine plutôt que de verre.</p>
+      <p><strong>Ajoutez saturate() au backdrop-filter</strong> — <code>backdrop-filter: blur(14px) saturate(180%)</code> intensifie les couleurs derrière le verre et renforce nettement l'effet de verre dépoli.</p>
+      <p><strong>Utilisez box-shadow pour la profondeur</strong> — Un <code>box-shadow</code> discret associé à l’effet de verre donne l’illusion que la carte flotte au-dessus de l’arrière-plan.</p>
+
+      <h3>Considérations d’accessibilité</h3>
+      <p>Le glassmorphism peut réduire la lisibilité du texte quand l’arrière-plan flouté est chargé. Assurez-vous toujours d’un contraste suffisant entre votre texte et la surface de verre. Si votre carte de verre se trouve à la fois sur une zone claire et une zone sombre, testez les deux extrêmes. Le rapport de contraste minimal des WCAG 2.1 est de 4,5:1 pour le texte normal. En cas de doute, augmentez légèrement l’opacité de l’arrière-plan ou ajoutez un text-shadow discret pour améliorer la lisibilité.</p>
+
+      <h3>Compatibilité des navigateurs</h3>
+      <table class="info-table" style="width:100%;border-collapse:collapse;font-size:0.82rem;margin:8px 0 16px;">
+        <tr style="background:var(--surface2)"><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Chrome</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Firefox</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Safari</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Edge</th></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">76+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">103+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">9+ (avec préfixe)</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">79+</td></tr>
+      </table>
+      <p>Incluez toujours <code>-webkit-backdrop-filter</code> en plus de <code>backdrop-filter</code> pour la prise en charge de Safari. Sans lui, les utilisateurs de Safari verront un arrière-plan uni au lieu de l’effet de verre dépoli.</p>
+
+      <h3>Foire aux questions</h3>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Pourquoi mon glassmorphism ne floute-t-il pas l'arrière-plan ?</summary><div class="faq-body"><p>Trois causes courantes : (1) l'arrière-plan de l'élément en verre est trop opaque : gardez l'alpha en dessous de 0.3 pour que le flou transparaisse ; (2) <code>-webkit-backdrop-filter</code> est absent pour Safari ; (3) le parent a <code>overflow: hidden</code> sans aucun contenu réel derrière. Le glassmorphism a besoin d'un contenu visible rendu derrière l'élément pour pouvoir le flouter.</p></div></details>
+        <details class="faq-item"><summary>Quelle est la meilleure valeur de flou pour le glassmorphism ?</summary><div class="faq-body"><p>12–20px pour la plupart des interfaces. En dessous de 8px, l'effet ressemble à une simple teinte plutôt qu'à du verre dépoli ; au-delà de 30px, l'arrière-plan devient méconnaissable. Associez le flou à <code>saturate(180%)</code> pour conserver des couleurs vives derrière le verre — un flou seul peut délaver le contenu situé dessous.</p></div></details>
+        <details class="faq-item"><summary>Le glassmorphism fonctionne-t-il dans Safari ?</summary><div class="faq-body"><p>Oui, mais uniquement si vous incluez à la fois <code>backdrop-filter</code> et <code>-webkit-backdrop-filter</code> dans votre CSS. Safari prenait en charge backdrop-filter derrière un préfixe webkit dès la version 9 ; la version sans préfixe est pleinement prise en charge dans Safari moderne. Le générateur ci-dessus produit automatiquement les deux.</p></div></details>
+        <details class="faq-item"><summary>Glassmorphism ou neumorphisme : quelle différence ?</summary><div class="faq-body"><p><strong>Glassmorphism</strong> est transparent et flouté — la lumière traverse, on voit l'arrière-plan. <strong>Neumorphism</strong> est opaque et en relief — des ombres internes et externes douces donnent l'impression que l'élément est moulé dans la même matière que son parent. Le verre a besoin d'arrière-plans colorés pour briller ; le neumorphism a besoin d'arrière-plans plats et monochromes.</p></div></details>
+        <details class="faq-item"><summary>Pourquoi ma carte en verre paraît-elle grise et terne ?</summary><div class="faq-body"><p>Deux solutions : (1) ajoutez <code>backdrop-filter: blur(16px) saturate(180%)</code> — l'augmentation de la saturation garde des couleurs vives à travers le flou ; (2) assurez-vous que l'arrière-plan derrière le verre a bien de la couleur. Une carte en verre sur un fond uni #fff ou #000 paraîtra toujours grise. Utilisez un dégradé, une photo ou un motif coloré comme arrière-plan.</p></div></details>
+        <details class="faq-item"><summary>Le glassmorphism est-il accessible ?</summary><div class="faq-body"><p>Cela peut l'être, mais avec précaution. Respectez toujours un contraste WCAG de 4,5:1 pour le texte courant, même lorsque le verre se superpose à un arrière-plan chargé ou variable. Testez le pire cas (les zones les plus claires et les plus sombres de l'arrière-plan). Pour les utilisateurs qui ont activé <code>prefers-reduced-transparency</code>, prévoyez une surface pleine de repli avec une media query.</p></div></details>
+      </div>
+
+      <p>Besoin de comprendre en détail la différence entre filter et backdrop-filter ? Consultez notre <a href="../css-filter/css-filter.html">générateur de filtres CSS</a> et le <a href="https://csstools.io/blog/glassmorphism-guide">guide complet du glassmorphism →</a></p>
+    </div>
+  </div>
+      <p><strong>Référence CSS :</strong> consultez toutes les valeurs de <a href="https://csstools.io/reference/backdrop-filter"><code>backdrop-filter</code></a> dans notre référence CSS interactive.</p>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">
+    Outil mis à jour le : <time datetime="2026-05-09">mai 2026</time>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">CSSTools.io</div>
+        <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../gradient/gradient.html"><span class="tool-icon icon-gradient">◈</span>Générateur de dégradés</a></li>
+          <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon icon-gradient">▥</span>Bordure dégradée</a></li>
+          <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon icon-shadow">▣</span>Générateur de box-shadow</a></li>
+          <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon icon-shadow">◑</span>Drop Shadow</a></li>
+          <li><a href="glassmorphism.html"><span class="tool-icon icon-glass">◻</span>Générateur de glassmorphism</a></li>
+          <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon">T</span>Text Shadow</a></li>
+          <li><a href="../css-filter/css-filter.html"><span class="tool-icon">◐</span>Filtres CSS</a></li>
+          <li><a href="../clip-path/clip-path.html"><span class="tool-icon">⬡</span>Clip Path</a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon">▶</span>Animations</a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/gradient-collection">🎨 Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog">📝 Blog</a></li>
+          <li><a href="https://csstools.io/privacy">🔒 Politique de confidentialité</a></li>
+          <li><a href="https://csstools.io/sitemap.xml">🗺 Plan du site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+      <div class="footer-legal">
+        <a href="https://csstools.io/about">À propos</a> <a href="https://csstools.io/contact">Contact</a> <a href="https://csstools.io/terms">Conditions d'utilisation</a> <a href="https://csstools.io/privacy">Politique de confidentialité</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+      </div>
+    </div>
+  </footer>
+  <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://csstools.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Glassmorphism", "item": "https://csstools.io/glassmorphism" }
+      ]
+    }
+    </script>
+  
+  
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Why is my glassmorphism not blurring the background?","acceptedAnswer":{"@type":"Answer","text":"Three common causes: the background of the glass element is too opaque (keep alpha below 0.3); -webkit-backdrop-filter is missing for Safari; or the parent has overflow hidden with no actual content behind it. Glassmorphism needs visible content rendered behind the element to blur."}},
+    {"@type":"Question","name":"What's the best blur value for glassmorphism?","acceptedAnswer":{"@type":"Answer","text":"12 to 20 pixels for most UI work. Below 8px the effect looks like a tinted overlay; above 30px the background becomes unrecognizable. Pair the blur with saturate(180%) to keep colors vivid behind the glass."}},
+    {"@type":"Question","name":"Does glassmorphism work in Safari?","acceptedAnswer":{"@type":"Answer","text":"Yes, but only if you include both backdrop-filter and -webkit-backdrop-filter in your CSS. Safari supported backdrop-filter behind a webkit prefix from version 9; the unprefixed version is fully supported in modern Safari."}},
+    {"@type":"Question","name":"Glassmorphism vs neumorphism — what's the difference?","acceptedAnswer":{"@type":"Answer","text":"Glassmorphism is transparent and blurred — light passes through, you see the background. Neumorphism is opaque and embossed — soft inner and outer shadows make the element appear molded from the same material as the parent."}},
+    {"@type":"Question","name":"Why does my glass card look gray and dull?","acceptedAnswer":{"@type":"Answer","text":"Add backdrop-filter: blur(16px) saturate(180%) — saturation boost keeps colors lively through the blur. Also make sure the background behind the glass actually has color; a glass card on a flat background will always look gray."}},
+    {"@type":"Question","name":"Is glassmorphism accessible?","acceptedAnswer":{"@type":"Answer","text":"It can be — but takes care. Always meet WCAG 4.5:1 contrast for body text, even when the glass sits over a busy background. For users with prefers-reduced-transparency set, fall back to a solid surface using a media query."}}
+  ]}
+  </script>
+
+  <script>
+  </script>
+
+  <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+
+  <script>
+  /* ── Test in HTML Viewer ───────────────────────────────────── */
+  (function(){
+    var TOOL = "Glassmorphism Generator";
+    function b64u(s){var b=new TextEncoder().encode(s),bin='';for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    function page(base, css, html, bodyCss){
+      return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + TOOL + ' test</title>\n  <style>\n'
+        + '    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; ' + bodyCss + ' }\n'
+        + '    /* Demo styles: change or remove these */\n' + base.replace(/^/gm,'    ') + '\n\n'
+        + '    /* Your CSS from the ' + TOOL + ' */\n' + css.trim().replace(/^/gm,'    ') + '\n  </style>\n</head>\n<body>\n'
+        + html.replace(/^/gm,'  ') + '\n</body>\n</html>';
+    }
+    function build(){ return page('.glass-card {\n  width: min(90vw, 360px);\n  padding: 32px;\n}\n.glass-card h2 { margin: 0 0 8px; }', document.getElementById('codeBlock').textContent, '<div class="glass-card">\n  <h2>Glass card</h2>\n  <p>Frosted glass works best over a colorful background.</p>\n</div>', 'background: linear-gradient(135deg, #7c6fff, #ff6fb0 50%, #4fd1c5);'); }
+    window.openInViewer = function(e){
+      if(e) e.preventDefault();
+      var url = '/html-viewer#code=' + b64u(build()) + '&from=' + encodeURIComponent(TOOL);
+      window.open(url, '_blank', 'noopener');
+      return false;
+    };
+  })();
+  </script>
+</body>
+</html>

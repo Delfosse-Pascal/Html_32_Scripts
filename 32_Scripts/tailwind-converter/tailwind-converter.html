@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur Tailwind vers CSS — Supprimer Tailwind en ligne</title>
+  <meta name="description" content="Convertissez en ligne des classes Tailwind CSS en CSS standard. Collez votre HTML contenant des classes Tailwind et obtenez les propriétés CSS équivalentes, gratuitement et sans installation.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="tailwind to css, tailwind converter, tailwind to vanilla css, convert tailwind classes, tailwind css translator">
+  <link rel="canonical" href="tailwind-converter.html">
+  <meta property="og:title" content="Convertisseur Tailwind vers CSS — Supprimer Tailwind en ligne">
+  <meta property="og:description" content="Convertissez en ligne des classes Tailwind CSS en CSS standard. Collez du HTML contenant des classes Tailwind et obtenez les propriétés CSS équivalentes, gratuitement et sans installation.">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/tailwind-converter">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convertisseur Tailwind vers CSS — Supprimer Tailwind en ligne">
+  <meta name="twitter:description" content="Convertissez en ligne des classes Tailwind CSS en CSS standard. Collez du HTML contenant des classes Tailwind et obtenez les propriétés CSS équivalentes, gratuitement et sans installation.">
+  <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link href="fonts.css" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CSSTools.io","url":"https://csstools.io/","description":"Online CSS tools for developers and designers."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tailwind CSS to Vanilla CSS Converter","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert Tailwind CSS utility classes to plain vanilla CSS declarations. Free online tool.","url":"https://csstools.io/tailwind-converter"}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c28;--border:#2a2a3d;--text:#f0f0ff;--muted:#7070a0;--accent:#7c6fff;--accent2:#ff6fb0;--success:#00d4aa;--error:#ff5c5c;--font:'Syne',sans-serif;--mono:'DM Mono',monospace}
+    :root.light{--bg:#f5f5f8;--surface:#ffffff;--surface2:#eeeef2;--border:#d8d8e4;--text:#1a1a2e;--muted:#6a6a8a;--accent:#6c5ce7;--accent2:#e84393}
+    :root.light header{background:rgba(255,255,255,0.88)}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    .skip-link{position:absolute;top:-40px;left:16px;background:var(--accent);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:.8rem;font-weight:600;text-decoration:none;z-index:999;transition:top .2s}
+    .skip-link:focus{top:0}
+    header{padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(10,10,15,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+    .logo{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    nav{display:flex;gap:6px;align-items:center}
+    .nav-link{color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid var(--border);transition:all .18s;letter-spacing:.04em;font-family:var(--font);white-space:nowrap}
+    .nav-link:hover{color:var(--text);border-color:var(--accent)}
+    .nav-link.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;flex-shrink:0;margin-left:8px}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}
+    :root.light .theme-toggle .icon-sun{display:block}
+    :root.light .theme-toggle .icon-moon{display:none}
+    .page-wrap{max-width:1200px;margin:0 auto;width:100%;padding:0 32px}
+    .breadcrumb{padding:16px 0 0}
+    .breadcrumb ol{display:flex;gap:6px;align-items:center;list-style:none;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+    .breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+    .breadcrumb a:hover{color:var(--accent)}
+    .breadcrumb li:not(:last-child)::after{content:'/';margin-left:6px;opacity:.4}
+    .page-heading{padding:20px 0 0}
+    .page-heading h1{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
+    .page-heading h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .page-heading p{font-size:.88rem;color:var(--muted);max-width:620px;line-height:1.7}
+    /* Controls */
+    .controls-bar{padding:18px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .direction-toggle{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-shrink:0}
+    .direction-btn{padding:8px 18px;font-family:var(--font);font-size:.78rem;font-weight:700;color:var(--muted);background:transparent;border:none;cursor:pointer;transition:all .18s;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+    .direction-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+    .direction-btn:not(.active):hover{color:var(--text);background:var(--surface2)}
+    .opt-label{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);transition:all .18s;user-select:none;white-space:nowrap}
+    .opt-label:hover{border-color:var(--accent);color:var(--text)}
+    .opt-label input{display:none}
+    .opt-label.checked{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+    .opt-check{width:14px;height:14px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .opt-check::after{content:'✓';font-size:9px;display:none}
+    .opt-label.checked .opt-check::after{display:block}
+    /* Editor */
+    .editor-area{padding:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .editor-pane{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+    .pane-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:6px}
+    .pane-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+    .lang-badge{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;font-size:.62rem;padding:2px 8px;border-radius:999px;letter-spacing:.06em}
+    .lang-badge.css-badge{background:linear-gradient(135deg,#264de4,#2965f1)}
+    .pane-actions{display:flex;gap:5px;flex-wrap:wrap}
+    .pane-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.65rem;font-weight:700;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all .18s;letter-spacing:.04em}
+    .pane-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .pane-btn.accent{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .pane-btn.accent:hover{opacity:.85}
+    .code-input{width:100%;min-height:320px;padding:14px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:.8rem;line-height:1.7;border:none;outline:none;resize:vertical;tab-size:2}
+    .code-output{width:100%;min-height:320px;padding:14px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:.8rem;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-word}
+    .output-placeholder{color:var(--muted);font-style:italic}
+    .status-bar{padding:8px 14px;font-size:.72rem;font-family:var(--mono);border-top:1px solid var(--border);min-height:34px;color:var(--muted)}
+    .status-bar.success{color:var(--success)}
+    .status-bar.error{color:var(--error)}
+    .stats-bar{padding:6px 14px;font-size:.65rem;color:var(--muted);border-top:1px solid var(--border);display:flex;gap:16px}
+    .stat-val{color:var(--text);font-weight:600}
+    /* Convert button row */
+    .convert-row{padding:14px 0 0;display:flex;gap:10px;justify-content:flex-end}
+    .convert-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:var(--font);font-size:.85rem;font-weight:700;padding:11px 28px;border:none;border-radius:10px;cursor:pointer;transition:all .2s;letter-spacing:.03em;display:flex;align-items:center;gap:8px}
+    .convert-btn:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,111,255,.3)}
+    .clear-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.85rem;font-weight:700;padding:11px 20px;border-radius:10px;cursor:pointer;transition:all .2s}
+    .clear-btn:hover{border-color:var(--error);color:var(--error)}
+    /* Unknown classes */
+    .unknown-list{padding:12px 14px;border-top:1px solid var(--border);background:var(--surface2)}
+    .unknown-title{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .unknown-chips{display:flex;flex-wrap:wrap;gap:5px}
+    .chip{font-size:.65rem;padding:3px 8px;background:color-mix(in srgb,var(--error) 12%,transparent);color:var(--error);border:1px solid color-mix(in srgb,var(--error) 30%,transparent);border-radius:999px;font-family:var(--mono)}
+    /* Info */
+    .info-section{padding:40px 32px 0;max-width:1200px;margin:0 auto}
+    .info-inner{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px 40px}
+    .info-inner h2{font-size:1.2rem;font-weight:800;margin-bottom:14px}
+    .info-inner h3{font-size:.95rem;font-weight:700;margin:24px 0 10px}
+    .info-inner p{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:12px}
+    .info-inner code{font-family:var(--mono);background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.82em;color:var(--accent)}
+    .info-inner ul{padding-left:20px;margin-bottom:12px}
+    .info-inner li{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:4px}
+    .info-inner strong{color:var(--text)}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+    .feature-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px}
+    .feature-card h4{font-size:.82rem;font-weight:700;margin-bottom:6px}
+    .feature-card p{font-size:.78rem;color:var(--muted);line-height:1.6;margin:0}
+    .faq-list{margin-top:16px}
+    .faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--surface);overflow:hidden}
+    .faq-item summary{cursor:pointer;padding:14px 18px;font-size:.88rem;font-weight:700;color:var(--text);list-style:none;position:relative;padding-right:44px}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:var(--accent);font-weight:400}
+    .faq-item[open] summary::after{content:'−'}
+    .faq-item summary:hover{color:var(--accent)}
+    .faq-body{padding:0 18px 16px;border-top:1px solid var(--border);padding-top:14px}
+    .faq-body p{margin:0;font-size:.83rem;color:var(--muted);line-height:1.75}
+    .faq-body code{font-family:var(--mono);background:var(--surface2);padding:2px 5px;border-radius:4px;font-size:.82em}
+    .last-updated-badge{text-align:center;padding:24px 32px 8px;font-size:.7rem;color:var(--muted)}
+    footer{border-top:1px solid var(--border);padding:40px 32px 24px;margin-top:40px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;max-width:1100px;margin:0 auto 32px}
+    .f-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;margin-bottom:10px}
+    .footer-brand p{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:240px}
+    .footer-col h4{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+    .footer-links{display:flex;flex-direction:column;gap:10px;list-style:none}
+    .footer-links a{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-size:.8rem;font-weight:600;opacity:.7;transition:opacity .15s}
+    .footer-links a:hover{opacity:1}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:10px}
+    .footer-bottom span{font-size:.72rem;color:var(--muted)}
+    .footer-legal{display:flex;gap:16px}
+    .footer-legal a{font-size:.72rem;color:var(--muted);text-decoration:none;transition:color .15s}
+    .footer-legal a:hover{color:var(--text)}
+    @media(max-width:820px){
+      .editor-area{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .page-wrap{padding:0 16px}
+      footer{padding:32px 16px 20px}
+      .info-section{padding-left:16px;padding-right:16px}
+      .info-inner{padding:24px 20px}
+    }
+    @media(max-width:540px){.footer-grid{grid-template-columns:1fr}.controls-bar{flex-direction:column;align-items:flex-start}}
+    /* Sidebar */
+    :root{--sb-w:240px}
+    #navSidebar{position:fixed!important;top:0!important;left:0!important;right:auto!important;height:100vh!important;width:var(--sb-w)!important;max-height:100vh!important;background:var(--surface)!important;border-right:1px solid var(--border)!important;border-bottom:none!important;padding:0!important;display:flex!important;flex-direction:column!important;z-index:200;transform:translateX(calc(-1 * var(--sb-w)));transition:transform 0.28s cubic-bezier(.4,0,.2,1)!important;overflow:hidden!important}
+    body.sb-open #navSidebar{transform:translateX(0)}
+    #sbTab{position:fixed;top:16px;right:16px;z-index:201;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);cursor:pointer;width:44px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:background .15s,border-color .15s,box-shadow .15s;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+    #sbTab:hover{background:var(--surface);border-color:var(--accent);box-shadow:0 2px 12px rgba(124,111,255,0.3)}
+    #sbTab .hb{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s,width .25s}
+    body.sb-open #sbTab .hb:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    body.sb-open #sbTab .hb:nth-child(2){opacity:0;width:0}
+    body.sb-open #sbTab .hb:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .sb-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--border);min-height:58px;flex-shrink:0}
+    .sb-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;white-space:nowrap}
+    .sb-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    .sb-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 0}
+    .sb-body::-webkit-scrollbar{width:3px}
+    .sb-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+    .sb-section-label{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 16px 4px;white-space:nowrap}
+    .sb-link{display:flex;align-items:center;gap:10px;padding:8px 16px;text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:600;font-family:var(--font);transition:all .15s;white-space:nowrap;position:relative;border-left:2px solid transparent}
+    .sb-link:hover{color:var(--text);background:var(--surface2)}
+    .sb-link.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-left-color:var(--accent)}
+    .sb-icon{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;border-radius:5px;background:var(--surface2);transition:background .15s}
+    .sb-link.active .sb-icon{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+    .sb-link:hover .sb-icon{background:var(--border)}
+    .sb-footer{border-top:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+    .sb-footer-label{font-size:.68rem;color:var(--muted);font-weight:600}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:28px;height:28px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;flex-shrink:0}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}
+    .theme-toggle .icon-moon{display:inline}
+    :root.light .theme-toggle .icon-sun{display:inline}
+    :root.light .theme-toggle .icon-moon{display:none}
+    #sbOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:199;backdrop-filter:blur(1px)}
+    #topBar{display:none;position:sticky;top:0;z-index:210;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 16px;height:52px;align-items:center;justify-content:space-between}
+    :root.light #topBar{background:rgba(255,255,255,.92)}
+    .topbar-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .topbar-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    .topbar-right{display:flex;gap:8px;align-items:center}
+    .sb-open-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;transition:all .2s;padding:0}
+    .sb-open-btn:hover{border-color:var(--accent)}
+    .sb-open-btn span{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+    body{transition:padding-left 0.28s cubic-bezier(.4,0,.2,1)}
+    body.sb-open{padding-left:var(--sb-w)}
+    .lang-switcher{padding:8px 16px}
+    .lang-opt{font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--muted);border:1px solid transparent;transition:all 0.15s;font-family:var(--font)}
+    .lang-opt:hover{border-color:var(--border);color:var(--text)}
+    .lang-opt.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    @media(max-width:768px){body,body.sb-open{padding-left:0!important}#topBar{display:flex}#sbTab{display:none}#navSidebar{width:var(--sb-w)!important;transform:translateX(calc(-1 * var(--sb-w)))!important}body.sb-open #navSidebar{transform:translateX(0)!important}}
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+    <div class="lang-switcher" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+      <a href="tailwind-converter.html" class="lang-opt active">EN</a>
+    </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la barre latérale de navigation" title="Ouvrir la navigation">
+    <span class="hb"></span><span class="hb"></span><span class="hb"></span>
+  </button>
+  <div id="topBar">
+    <a href="https://csstools.io/" class="topbar-logo">CSS<span>Tools</span>.io</a>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div class="page-wrap" id="main-content">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="https://csstools.io/">Accueil</a></li>
+        <li><span aria-current="page">Convertisseur Tailwind vers CSS natif</span></li>
+      </ol>
+    </nav>
+    <div class="page-heading">
+      <h1>Convertisseur <span>Tailwind vers CSS natif</span></h1>
+      <p>Collez du HTML avec des classes Tailwind, ou une liste de noms de classes, et obtenez instantanément les déclarations CSS pures équivalentes. Toutes les conversions s'exécutent dans votre navigateur : votre code ne quitte jamais votre machine.</p>
+    </div>
+
+    <div class="controls-bar">
+      <div class="direction-toggle" role="group" aria-label="Mode de saisie">
+        <button class="direction-btn active" id="btnHtml" onclick="setMode('html')">Entrée HTML</button>
+        <button class="direction-btn" id="btnClasses" onclick="setMode('classes')">Classes uniquement</button>
+      </div>
+      <label class="opt-label checked" id="optGrouped"><input type="checkbox" id="chkGrouped" checked="" onchange="toggleOpt(this,'optGrouped')"><span class="opt-check"></span>Grouper par élément</label>
+      <label class="opt-label checked" id="optComments"><input type="checkbox" id="chkComments" checked="" onchange="toggleOpt(this,'optComments')"><span class="opt-check"></span>Ajouter des commentaires</label>
+    </div>
+
+    <div class="editor-area">
+      <div class="editor-pane">
+        <div class="pane-header">
+          <span class="pane-title"><span class="lang-badge" id="inputBadge">HTML</span><span id="inputLabel">Entrée</span></span>
+          <div class="pane-actions">
+            <button class="pane-btn" onclick="loadExample()">Exemple</button>
+            <button class="pane-btn" onclick="clearInput()">Effacer</button>
+            <button class="pane-btn" onclick="copyInput()">Copier</button>
+          </div>
+        </div>
+        <textarea class="code-input" id="inputCode" placeholder="Paste HTML with Tailwind classes…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        <div class="stats-bar">
+          <span>Classes trouvées : <span class="stat-val" id="statClasses">0</span></span> <span>Lignes : <span class="stat-val" id="statLines">0</span></span> <span style="color:var(--muted);font-size:.6rem">Ctrl+Entrée pour convertir</span>
+        </div>
+      </div>
+      <div class="editor-pane">
+        <div class="pane-header">
+          <span class="pane-title"><span class="lang-badge css-badge">CSS</span><span>Sortie</span></span>
+          <div class="pane-actions">
+            <button class="pane-btn accent" onclick="copyOutput()" id="copyOutputBtn">Copier le CSS</button>
+            <button class="pane-btn" onclick="downloadOutput()">Télécharger</button>
+          </div>
+        </div>
+        <div class="code-output" id="outputCode"><span class="output-placeholder">Le CSS de sortie s'affichera ici après la conversion…</span></div>
+        <div class="status-bar" id="statusBar"></div>
+        <div id="unknownArea" style="display:none">
+          <div class="unknown-list">
+            <div class="unknown-title">⚠ Classes non reconnues (non converties)</div>
+            <div class="unknown-chips" id="unknownChips"></div>
+          </div>
+        </div>
+        <div class="stats-bar">
+          <span>Déclarations : <span class="stat-val" id="statDecls">—</span></span> <span>Converties : <span class="stat-val" id="statConverted">—</span></span> <span>Ignorées : <span class="stat-val" id="statSkipped">—</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="convert-row">
+      <button class="clear-btn" onclick="clearAll()">Tout effacer</button>
+      <button class="convert-btn" onclick="convert()">⚡ Convertir en CSS</button>
+    </div>
+  </div>
+
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>Du Tailwind au CSS pur — Guide complet</h2>
+      <p>Tailwind CSS est un framework utility-first dans lequel le style s'écrit en composant de petites classes à usage unique directement dans le HTML. Cet outil inverse ce processus : il lit les noms de classes Tailwind et produit les déclarations de propriétés CSS équivalentes, ce qui permet de comprendre facilement ce que fait une classe Tailwind ou de migrer entièrement hors de Tailwind.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card"><h4>🔍 Analyse adaptée au HTML</h4><p>Collez du HTML complet et le convertisseur extrait les classes de chaque élément, en regroupant le résultat par sélecteur.</p></div>
+        <div class="feature-card"><h4>📦 Couverture complète</h4><p>Couvre la mise en page, l’espacement, la typographie, les couleurs, les bordures, les effets, les transitions et les variantes responsives.</p></div>
+        <div class="feature-card"><h4>💬 Sortie commentée</h4><p>Chaque bloc de sortie est annoté avec le nom de la classe source pour faciliter les recoupements.</p></div>
+        <div class="feature-card"><h4>⚠ Suivi inconnu</h4><p>Les classes qui ne peuvent pas être traduites sont listées séparément : les utilitaires personnalisés ou les fautes de frappe sont clairement signalés.</p></div>
+      </div>
+
+      <h3>Quelles classes Tailwind sont prises en charge ?</h3>
+      <p>Le convertisseur prend en charge toute l'échelle par défaut de Tailwind v3, notamment : espacement (<code>p-4</code>, <code>m-auto</code>, <code>gap-6</code>), dimensions (<code>w-full</code>, <code>h-screen</code>, <code>max-w-lg</code>), flexbox & grid (<code>flex</code>, <code>grid</code>, <code>items-center</code>, <code>justify-between</code>), typographie (<code>text-xl</code>, <code>font-bold</code>, <code>leading-relaxed</code>), couleurs (<code>bg-blue-500</code>, <code>text-gray-900</code>), bordures (<code>rounded-lg</code>, <code>border</code>, <code>border-red-400</code>) et effets (<code>shadow-md</code>, <code>opacity-50</code>, <code>transition</code>).</p>
+
+      <h3>Variantes responsives &amp; d'état</h3>
+      <p>Les préfixes responsives de Tailwind (<code>sm:</code>, <code>md:</code>, <code>lg:</code>, <code>xl:</code>, <code>2xl:</code>) et les variantes d'état (<code>hover:</code>, <code>focus:</code>, <code>active:</code>, <code>disabled:</code>) sont convertis respectivement en media queries et en sélecteurs de pseudo-classes CSS appropriés.</p>
+
+      <h3>Quand faut-il abandonner Tailwind ?</h3>
+      <p>Tailwind est excellent pour le prototypage rapide et les design systems. Certaines équipes préfèrent toutefois le CSS pur pour : un HTML moins verbeux, une intégration plus simple avec le CSS-in-JS, une séparation des préoccupations plus stricte, ou la suppression de l'étape de build Tailwind dans les petits projets. Cet outil est aussi utile pour apprendre : voir le CSS derrière une classe comme <code>shadow-xl</code> est immédiatement instructif.</p>
+
+      <h2 style="margin-top:48px">Foire aux questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Cet outil prend-il en charge Tailwind v4 ?</summary>
+          <div class="faq-body"><p>Le convertisseur repose sur l'échelle par défaut et les correspondances d'utilitaires de Tailwind v3. Tailwind v4 a considérablement modifié le modèle de configuration : de nombreuses classes sont identiques, mais les variables CSS sous-jacentes des couleurs ont changé. La plupart des classes utilitaires v3 sont converties correctement ; les valeurs de thème personnalisées issues de configurations v4 ne seront pas reconnues.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Et les valeurs arbitraires comme w-[340px] ?</summary>
+          <div class="faq-body"><p>Les valeurs arbitraires utilisant la syntaxe à crochets de Tailwind (<code>w-[340px]</code>, <code>text-[#ff6fb0]</code>) sont analysées et converties en propriété CSS correspondante avec la valeur littérale : <code>width: 340px</code> et <code>color: #ff6fb0</code>. Cela couvre les cas d’usage les plus courants.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Puis-je utiliser cet outil pour retirer Tailwind d’un projet existant ?</summary>
+          <div class="faq-body"><p>Oui — collez le HTML de votre composant, copiez le CSS généré dans une feuille de style et remplacez les attributs class par un nom de classe sémantique. Cet outil prend en charge la traduction mécanique ; vous devrez encore regrouper les déclarations répétées et organiser l'architecture de votre CSS. Pour les gros projets, envisagez de procéder composant par composant.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Pourquoi certaines classes sont-elles indiquées comme « non reconnues » ?</summary>
+          <div class="faq-body"><p>L'outil couvre les utilitaires intégrés de Tailwind. Les utilitaires personnalisés ajoutés via <code>@layer utilities</code>, les plugins tiers (par exemple <code>@tailwindcss/typography</code>) ou les classes propres au projet définies dans <code>tailwind.config.js</code> ne figurent pas dans la table de correspondance et apparaîtront comme non reconnus. Le CSS réel de ces classes provient de votre configuration Tailwind et ne peut pas être déduit sans elle.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>La variante dark: est-elle prise en charge ?</summary>
+          <div class="faq-body"><p>La variante <code>dark:</code> est reconnue et convertie en un bloc <code>@media (prefers-color-scheme: dark)</code> qui encadre la déclaration CSS correspondante. Le mode sombre par classe (<code>.dark .element</code>) supposerait de connaître la stratégie de mode sombre de votre projet ; la media query est donc utilisée par défaut, car elle fonctionne partout.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-07-21">juillet 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+        <li><a href="../scss-converter/scss-converter.html"><span aria-hidden="true">↔</span><span>SCSS ↔ CSS</span></a></li>
+        <li><a href="../css-validator/css-validator.html"><span aria-hidden="true">✓</span><span>Validateur CSS</span></a></li>
+        <li><a href="../fluid-typography/fluid-typography.html"><span aria-hidden="true">Aa</span><span>Typographie fluide</span></a></li>
+        <li><a href="tailwind-converter.html"><span aria-hidden="true">⇢</span><span>Tailwind → CSS</span></a></li>
+        <li><a href="../css-minifier/css-minifier.html"><span aria-hidden="true">⚡</span><span>Minificateur & formateur</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+        <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CSSTools.io — Outils CSS pour développeurs</span><div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div></div>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},{"@type":"ListItem","position":2,"name":"Tailwind to Vanilla CSS Converter","item":"https://csstools.io/tailwind-converter"}]}</script>
+
+  <script>
+  // Theme init
+  const rootEl = document.documentElement;
+  if (localStorage.getItem('csstools-theme') === 'light') rootEl.classList.add('light');
+
+  let inputMode = 'html';
+
+  // ── Tailwind class map ─────────────────────────────────────
+  // Spacing scale (Tailwind default: 1 unit = 4px = 0.25rem)
+  const SPACE = {0:'0',px:'1px',0.5:'0.125rem',1:'0.25rem',1.5:'0.375rem',2:'0.5rem',2.5:'0.625rem',3:'0.75rem',3.5:'0.875rem',4:'1rem',5:'1.25rem',6:'1.5rem',7:'1.75rem',8:'2rem',9:'2.25rem',10:'2.5rem',11:'2.75rem',12:'3rem',14:'3.5rem',16:'4rem',20:'5rem',24:'6rem',28:'7rem',32:'8rem',36:'9rem',40:'10rem',44:'11rem',48:'12rem',52:'13rem',56:'14rem',60:'15rem',64:'16rem',72:'18rem',80:'20rem',96:'24rem'};
+  // Colors (subset of Tailwind palette)
+  const COLORS = {
+    'transparent':'transparent','current':'currentColor','black':'#000','white':'#fff',
+    'slate-50':'#f8fafc','slate-100':'#f1f5f9','slate-200':'#e2e8f0','slate-300':'#cbd5e1','slate-400':'#94a3b8','slate-500':'#64748b','slate-600':'#475569','slate-700':'#334155','slate-800':'#1e293b','slate-900':'#0f172a','slate-950':'#020617',
+    'gray-50':'#f9fafb','gray-100':'#f3f4f6','gray-200':'#e5e7eb','gray-300':'#d1d5db','gray-400':'#9ca3af','gray-500':'#6b7280','gray-600':'#4b5563','gray-700':'#374151','gray-800':'#1f2937','gray-900':'#111827','gray-950':'#030712',
+    'zinc-50':'#fafafa','zinc-100':'#f4f4f5','zinc-200':'#e4e4e7','zinc-300':'#d4d4d8','zinc-400':'#a1a1aa','zinc-500':'#71717a','zinc-600':'#52525b','zinc-700':'#3f3f46','zinc-800':'#27272a','zinc-900':'#18181b','zinc-950':'#09090b',
+    'red-50':'#fef2f2','red-100':'#fee2e2','red-200':'#fecaca','red-300':'#fca5a5','red-400':'#f87171','red-500':'#ef4444','red-600':'#dc2626','red-700':'#b91c1c','red-800':'#991b1b','red-900':'#7f1d1d','red-950':'#450a0a',
+    'orange-50':'#fff7ed','orange-100':'#ffedd5','orange-200':'#fed7aa','orange-300':'#fdba74','orange-400':'#fb923c','orange-500':'#f97316','orange-600':'#ea580c','orange-700':'#c2410c','orange-800':'#9a3412','orange-900':'#7c2d12',
+    'amber-400':'#fbbf24','amber-500':'#f59e0b','amber-600':'#d97706','amber-700':'#b45309',
+    'yellow-400':'#facc15','yellow-500':'#eab308',
+    'lime-400':'#a3e635','lime-500':'#84cc16',
+    'green-50':'#f0fdf4','green-100':'#dcfce7','green-200':'#bbf7d0','green-300':'#86efac','green-400':'#4ade80','green-500':'#22c55e','green-600':'#16a34a','green-700':'#15803d','green-800':'#166534','green-900':'#14532d',
+    'teal-400':'#2dd4bf','teal-500':'#14b8a6','teal-600':'#0d9488',
+    'cyan-400':'#22d3ee','cyan-500':'#06b6d4','cyan-600':'#0891b2',
+    'sky-400':'#38bdf8','sky-500':'#0ea5e9','sky-600':'#0284c7',
+    'blue-50':'#eff6ff','blue-100':'#dbeafe','blue-200':'#bfdbfe','blue-300':'#93c5fd','blue-400':'#60a5fa','blue-500':'#3b82f6','blue-600':'#2563eb','blue-700':'#1d4ed8','blue-800':'#1e40af','blue-900':'#1e3a8a',
+    'indigo-400':'#818cf8','indigo-500':'#6366f1','indigo-600':'#4f46e5','indigo-700':'#4338ca',
+    'violet-400':'#a78bfa','violet-500':'#8b5cf6','violet-600':'#7c3aed',
+    'purple-400':'#c084fc','purple-500':'#a855f7','purple-600':'#9333ea','purple-700':'#7e22ce',
+    'fuchsia-400':'#e879f9','fuchsia-500':'#d946ef',
+    'pink-400':'#f472b6','pink-500':'#ec4899','pink-600':'#db2777',
+    'rose-400':'#fb7185','rose-500':'#f43f5e','rose-600':'#e11d48',
+  };
+
+  const FONT_SIZE = {'xs':'0.75rem','sm':'0.875rem','base':'1rem','lg':'1.125rem','xl':'1.25rem','2xl':'1.5rem','3xl':'1.875rem','4xl':'2.25rem','5xl':'3rem','6xl':'3.75rem','7xl':'4.5rem','8xl':'6rem','9xl':'8rem'};
+  const FONT_WEIGHT = {'thin':'100','extralight':'200','light':'300','normal':'400','medium':'500','semibold':'600','bold':'700','extrabold':'800','black':'900'};
+  const LEADING = {'none':'1','tight':'1.25','snug':'1.375','normal':'1.5','relaxed':'1.625','loose':'2'};
+  const TRACKING = {'tighter':'-0.05em','tight':'-0.025em','normal':'0em','wide':'0.025em','wider':'0.05em','widest':'0.1em'};
+  const ROUNDED = {'none':'0px','sm':'0.125rem','DEFAULT':'0.25rem','md':'0.375rem','lg':'0.5rem','xl':'0.75rem','2xl':'1rem','3xl':'1.5rem','full':'9999px'};
+  const SHADOW = {
+    'sm':'0 1px 2px 0 rgb(0 0 0 / 0.05)',
+    'DEFAULT':'0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
+    'md':'0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
+    'lg':'0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+    'xl':'0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
+    '2xl':'0 25px 50px -12px rgb(0 0 0 / 0.25)',
+    'inner':'inset 0 2px 4px 0 rgb(0 0 0 / 0.05)',
+    'none':'none',
+  };
+  const OPACITY = {'0':'0','5':'0.05','10':'0.1','15':'0.15','20':'0.2','25':'0.25','30':'0.3','40':'0.4','50':'0.5','60':'0.6','70':'0.7','75':'0.75','80':'0.8','90':'0.9','95':'0.95','100':'1'};
+  const BLUR = {'none':'0','sm':'4px','DEFAULT':'8px','md':'12px','lg':'16px','xl':'24px','2xl':'40px','3xl':'64px'};
+  const TRANSITION_PROP = {
+    'DEFAULT':'color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter',
+    'none':'none','all':'all','colors':'color, background-color, border-color, text-decoration-color, fill, stroke',
+    'opacity':'opacity','shadow':'box-shadow','transform':'transform',
+  };
+  const DURATION = {'0':'0s','75':'75ms','100':'100ms','150':'150ms','200':'200ms','300':'300ms','500':'500ms','700':'700ms','1000':'1000ms'};
+  const EASE = {'linear':'linear','in':'cubic-bezier(0.4, 0, 1, 1)','out':'cubic-bezier(0, 0, 0.2, 1)','in-out':'cubic-bezier(0.4, 0, 0.2, 1)'};
+  const BREAKPOINTS = {sm:'640px',md:'768px',lg:'1024px',xl:'1280px','2xl':'1536px'};
+  const MAX_W = {'none':'none','xs':'20rem','sm':'24rem','md':'28rem','lg':'32rem','xl':'36rem','2xl':'42rem','3xl':'48rem','4xl':'56rem','5xl':'64rem','6xl':'72rem','7xl':'80rem','full':'100%','min':'min-content','max':'max-content','fit':'fit-content','prose':'65ch','screen-sm':'640px','screen-md':'768px','screen-lg':'1024px','screen-xl':'1280px','screen-2xl':'1536px'};
+
+  function sp(k) { return SPACE[k]; }
+
+  function convertClass(cls) {
+    // Arbitrary value: class-[value]
+    const arbMatch = cls.match(/^([\w-]+)-\[(.+)\]$/);
+    if (arbMatch) {
+      const [, base, val] = arbMatch;
+      const arbMap = {
+        'w':'width','h':'height','min-w':'min-width','max-w':'max-width','min-h':'min-height','max-h':'max-height',
+        'm':'margin','mx':'margin-inline','my':'margin-block','mt':'margin-top','mr':'margin-right','mb':'margin-bottom','ml':'margin-left','ms':'margin-inline-start','me':'margin-inline-end',
+        'p':'padding','px':'padding-inline','py':'padding-block','pt':'padding-top','pr':'padding-right','pb':'padding-bottom','pl':'padding-left','ps':'padding-inline-start','pe':'padding-inline-end',
+        'text':'font-size','leading':'line-height','tracking':'letter-spacing',
+        'bg':'background-color','text-color':'color','border':'border-color',
+        'rounded':'border-radius','gap':'gap','col-span':'grid-column','row-span':'grid-row',
+        'top':'top','right':'right','bottom':'bottom','left':'left','inset':'inset',
+        'z':'z-index','opacity':'opacity','translate-x':'--tw-translate-x','translate-y':'--tw-translate-y',
+      };
+      if (arbMap[base]) return { [arbMap[base]]: val };
+      return null;
+    }
+
+    // State variants
+    const stateVariants = {hover:'hover',focus:'focus',active:'active',disabled:'disabled',visited:'visited','focus-within':'focus-within','focus-visible':'focus-visible','placeholder':'placeholder','first':'first-child','last':'last-child','odd':'nth-child(odd)','even':'nth-child(even)'};
+    const darkMatch = cls.match(/^dark:(.+)$/);
+    if (darkMatch) {
+      const inner = convertClass(darkMatch[1]);
+      if (inner) return { _dark: inner };
+      return null;
+    }
+    for (const [variant, pseudo] of Object.entries(stateVariants)) {
+      if (cls.startsWith(variant+':')) {
+        const inner = convertClass(cls.slice(variant.length+1));
+        if (inner) return { _pseudo: pseudo, ...inner };
+        return null;
+      }
+    }
+    // Responsive
+    for (const [bp, px] of Object.entries(BREAKPOINTS)) {
+      if (cls.startsWith(bp+':')) {
+        const inner = convertClass(cls.slice(bp.length+1));
+        if (inner) return { _responsive: px, ...inner };
+        return null;
+      }
+    }
+
+    // Display
+    if (cls==='block') return {'display':'block'};
+    if (cls==='inline-block') return {'display':'inline-block'};
+    if (cls==='inline') return {'display':'inline'};
+    if (cls==='flex') return {'display':'flex'};
+    if (cls==='inline-flex') return {'display':'inline-flex'};
+    if (cls==='grid') return {'display':'grid'};
+    if (cls==='inline-grid') return {'display':'inline-grid'};
+    if (cls==='hidden') return {'display':'none'};
+    if (cls==='contents') return {'display':'contents'};
+    if (cls==='flow-root') return {'display':'flow-root'};
+    if (cls==='table') return {'display':'table'};
+    if (cls==='table-row') return {'display':'table-row'};
+    if (cls==='table-cell') return {'display':'table-cell'};
+
+    // Position
+    if (cls==='static') return {'position':'static'};
+    if (cls==='fixed') return {'position':'fixed'};
+    if (cls==='absolute') return {'position':'absolute'};
+    if (cls==='relative') return {'position':'relative'};
+    if (cls==='sticky') return {'position':'sticky'};
+
+    // Overflow
+    if (cls==='overflow-auto') return {'overflow':'auto'};
+    if (cls==='overflow-hidden') return {'overflow':'hidden'};
+    if (cls==='overflow-clip') return {'overflow':'clip'};
+    if (cls==='overflow-visible') return {'overflow':'visible'};
+    if (cls==='overflow-scroll') return {'overflow':'scroll'};
+    if (cls==='overflow-x-auto') return {'overflow-x':'auto'};
+    if (cls==='overflow-y-auto') return {'overflow-y':'auto'};
+    if (cls==='overflow-x-hidden') return {'overflow-x':'hidden'};
+    if (cls==='overflow-y-hidden') return {'overflow-y':'hidden'};
+
+    // Visibility
+    if (cls==='visible') return {'visibility':'visible'};
+    if (cls==='invisible') return {'visibility':'hidden'};
+    if (cls==='collapse') return {'visibility':'collapse'};
+
+    // Box sizing
+    if (cls==='box-border') return {'box-sizing':'border-box'};
+    if (cls==='box-content') return {'box-sizing':'content-box'};
+
+    // Float/clear
+    if (cls==='float-right') return {'float':'right'};
+    if (cls==='float-left') return {'float':'left'};
+    if (cls==='float-none') return {'float':'none'};
+    if (cls==='clear-left') return {'clear':'left'};
+    if (cls==='clear-right') return {'clear':'right'};
+    if (cls==='clear-both') return {'clear':'both'};
+
+    // Flexbox
+    if (cls==='flex-row') return {'flex-direction':'row'};
+    if (cls==='flex-row-reverse') return {'flex-direction':'row-reverse'};
+    if (cls==='flex-col') return {'flex-direction':'column'};
+    if (cls==='flex-col-reverse') return {'flex-direction':'column-reverse'};
+    if (cls==='flex-wrap') return {'flex-wrap':'wrap'};
+    if (cls==='flex-nowrap') return {'flex-wrap':'nowrap'};
+    if (cls==='flex-wrap-reverse') return {'flex-wrap':'wrap-reverse'};
+    if (cls==='flex-1') return {'flex':'1 1 0%'};
+    if (cls==='flex-auto') return {'flex':'1 1 auto'};
+    if (cls==='flex-initial') return {'flex':'0 1 auto'};
+    if (cls==='flex-none') return {'flex':'none'};
+    if (cls==='flex-grow'||cls==='grow') return {'flex-grow':'1'};
+    if (cls==='flex-shrink'||cls==='shrink') return {'flex-shrink':'1'};
+    if (cls==='flex-grow-0'||cls==='grow-0') return {'flex-grow':'0'};
+    if (cls==='flex-shrink-0'||cls==='shrink-0') return {'flex-shrink':'0'};
+    if (cls==='items-start') return {'align-items':'flex-start'};
+    if (cls==='items-end') return {'align-items':'flex-end'};
+    if (cls==='items-center') return {'align-items':'center'};
+    if (cls==='items-baseline') return {'align-items':'baseline'};
+    if (cls==='items-stretch') return {'align-items':'stretch'};
+    if (cls==='justify-start') return {'justify-content':'flex-start'};
+    if (cls==='justify-end') return {'justify-content':'flex-end'};
+    if (cls==='justify-center') return {'justify-content':'center'};
+    if (cls==='justify-between') return {'justify-content':'space-between'};
+    if (cls==='justify-around') return {'justify-content':'space-around'};
+    if (cls==='justify-evenly') return {'justify-content':'space-evenly'};
+    if (cls==='content-center') return {'align-content':'center'};
+    if (cls==='content-start') return {'align-content':'flex-start'};
+    if (cls==='content-end') return {'align-content':'flex-end'};
+    if (cls==='content-between') return {'align-content':'space-between'};
+    if (cls==='self-auto') return {'align-self':'auto'};
+    if (cls==='self-start') return {'align-self':'flex-start'};
+    if (cls==='self-end') return {'align-self':'flex-end'};
+    if (cls==='self-center') return {'align-self':'center'};
+    if (cls==='self-stretch') return {'align-self':'stretch'};
+    if (cls==='self-baseline') return {'align-self':'baseline'};
+    if (cls==='justify-self-auto') return {'justify-self':'auto'};
+    if (cls==='justify-self-start') return {'justify-self':'start'};
+    if (cls==='justify-self-end') return {'justify-self':'end'};
+    if (cls==='justify-self-center') return {'justify-self':'center'};
+    if (cls==='justify-self-stretch') return {'justify-self':'stretch'};
+    if (cls==='place-content-center') return {'place-content':'center'};
+    if (cls==='place-items-center') return {'place-items':'center'};
+    if (cls==='place-self-center') return {'place-self':'center'};
+
+    // Grid
+    const gridColsM = cls.match(/^grid-cols-(\d+)$/);
+    if (gridColsM) return {'grid-template-columns': `repeat(${gridColsM[1]}, minmax(0, 1fr))`};
+    const gridRowsM = cls.match(/^grid-rows-(\d+)$/);
+    if (gridRowsM) return {'grid-template-rows': `repeat(${gridRowsM[1]}, minmax(0, 1fr))`};
+    if (cls==='grid-cols-none') return {'grid-template-columns':'none'};
+    if (cls==='grid-rows-none') return {'grid-template-rows':'none'};
+    if (cls==='auto-cols-auto') return {'grid-auto-columns':'auto'};
+    if (cls==='auto-cols-min') return {'grid-auto-columns':'min-content'};
+    if (cls==='auto-cols-max') return {'grid-auto-columns':'max-content'};
+    if (cls==='auto-cols-fr') return {'grid-auto-columns':'minmax(0, 1fr)'};
+    if (cls==='auto-rows-auto') return {'grid-auto-rows':'auto'};
+    if (cls==='auto-rows-fr') return {'grid-auto-rows':'minmax(0, 1fr)'};
+    if (cls==='grid-flow-row') return {'grid-auto-flow':'row'};
+    if (cls==='grid-flow-col') return {'grid-auto-flow':'column'};
+    if (cls==='grid-flow-dense') return {'grid-auto-flow':'dense'};
+    const colSpanM = cls.match(/^col-span-(\d+|full)$/);
+    if (colSpanM) return {'grid-column': colSpanM[1]==='full' ? '1 / -1' : `span ${colSpanM[1]} / span ${colSpanM[1]}`};
+    const rowSpanM = cls.match(/^row-span-(\d+|full)$/);
+    if (rowSpanM) return {'grid-row': rowSpanM[1]==='full' ? '1 / -1' : `span ${rowSpanM[1]} / span ${rowSpanM[1]}`};
+
+    // Gap
+    const gapM = cls.match(/^gap-(.+)$/);
+    if (gapM && sp(gapM[1])) return {'gap': sp(gapM[1])};
+    const gapXM = cls.match(/^gap-x-(.+)$/);
+    if (gapXM && sp(gapXM[1])) return {'column-gap': sp(gapXM[1])};
+    const gapYM = cls.match(/^gap-y-(.+)$/);
+    if (gapYM && sp(gapYM[1])) return {'row-gap': sp(gapYM[1])};
+
+    // Sizing
+    const wM = cls.match(/^w-(.+)$/);
+    if (wM) {
+      const v = wM[1];
+      if (sp(v)) return {'width': sp(v)};
+      if (v==='full') return {'width':'100%'};
+      if (v==='screen') return {'width':'100vw'};
+      if (v==='svw') return {'width':'100svw'};
+      if (v==='dvw') return {'width':'100dvw'};
+      if (v==='min') return {'width':'min-content'};
+      if (v==='max') return {'width':'max-content'};
+      if (v==='fit') return {'width':'fit-content'};
+      if (v==='auto') return {'width':'auto'};
+      if (v==='1/2') return {'width':'50%'};
+      if (v==='1/3') return {'width':'33.333333%'};
+      if (v==='2/3') return {'width':'66.666667%'};
+      if (v==='1/4') return {'width':'25%'};
+      if (v==='3/4') return {'width':'75%'};
+    }
+    const hM = cls.match(/^h-(.+)$/);
+    if (hM) {
+      const v = hM[1];
+      if (sp(v)) return {'height': sp(v)};
+      if (v==='full') return {'height':'100%'};
+      if (v==='screen') return {'height':'100vh'};
+      if (v==='svh') return {'height':'100svh'};
+      if (v==='dvh') return {'height':'100dvh'};
+      if (v==='min') return {'height':'min-content'};
+      if (v==='max') return {'height':'max-content'};
+      if (v==='fit') return {'height':'fit-content'};
+      if (v==='auto') return {'height':'auto'};
+    }
+    const maxWM = cls.match(/^max-w-(.+)$/);
+    if (maxWM && MAX_W[maxWM[1]]) return {'max-width': MAX_W[maxWM[1]]};
+    const minWM = cls.match(/^min-w-(.+)$/);
+    if (minWM) {
+      const v = minWM[1];
+      if (v==='0') return {'min-width':'0px'};
+      if (v==='full') return {'min-width':'100%'};
+      if (v==='min') return {'min-width':'min-content'};
+      if (v==='max') return {'min-width':'max-content'};
+      if (v==='fit') return {'min-width':'fit-content'};
+    }
+    const maxHM = cls.match(/^max-h-(.+)$/);
+    if (maxHM) {
+      const v = maxHM[1];
+      if (sp(v)) return {'max-height': sp(v)};
+      if (v==='full') return {'max-height':'100%'};
+      if (v==='screen') return {'max-height':'100vh'};
+      if (v==='svh') return {'max-height':'100svh'};
+      if (v==='dvh') return {'max-height':'100dvh'};
+      if (v==='none') return {'max-height':'none'};
+    }
+    const minHM = cls.match(/^min-h-(.+)$/);
+    if (minHM) {
+      const v = minHM[1];
+      if (v==='0') return {'min-height':'0px'};
+      if (v==='full') return {'min-height':'100%'};
+      if (v==='screen') return {'min-height':'100vh'};
+      if (v==='svh') return {'min-height':'100svh'};
+      if (v==='dvh') return {'min-height':'100dvh'};
+      if (sp(v)) return {'min-height': sp(v)};
+    }
+    if (cls==='size-full') return {'width':'100%','height':'100%'};
+
+    // Spacing — padding
+    const p4 = cls.match(/^p-(.+)$/); if (p4 && sp(p4[1])) return {'padding': sp(p4[1])};
+    const px4 = cls.match(/^px-(.+)$/); if (px4 && sp(px4[1])) return {'padding-left': sp(px4[1]),'padding-right': sp(px4[1])};
+    const py4 = cls.match(/^py-(.+)$/); if (py4 && sp(py4[1])) return {'padding-top': sp(py4[1]),'padding-bottom': sp(py4[1])};
+    const pt4 = cls.match(/^pt-(.+)$/); if (pt4 && sp(pt4[1])) return {'padding-top': sp(pt4[1])};
+    const pr4 = cls.match(/^pr-(.+)$/); if (pr4 && sp(pr4[1])) return {'padding-right': sp(pr4[1])};
+    const pb4 = cls.match(/^pb-(.+)$/); if (pb4 && sp(pb4[1])) return {'padding-bottom': sp(pb4[1])};
+    const pl4 = cls.match(/^pl-(.+)$/); if (pl4 && sp(pl4[1])) return {'padding-left': sp(pl4[1])};
+    const ps4 = cls.match(/^ps-(.+)$/); if (ps4 && sp(ps4[1])) return {'padding-inline-start': sp(ps4[1])};
+    const pe4 = cls.match(/^pe-(.+)$/); if (pe4 && sp(pe4[1])) return {'padding-inline-end': sp(pe4[1])};
+
+    // Spacing — margin
+    const m4 = cls.match(/^m-(.+)$/); if (m4) { if (m4[1]==='auto') return {'margin':'auto'}; if (sp(m4[1])) return {'margin': sp(m4[1])}; }
+    const mx4 = cls.match(/^mx-(.+)$/); if (mx4) { if (mx4[1]==='auto') return {'margin-left':'auto','margin-right':'auto'}; if (sp(mx4[1])) return {'margin-left': sp(mx4[1]),'margin-right': sp(mx4[1])}; }
+    const my4 = cls.match(/^my-(.+)$/); if (my4 && sp(my4[1])) return {'margin-top': sp(my4[1]),'margin-bottom': sp(my4[1])};
+    const mt4 = cls.match(/^mt-(.+)$/); if (mt4) { if (mt4[1]==='auto') return {'margin-top':'auto'}; if (sp(mt4[1])) return {'margin-top': sp(mt4[1])}; }
+    const mr4 = cls.match(/^mr-(.+)$/); if (mr4) { if (mr4[1]==='auto') return {'margin-right':'auto'}; if (sp(mr4[1])) return {'margin-right': sp(mr4[1])}; }
+    const mb4 = cls.match(/^mb-(.+)$/); if (mb4) { if (mb4[1]==='auto') return {'margin-bottom':'auto'}; if (sp(mb4[1])) return {'margin-bottom': sp(mb4[1])}; }
+    const ml4 = cls.match(/^ml-(.+)$/); if (ml4) { if (ml4[1]==='auto') return {'margin-left':'auto'}; if (sp(ml4[1])) return {'margin-left': sp(ml4[1])}; }
+    if (cls==='-mx-auto') return {'margin-left':'auto','margin-right':'auto'};
+
+    // Inset / position
+    const insetM = cls.match(/^inset-(.+)$/);
+    if (insetM) { const v=insetM[1]; if (sp(v)) return {'inset': sp(v)}; if (v==='auto') return {'inset':'auto'}; if (v==='full') return {'inset':'100%'}; if (v==='1/2') return {'inset':'50%'}; }
+    const topM = cls.match(/^top-(.+)$/); if (topM) { const v=topM[1]; if (sp(v)) return {'top': sp(v)}; if (v==='auto') return {'top':'auto'}; if (v==='full') return {'top':'100%'}; if (v==='1/2') return {'top':'50%'}; }
+    const rightM = cls.match(/^right-(.+)$/); if (rightM) { const v=rightM[1]; if (sp(v)) return {'right': sp(v)}; if (v==='auto') return {'right':'auto'}; }
+    const bottomM = cls.match(/^bottom-(.+)$/); if (bottomM) { const v=bottomM[1]; if (sp(v)) return {'bottom': sp(v)}; if (v==='auto') return {'bottom':'auto'}; }
+    const leftM = cls.match(/^left-(.+)$/); if (leftM) { const v=leftM[1]; if (sp(v)) return {'left': sp(v)}; if (v==='auto') return {'left':'auto'}; }
+
+    // Z-index
+    const zM = cls.match(/^z-(.+)$/); if (zM) { const v={'auto':'auto','0':'0','10':'10','20':'20','30':'30','40':'40','50':'50'}[zM[1]]; if (v) return {'z-index':v}; }
+
+    // Typography
+    const textM = cls.match(/^text-(.+)$/);
+    if (textM) {
+      const v = textM[1];
+      if (FONT_SIZE[v]) return {'font-size': FONT_SIZE[v]};
+      if (COLORS[v]) return {'color': COLORS[v]};
+      if (v==='left') return {'text-align':'left'};
+      if (v==='center') return {'text-align':'center'};
+      if (v==='right') return {'text-align':'right'};
+      if (v==='justify') return {'text-align':'justify'};
+      if (v==='start') return {'text-align':'start'};
+      if (v==='end') return {'text-align':'end'};
+      if (v==='uppercase') return {'text-transform':'uppercase'};
+      if (v==='lowercase') return {'text-transform':'lowercase'};
+      if (v==='capitalize') return {'text-transform':'capitalize'};
+      if (v==='normal-case') return {'text-transform':'none'};
+      if (v==='wrap') return {'text-wrap':'wrap'};
+      if (v==='nowrap') return {'text-wrap':'nowrap'};
+      if (v==='balance') return {'text-wrap':'balance'};
+      if (v==='ellipsis') return {'text-overflow':'ellipsis'};
+      if (v==='clip') return {'text-overflow':'clip'};
+      if (v==='underline') return {'text-decoration-line':'underline'};
+      if (v==='overline') return {'text-decoration-line':'overline'};
+      if (v==='line-through') return {'text-decoration-line':'line-through'};
+      if (v==='no-underline') return {'text-decoration-line':'none'};
+    }
+    const fontM = cls.match(/^font-(.+)$/);
+    if (fontM) {
+      const v = fontM[1];
+      if (FONT_WEIGHT[v]) return {'font-weight': FONT_WEIGHT[v]};
+      if (v==='sans') return {'font-family':"ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'"};
+      if (v==='serif') return {'font-family':"ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif"};
+      if (v==='mono') return {'font-family':"ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"};
+      if (v==='italic') return {'font-style':'italic'};
+      if (v==='not-italic') return {'font-style':'normal'};
+    }
+    const leadM = cls.match(/^leading-(.+)$/); if (leadM && LEADING[leadM[1]]) return {'line-height': LEADING[leadM[1]]};
+    if (cls.match(/^leading-\d/)) { const v = cls.replace('leading-',''); if (sp(v)) return {'line-height': sp(v)}; }
+    const trackM = cls.match(/^tracking-(.+)$/); if (trackM && TRACKING[trackM[1]]) return {'letter-spacing': TRACKING[trackM[1]]};
+    if (cls==='italic') return {'font-style':'italic'};
+    if (cls==='not-italic') return {'font-style':'normal'};
+    if (cls==='underline') return {'text-decoration-line':'underline'};
+    if (cls==='line-through') return {'text-decoration-line':'line-through'};
+    if (cls==='no-underline') return {'text-decoration-line':'none'};
+    if (cls==='antialiased') return {'-webkit-font-smoothing':'antialiased','-moz-osx-font-smoothing':'grayscale'};
+    if (cls==='subpixel-antialiased') return {'-webkit-font-smoothing':'auto','-moz-osx-font-smoothing':'auto'};
+    if (cls==='truncate') return {'overflow':'hidden','text-overflow':'ellipsis','white-space':'nowrap'};
+    if (cls==='whitespace-normal') return {'white-space':'normal'};
+    if (cls==='whitespace-nowrap') return {'white-space':'nowrap'};
+    if (cls==='whitespace-pre') return {'white-space':'pre'};
+    if (cls==='whitespace-pre-line') return {'white-space':'pre-line'};
+    if (cls==='whitespace-pre-wrap') return {'white-space':'pre-wrap'};
+    if (cls==='break-normal') return {'overflow-wrap':'normal','word-break':'normal'};
+    if (cls==='break-words') return {'overflow-wrap':'break-word'};
+    if (cls==='break-all') return {'word-break':'break-all'};
+    if (cls==='break-keep') return {'word-break':'keep-all'};
+
+    // Colors — background
+    const bgM = cls.match(/^bg-(.+)$/);
+    if (bgM) {
+      const v = bgM[1];
+      if (COLORS[v]) return {'background-color': COLORS[v]};
+      if (v==='transparent') return {'background-color':'transparent'};
+      if (v==='inherit') return {'background-color':'inherit'};
+      if (v==='current') return {'background-color':'currentColor'};
+      if (v==='fixed') return {'background-attachment':'fixed'};
+      if (v==='local') return {'background-attachment':'local'};
+      if (v==='scroll') return {'background-attachment':'scroll'};
+      if (v==='clip-border') return {'background-clip':'border-box'};
+      if (v==='clip-padding') return {'background-clip':'padding-box'};
+      if (v==='clip-content') return {'background-clip':'content-box'};
+      if (v==='clip-text') return {'background-clip':'text'};
+      if (v==='no-repeat') return {'background-repeat':'no-repeat'};
+      if (v==='repeat') return {'background-repeat':'repeat'};
+      if (v==='cover') return {'background-size':'cover'};
+      if (v==='contain') return {'background-size':'contain'};
+      if (v==='center') return {'background-position':'center'};
+      if (v==='top') return {'background-position':'top'};
+      if (v==='bottom') return {'background-position':'bottom'};
+      if (v==='left') return {'background-position':'left'};
+      if (v==='right') return {'background-position':'right'};
+    }
+
+    // Border
+    const borderM = cls.match(/^border-(.+)$/);
+    if (borderM) {
+      const v = borderM[1];
+      if (v==='solid') return {'border-style':'solid'};
+      if (v==='dashed') return {'border-style':'dashed'};
+      if (v==='dotted') return {'border-style':'dotted'};
+      if (v==='double') return {'border-style':'double'};
+      if (v==='hidden') return {'border-style':'hidden'};
+      if (v==='none') return {'border-style':'none'};
+      if (v==='t') return {'border-top-width':'1px'};
+      if (v==='r') return {'border-right-width':'1px'};
+      if (v==='b') return {'border-bottom-width':'1px'};
+      if (v==='l') return {'border-left-width':'1px'};
+      if (v==='x') return {'border-left-width':'1px','border-right-width':'1px'};
+      if (v==='y') return {'border-top-width':'1px','border-bottom-width':'1px'};
+      if (v==='0') return {'border-width':'0px'};
+      if (v==='2') return {'border-width':'2px'};
+      if (v==='4') return {'border-width':'4px'};
+      if (v==='8') return {'border-width':'8px'};
+      if (v==='collapse') return {'border-collapse':'collapse'};
+      if (v==='separate') return {'border-collapse':'separate'};
+      if (COLORS[v]) return {'border-color': COLORS[v]};
+    }
+    if (cls==='border') return {'border-width':'1px'};
+
+    // Border radius
+    const rndM = cls.match(/^rounded(?:-(.+))?$/);
+    if (rndM) {
+      const v = rndM[1] || 'DEFAULT';
+      if (ROUNDED[v]) return {'border-radius': ROUNDED[v]};
+      if (v==='t' ) return {'border-top-left-radius':ROUNDED.DEFAULT,'border-top-right-radius':ROUNDED.DEFAULT};
+      if (v==='b' ) return {'border-bottom-left-radius':ROUNDED.DEFAULT,'border-bottom-right-radius':ROUNDED.DEFAULT};
+      if (v==='l' ) return {'border-top-left-radius':ROUNDED.DEFAULT,'border-bottom-left-radius':ROUNDED.DEFAULT};
+      if (v==='r' ) return {'border-top-right-radius':ROUNDED.DEFAULT,'border-bottom-right-radius':ROUNDED.DEFAULT};
+      const rndSzM = v.match(/^(t|b|l|r|tl|tr|bl|br)-(.+)$/);
+      if (rndSzM && ROUNDED[rndSzM[2]]) {
+        const side = rndSzM[1], sz = ROUNDED[rndSzM[2]];
+        const map = {t:['border-top-left-radius','border-top-right-radius'],b:['border-bottom-left-radius','border-bottom-right-radius'],l:['border-top-left-radius','border-bottom-left-radius'],r:['border-top-right-radius','border-bottom-right-radius'],tl:['border-top-left-radius'],tr:['border-top-right-radius'],bl:['border-bottom-left-radius'],br:['border-bottom-right-radius']};
+        if (map[side]) return Object.fromEntries(map[side].map(k=>[k,sz]));
+      }
+    }
+
+    // Outline
+    if (cls==='outline') return {'outline-style':'solid'};
+    if (cls==='outline-none') return {'outline':'2px solid transparent','outline-offset':'2px'};
+    if (cls==='outline-dashed') return {'outline-style':'dashed'};
+    if (cls==='outline-dotted') return {'outline-style':'dotted'};
+    if (cls==='outline-double') return {'outline-style':'double'};
+    const outlineWM = cls.match(/^outline-(\d+)$/); if (outlineWM) return {'outline-width': outlineWM[1]+'px'};
+    const outlineOffM = cls.match(/^outline-offset-(\d+)$/); if (outlineOffM) return {'outline-offset': outlineOffM[1]+'px'};
+
+    // Ring (simplified)
+    if (cls==='ring') return {'box-shadow':'var(--tw-ring-shadow, 0 0 #0000), 0 0 0 3px rgb(59 130 246 / 0.5)'};
+    if (cls==='ring-0') return {'box-shadow':'0 0 0 0px'};
+    const ringM = cls.match(/^ring-(\d+)$/); if (ringM) return {'box-shadow': `0 0 0 ${ringM[1]}px rgb(59 130 246 / 0.5)`};
+    const ringColorM = cls.match(/^ring-(.+)$/); if (ringColorM && COLORS[ringColorM[1]]) return {'--tw-ring-color': COLORS[ringColorM[1]]};
+
+    // Shadow
+    const shadowM = cls.match(/^shadow(?:-(.+))?$/);
+    if (shadowM) {
+      const v = shadowM[1] || 'DEFAULT';
+      if (SHADOW[v]) return {'box-shadow': SHADOW[v]};
+    }
+
+    // Opacity
+    const opM = cls.match(/^opacity-(.+)$/); if (opM && OPACITY[opM[1]]) return {'opacity': OPACITY[opM[1]]};
+
+    // Cursor
+    const cursorM = cls.match(/^cursor-(.+)$/);
+    if (cursorM) { const cursors = ['auto','default','pointer','wait','text','move','help','not-allowed','none','context-menu','progress','cell','crosshair','vertical-text','alias','copy','no-drop','grab','grabbing','all-scroll','col-resize','row-resize','n-resize','e-resize','s-resize','w-resize','ne-resize','nw-resize','se-resize','sw-resize','ew-resize','ns-resize','nesw-resize','nwse-resize','zoom-in','zoom-out']; if (cursors.includes(cursorM[1])) return {'cursor': cursorM[1]}; }
+
+    // Pointer events
+    if (cls==='pointer-events-none') return {'pointer-events':'none'};
+    if (cls==='pointer-events-auto') return {'pointer-events':'auto'};
+
+    // User select
+    if (cls==='select-none') return {'user-select':'none'};
+    if (cls==='select-text') return {'user-select':'text'};
+    if (cls==='select-all') return {'user-select':'all'};
+    if (cls==='select-auto') return {'user-select':'auto'};
+
+    // Object fit
+    const objM = cls.match(/^object-(.+)$/);
+    if (objM) { const fits=['contain','cover','fill','none','scale-down']; if (fits.includes(objM[1])) return {'object-fit': objM[1]}; if (objM[1]==='top') return {'object-position':'top'}; if (objM[1]==='center') return {'object-position':'center'}; if (objM[1]==='bottom') return {'object-position':'bottom'}; }
+
+    // Aspect ratio
+    if (cls==='aspect-auto') return {'aspect-ratio':'auto'};
+    if (cls==='aspect-square') return {'aspect-ratio':'1 / 1'};
+    if (cls==='aspect-video') return {'aspect-ratio':'16 / 9'};
+
+    // List style
+    if (cls==='list-none') return {'list-style-type':'none'};
+    if (cls==='list-disc') return {'list-style-type':'disc'};
+    if (cls==='list-decimal') return {'list-style-type':'decimal'};
+
+    // Transition
+    const transM = cls.match(/^transition(?:-(.+))?$/);
+    if (transM) {
+      const v = transM[1] || 'DEFAULT';
+      if (TRANSITION_PROP[v]) return {'transition-property': TRANSITION_PROP[v],'transition-timing-function':'cubic-bezier(0.4, 0, 0.2, 1)','transition-duration':'150ms'};
+    }
+    const durM = cls.match(/^duration-(.+)$/); if (durM && DURATION[durM[1]]) return {'transition-duration': DURATION[durM[1]]};
+    const easeM = cls.match(/^ease-(.+)$/); if (easeM && EASE[easeM[1]]) return {'transition-timing-function': EASE[easeM[1]]};
+    const delayM = cls.match(/^delay-(.+)$/); if (delayM && DURATION[delayM[1]]) return {'transition-delay': DURATION[delayM[1]]};
+
+    // Transform
+    if (cls==='transform') return {'transform':'var(--tw-transform)'};
+    if (cls==='transform-none') return {'transform':'none'};
+    const scaleM = cls.match(/^scale-(.+)$/); if (scaleM && OPACITY[scaleM[1]]) return {'transform': `scale(${OPACITY[scaleM[1]]})`};
+    const rotateM = cls.match(/^rotate-(.+)$/); if (rotateM) return {'transform': `rotate(${rotateM[1]}deg)`};
+    const txM = cls.match(/^translate-x-(.+)$/); if (txM) { const v = txM[1]; if (sp(v)) return {'--tw-translate-x': sp(v),'transform':'translateX(var(--tw-translate-x))'}; if (v==='1/2') return {'--tw-translate-x':'50%','transform':'translateX(50%)'}; if (v==='full') return {'--tw-translate-x':'100%','transform':'translateX(100%)'}; }
+    const tyM = cls.match(/^translate-y-(.+)$/); if (tyM) { const v = tyM[1]; if (sp(v)) return {'--tw-translate-y': sp(v),'transform':'translateY(var(--tw-translate-y))'}; if (v==='1/2') return {'--tw-translate-y':'50%','transform':'translateY(50%)'}; if (v==='full') return {'--tw-translate-y':'100%','transform':'translateY(100%)'}; if (v==='-1/2') return {'--tw-translate-y':'-50%','transform':'translateY(-50%)'}; }
+    const skewXM = cls.match(/^skew-x-(.+)$/); if (skewXM) return {'transform': `skewX(${skewXM[1]}deg)`};
+    const skewYM = cls.match(/^skew-y-(.+)$/); if (skewYM) return {'transform': `skewY(${skewYM[1]}deg)`};
+
+    // Backdrop / Filter
+    const blurM = cls.match(/^blur(?:-(.+))?$/);
+    if (blurM) { const v = blurM[1]||'DEFAULT'; if (BLUR[v]) return {'filter': `blur(${BLUR[v]})`}; }
+    const bdBlurM = cls.match(/^backdrop-blur(?:-(.+))?$/);
+    if (bdBlurM) { const v = bdBlurM[1]||'DEFAULT'; if (BLUR[v]) return {'backdrop-filter': `blur(${BLUR[v]})`}; }
+    if (cls==='backdrop-filter') return {'backdrop-filter':'var(--tw-backdrop-blur)'};
+    if (cls==='backdrop-filter-none') return {'backdrop-filter':'none'};
+
+    // Accessibility
+    if (cls==='sr-only') return {'position':'absolute','width':'1px','height':'1px','padding':'0','margin':'-1px','overflow':'hidden','clip':'rect(0,0,0,0)','white-space':'nowrap','border-width':'0'};
+    if (cls==='not-sr-only') return {'position':'static','width':'auto','height':'auto','padding':'0','margin':'0','overflow':'visible','clip':'auto','white-space':'normal'};
+
+    // Misc
+    if (cls==='container') return {'width':'100%'};
+    if (cls==='space-x-reverse') return {'--tw-space-x-reverse':'1'};
+    if (cls==='space-y-reverse') return {'--tw-space-y-reverse':'1'};
+
+    // Negative variants: -m-4, -p-4, -translate-x-4, etc.
+    const negM = cls.match(/^-(.+)$/);
+    if (negM) {
+      const inner = convertClass(negM[1]);
+      if (inner) {
+        const res = {};
+        for (const [k,v] of Object.entries(inner)) {
+          if (typeof v === 'string' && v.endsWith('rem') || v.endsWith('px') || v.endsWith('%')) {
+            res[k] = '-' + v;
+          } else {
+            res[k] = v;
+          }
+        }
+        return res;
+      }
+    }
+
+    return null;
+  }
+
+  function extractClasses(html) {
+    if (inputMode === 'classes') {
+      return [{ selector: '.element', classes: html.trim().split(/\s+/).filter(Boolean) }];
+    }
+    const results = [];
+    const classRe = /class=["']([^"']+)["']/g;
+    const tagRe = /<([a-z][a-z0-9-]*)(?:\s[^>]*)?\s*class=["']([^"']+)["']/gi;
+    let m, idx = 0;
+    while ((m = tagRe.exec(html)) !== null) {
+      const tag = m[1];
+      const classes = m[2].trim().split(/\s+/).filter(Boolean);
+      idx++;
+      results.push({ selector: `.${tag}-${idx}`, tag, classes, htmlClass: m[2].trim() });
+    }
+    if (!results.length) {
+      // fallback: treat as class list
+      const allClasses = [];
+      let cm;
+      const cr = /class=["']([^"']+)["']/g;
+      while ((cm = cr.exec(html)) !== null) allClasses.push(...cm[1].trim().split(/\s+/));
+      if (!allClasses.length) allClasses.push(...html.trim().split(/\s+/).filter(Boolean));
+      results.push({ selector: '.element', classes: allClasses.filter(Boolean) });
+    }
+    return results;
+  }
+
+  function convert() {
+    const input = document.getElementById('inputCode').value.trim();
+    const sb = document.getElementById('statusBar');
+    const out = document.getElementById('outputCode');
+    if (!input) { sb.className = 'status-bar error'; sb.textContent = '⚠ Rien à convertir — collez d’abord du HTML ou des noms de classes.'; return; }
+
+    const doGroup = document.getElementById('chkGrouped').checked;
+    const doComments = document.getElementById('chkComments').checked;
+    const elements = extractClasses(input);
+    let totalClasses = 0, converted = 0, unknown = new Set();
+    const lines = [];
+
+    if (doGroup) {
+      elements.forEach((el, i) => {
+        const decls = [];
+        const mediaDecls = {};
+        const pseudoDecls = {};
+        const darkDecls = [];
+        el.classes.forEach(cls => {
+          totalClasses++;
+          const result = convertClass(cls);
+          if (!result) { unknown.add(cls); return; }
+          if (result._responsive) {
+            const bp = result._responsive;
+            delete result._responsive;
+            if (!mediaDecls[bp]) mediaDecls[bp] = [];
+            for (const [k,v] of Object.entries(result)) {
+              if (!k.startsWith('_')) { converted++; mediaDecls[bp].push({ prop: k, val: v, cls }); }
+            }
+            return;
+          }
+          if (result._dark) {
+            for (const [k,v] of Object.entries(result._dark)) {
+              if (!k.startsWith('_')) { converted++; darkDecls.push({ prop: k, val: v, cls }); }
+            }
+            return;
+          }
+          if (result._pseudo) {
+            const ps = result._pseudo;
+            delete result._pseudo;
+            if (!pseudoDecls[ps]) pseudoDecls[ps] = [];
+            for (const [k,v] of Object.entries(result)) {
+              if (!k.startsWith('_')) { converted++; pseudoDecls[ps].push({ prop: k, val: v, cls }); }
+            }
+            return;
+          }
+          for (const [k,v] of Object.entries(result)) {
+            if (!k.startsWith('_')) { converted++; decls.push({ prop: k, val: v, cls }); }
+          }
+        });
+
+        const sel = el.selector;
+        if (decls.length || Object.keys(pseudoDecls).length || Object.keys(mediaDecls).length || darkDecls.length) {
+          if (doComments && el.htmlClass) lines.push(`/* ${el.htmlClass} */`);
+          if (decls.length) {
+            lines.push(`${sel} {`);
+            decls.forEach(d => { if (doComments) lines.push(`  /* ${d.cls} */`); lines.push(`  ${d.prop}: ${d.val};`); });
+            lines.push('}');
+          }
+          for (const [ps, ds] of Object.entries(pseudoDecls)) {
+            lines.push(`${sel}:${ps} {`);
+            ds.forEach(d => { if (doComments) lines.push(`  /* ${d.cls} */`); lines.push(`  ${d.prop}: ${d.val};`); });
+            lines.push('}');
+          }
+          for (const [bp, ds] of Object.entries(mediaDecls)) {
+            lines.push(`@media (min-width: ${bp}) {`);
+            lines.push(`  ${sel} {`);
+            ds.forEach(d => { if (doComments) lines.push(`    /* ${d.cls} */`); lines.push(`    ${d.prop}: ${d.val};`); });
+            lines.push(`  }`);
+            lines.push('}');
+          }
+          if (darkDecls.length) {
+            lines.push(`@media (prefers-color-scheme: dark) {`);
+            lines.push(`  ${sel} {`);
+            darkDecls.forEach(d => { if (doComments) lines.push(`    /* ${d.cls} */`); lines.push(`    ${d.prop}: ${d.val};`); });
+            lines.push(`  }`);
+            lines.push('}');
+          }
+          lines.push('');
+        }
+      });
+    } else {
+      // flat mode
+      const allClasses = elements.flatMap(e => e.classes);
+      lines.push('.element {');
+      allClasses.forEach(cls => {
+        totalClasses++;
+        const result = convertClass(cls);
+        if (!result) { unknown.add(cls); return; }
+        for (const [k,v] of Object.entries(result)) {
+          if (!k.startsWith('_')) { converted++; if (doComments) lines.push(`  /* ${cls} */`); lines.push(`  ${k}: ${v};`); }
+        }
+      });
+      lines.push('}');
+    }
+
+    const css = lines.join('\n').trim();
+    out.textContent = css;
+    sb.className = 'status-bar success';
+    sb.textContent = `✓ ${converted} déclaration${converted!==1?'s':''} convertie(s) depuis ${totalClasses} class${totalClasses!==1?'es':''}`;
+
+    document.getElementById('statDecls').textContent = css.split(';').filter(l=>l.includes(':')).length;
+    document.getElementById('statConverted').textContent = converted;
+    document.getElementById('statSkipped').textContent = unknown.size;
+
+    const unknownArea = document.getElementById('unknownArea');
+    if (unknown.size > 0) {
+      unknownArea.style.display = '';
+      const chips = document.getElementById('unknownChips');
+      chips.innerHTML = '';
+      unknown.forEach(u => { const c = document.createElement('span'); c.className='chip'; c.textContent=u; chips.appendChild(c); });
+    } else { unknownArea.style.display = 'none'; }
+  }
+
+  function setMode(mode) {
+    inputMode = mode;
+    document.getElementById('btnHtml').classList.toggle('active', mode==='html');
+    document.getElementById('btnClasses').classList.toggle('active', mode==='classes');
+    document.getElementById('inputBadge').textContent = mode==='html' ? 'HTML' : 'Classes';
+    document.getElementById('inputCode').placeholder = mode==='html'
+      ? 'Collez du HTML avec des classes Tailwind…'
+      : 'Collez des noms de classes Tailwind séparés par des espaces…';
+  }
+
+  function toggleOpt(input, labelId) {
+    document.getElementById(labelId).classList.toggle('checked', input.checked);
+  }
+
+  function loadExample() {
+    if (inputMode === 'html') {
+      document.getElementById('inputCode').value = `<div class="flex items-center justify-between gap-4 p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+  <div class="flex flex-col gap-2">
+    <h2 class="text-2xl font-bold text-gray-900">Card Title</h2>
+    <p class="text-sm text-gray-500 leading-relaxed">This is a description paragraph with some muted text.</p>
+  </div>
+  <button class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition duration-200 cursor-pointer">
+    Action
+  </button>
+</div>`;
+    } else {
+      document.getElementById('inputCode').value = 'flex items-center justify-between p-6 bg-white rounded-xl shadow-lg border border-gray-200 text-gray-900 font-bold hover:bg-gray-50 transition duration-200';
+    }
+    updateStats();
+  }
+
+  function updateStats() {
+    const val = document.getElementById('inputCode').value;
+    const classes = val.match(/\S+/g) || [];
+    document.getElementById('statClasses').textContent = classes.length;
+    document.getElementById('statLines').textContent = val.split('\n').length;
+  }
+
+  function clearInput() { document.getElementById('inputCode').value = ''; updateStats(); }
+  function clearAll() { clearInput(); document.getElementById('outputCode').innerHTML = '<span class="output-placeholder">Le CSS de sortie s’affichera ici après la conversion…</span>'; document.getElementById('statusBar').textContent = ''; document.getElementById('unknownArea').style.display='none'; document.getElementById('statDecls').textContent='—'; document.getElementById('statConverted').textContent='—'; document.getElementById('statSkipped').textContent='—'; }
+  function copyInput() { navigator.clipboard.writeText(document.getElementById('inputCode').value); }
+  function copyOutput() { const txt = document.getElementById('outputCode').textContent; if (!txt || txt.includes('Le CSS de sortie')) return; navigator.clipboard.writeText(txt).then(()=>{const b=document.getElementById('copyOutputBtn');b.textContent='✓ Copié !';setTimeout(()=>b.textContent='Copier le CSS',1400);}); }
+  function downloadOutput() { const txt = document.getElementById('outputCode').textContent; if (!txt || txt.includes('Le CSS de sortie')) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt],{type:'text/css'})); a.download='converted.css'; a.click(); }
+
+  document.getElementById('inputCode').addEventListener('input', updateStats);
+  document.getElementById('inputCode').addEventListener('keydown', e => { if ((e.ctrlKey||e.metaKey) && e.key==='Enter') { e.preventDefault(); convert(); } });
+  </script>
+
+  <script>
+  // ── Sidebar ──────────────────────────────────────────────────────────
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+    function applyTheme(t) { if (t === 'light') root.classList.add('light'); else root.classList.remove('light'); }
+    applyTheme(localStorage.getItem('csstools-theme'));
+    function onTheme() { var isLight = root.classList.toggle('light'); localStorage.setItem('csstools-theme', isLight ? 'light' : 'dark'); localStorage.setItem('theme', isLight ? 'light' : 'dark'); }
+    var tt = document.getElementById('themeToggle');
+    var ttm = document.getElementById('themeToggleMobile');
+    if (tt) tt.addEventListener('click', onTheme);
+    if (ttm) ttm.addEventListener('click', onTheme);
+    var isOpen = false;
+    function setSidebar(open) { isOpen = open; if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); } if (overlay) overlay.style.display = open ? 'block' : 'none'; body.classList.toggle('sb-open', open); }
+    window.sbToggle = function() { setSidebar(!isOpen); };
+    window.sbOpen   = function() { setSidebar(true); };
+    window.sbClose  = function() { setSidebar(false); };
+    if (overlay) overlay.addEventListener('click', sbClose);
+    var path = window.location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) { var dp = a.getAttribute('data-path').replace(/\/+$/, ''); if (path === dp || (dp !== '/' && path.startsWith(dp))) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); } });
+    if (sidebar) sidebar.addEventListener('click', function(e) { if (e.target.closest('.sb-link')) setSidebar(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) sbClose(); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

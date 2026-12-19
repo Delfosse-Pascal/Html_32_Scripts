@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de triangles CSS — Toutes les directions avec le code | CSSTools.io</title>
+  <meta name="description" content="Générez des triangles CSS : méthodes avec l’astuce des bordures et avec clip-path, dans les 8 directions. Flèches d’infobulles, triangles d’angle. Copiez le CSS.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="css-triangle.html">
+  <link rel="alternate" hreflang="x-default" href="css-triangle.html">
+  <link rel="alternate" hreflang="en" href="css-triangle.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/css-triangle">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/css-triangle">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/css-triangle">
+  <meta property="og:title" content="Générateur de triangles CSS — Toutes les directions avec le code | CSSTools.io">
+  <meta property="og:description" content="Générez des triangles CSS : méthodes avec l’astuce des bordures et avec clip-path, dans les 8 directions. Flèches d’infobulles, triangles d’angle. Copiez le CSS.">
+  <meta property="og:image" content="https://csstools.io/OgImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/css-triangle">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="css triangle, css triangle generator, css arrow, clip-path triangle, border trick css, tooltip arrow css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="fonts.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0; --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace; }
+    :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; }
+    .skip-link:focus { top: 0; }
+
+    .app { display: grid; grid-template-columns: 290px 1fr; gap: 0; flex: 1; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+    .main-area { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+    h1.section-label { font-size: 0.8rem; color: var(--text); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .sec-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; display: block; }
+    .control-val { font-family: var(--mono); font-size: 0.73rem; color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="color"] { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: none; padding: 0; }
+    .prop-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    select.ctrl-select { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.75rem; padding: 6px 8px; border-radius: 7px; outline: none; cursor: pointer; width: 100%; margin-bottom: 10px; }
+    select.ctrl-select:focus { border-color: var(--accent); }
+    .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 4px; }
+    .preset-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.68rem; font-weight: 600; padding: 10px 8px; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .preview-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 40px; min-height: 280px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+    .preview-box::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(124,111,255,0.06), transparent 50%), radial-gradient(circle at 80% 30%, rgba(255,111,176,0.06), transparent 50%); pointer-events: none; }
+    .code-output { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .copy-btn { background: var(--accent); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .copy-btn:hover { background: var(--accent2); }
+    .copy-btn.copied { background: #2ecc71; }
+    .code-block { padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; color: #a8b8ff; white-space: pre-wrap; word-break: break-all; line-height: 1.6; background: var(--bg); min-height: 80px; }
+    @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { max-height: none; position: static; border-right: none; border-bottom: 1px solid var(--border); } }
+    @media (max-width: 768px) { .main-area { padding: 18px 14px; } }
+
+    .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 28px; }
+    .info-inner { max-width: 900px; margin: 0 auto; }
+    .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+    .info-inner h4 { font-size: 0.88rem; font-weight: 700; margin: 20px 0 8px; color: var(--text); }
+    .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+    .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .info-inner pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; white-space: pre; }
+    .info-inner ul, .info-inner ol { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; padding-left: 22px; margin-bottom: 20px; }
+    .info-inner li { margin-bottom: 6px; }
+    .info-inner strong { color: var(--text); }
+    .info-inner table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+    .info-inner th { text-align: left; padding: 9px 12px; background: var(--surface2); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--border); }
+    .info-inner td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text); }
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; }
+    .faq-item[open] summary::after { content: '-'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .last-updated-badge { text-align: center; padding: 10px; font-size: 0.7rem; color: var(--muted); font-weight: 500; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+    .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-size: 0.8rem; transition: color 0.15s; display: flex; align-items: center; gap: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--text); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+    .tri-preview { border-radius: 14px; min-height: 300px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; background: var(--surface); position: relative; overflow: hidden; }
+    .tri-preview::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 60%, rgba(124,111,255,0.05), transparent 60%); pointer-events: none; }
+    #triangleEl { position: relative; z-index: 1; transition: all 0.2s; }
+    /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+    <div class="sb-body">
+      <div class="sb-section-label">Outils</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">⌒</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊡</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">↕</span><span>Barre de défilement</span></a>
+      <a href="css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+      <a href="https://csstools.io/privacy" class="sb-link" data-path="/privacy"><span class="sb-icon">🔒</span><span>Confidentialité</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="section-label">Générateur de triangles CSS</h1>
+        <span class="sec-label">Méthode</span>
+        <select class="ctrl-select" id="triMethod" onchange="updateTriangle()">
+          <option value="border">Astuce des bordures</option>
+          <option value="clip">clip-path</option>
+        </select>
+        <span class="sec-label">Direction</span>
+        <select class="ctrl-select" id="triDir" onchange="updateTriangle()">
+          <option value="up">▲ Haut</option>
+          <option value="down">▼ Bas</option>
+          <option value="left">◀ Gauche</option>
+          <option value="right">▶ Droite</option>
+          <option value="top-left">↖ Haut gauche</option>
+          <option value="top-right">↗ Haut droite</option>
+          <option value="bottom-left">↙ Bas gauche</option>
+          <option value="bottom-right">↘ Bas droite</option>
+        </select>
+        <span class="sec-label">Taille</span>
+        <div class="prop-row">
+          <input type="range" min="20" max="140" value="60" id="triSize" oninput="updateTriangle()">
+          <span class="control-val" id="triSizeVal">60px</span>
+        </div>
+        <span class="sec-label">Couleur</span>
+        <input type="color" id="triColor" value="#7c6fff" oninput="updateTriangle()" style="margin-bottom:10px;">
+        <span class="sec-label">Préréglages</span>
+        <div class="presets-grid" id="triPresets"></div>
+      </aside>
+      <div class="main-area">
+        <div class="tri-preview">
+          <div id="triangleEl"></div>
+        </div>
+        <div class="code-output">
+          <div class="code-header">
+            <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">CSS généré</span>
+            <button class="copy-btn" id="copyBtn" onclick="copyTri()">Copier le code</button>
+          </div>
+          <div class="code-block" id="triCode"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Triangles CSS — Référence complète</h2>
+      <p>Les triangles CSS sont un motif d’interface fondamental, utilisé partout où il faut une flèche, un chevron ou un indicateur de direction : flèches d’infobulles, indicateurs de menus déroulants, bulles de dialogue, séparateurs de sections et formes géométriques décoratives. Ils peuvent être créés avec trois techniques distinctes, chacune avec ses compromis en matière de compatibilité des navigateurs, de compatibilité avec background-image, de comportement de box-shadow et de capacités d’animation. Comprendre les trois vous donne le bon outil pour chaque situation.</p>
+
+      <h3>L'astuce des bordures : comment et pourquoi elle fonctionne</h3>
+      <p>L'astuce des bordures est la technique la plus ancienne et la plus compatible. Elle exploite une propriété géométrique rarement remarquée des bordures CSS : lorsqu'un élément a une largeur et une hauteur nulles, ses quatre bordures occupent tout de même de l'espace et se rejoignent au centre de l'élément. Chaque bordure est en réalité un trapèze qui remplit un quadrant de l'espace de l'élément. Avec des dimensions normales, les bordures adjacentes forment une ligne diagonale à leur point de rencontre ; vous pouvez le constater en donnant à un élément quatre épaisses bordures de couleurs différentes et en observant attentivement les coins.</p>
+
+      <p>Un élément de largeur et de hauteur nulles fait s'effondrer les quatre trapèzes des bordures, qui se rejoignent tous en un seul point central et deviennent des triangles. Rendre trois des quatre bordures transparentes ne laisse visible qu'un seul triangle, pointant à l'opposé de la bordure colorée. Le côté de la bordure colorée est la base du triangle : un <code>border-bottom</code> coloré produit un triangle dont la base est en bas et dont le sommet pointe vers le haut.</p>
+
+      <p>L'astuce des bordures présente une limite importante : comme la forme visible est produite par des bordures transparentes, la boîte englobante rectangulaire réelle de l'élément existe toujours et reste invisible. Cela signifie que <code>box-shadow</code> s'applique au rectangle invisible plutôt qu'à la forme du triangle, et que <code>background-color</code> remplit le rectangle invisible au lieu du triangle. Pour les triangles qui ont besoin d'ombres, utilisez <code>filter: drop-shadow()</code> sur un élément conteneur, ou passez à la technique clip-path.</p>
+
+      <h3>La technique clip-path</h3>
+      <p>L'approche <code>clip-path: polygon()</code> découpe un élément rectangulaire ordinaire en forme de triangle. Contrairement à l'astuce des bordures, l'élément conserve en dessous sa structure rectangulaire normale : il a toujours un arrière-plan, peut recevoir une box-shadow (même si l'ombre apparaît sur le rectangle avant le découpage) et peut contenir du contenu. Son principal avantage est que <code>filter: drop-shadow()</code>, appliqué à l'élément ou à un conteneur, épouse la forme découpée, et que la forme elle-même peut être animée en faisant passer la valeur de <code>clip-path</code> d'une définition de polygone à une autre par transition.</p>
+
+      <p>Les triangles en clip-path prennent aussi en charge les arrière-plans dégradés, ce que l’astuce des bordures ne permet pas : vous pouvez créer un triangle à remplissage dégradé en appliquant un dégradé linéaire ou radial comme arrière-plan de l’élément, puis en le découpant en forme de triangle. Le triangle peut avoir n’importe quelle taille, réglée par les dimensions CSS habituelles plutôt que par un calcul de tailles de bordures. La propriété <code>clip-path</code> est prise en charge par tous les navigateurs modernes, sans préfixe fournisseur.</p>
+
+      <h3>Flèches d'infobulle avec pseudo-éléments</h3>
+      <p>Les flèches d'infobulle sont l'application concrète la plus courante des triangles CSS. L'approche standard utilise un pseudo-élément <code>::before</code> ou <code>::after</code> sur le conteneur de l'infobulle, positionné en absolu pour dépasser légèrement du bord de l'infobulle. On donne au pseudo-élément des dimensions nulles et des bordures colorées pour produire un triangle pointant vers l'élément déclencheur. Comme les pseudo-éléments héritent du contexte de positionnement du parent, ils suivent automatiquement l'infobulle.</p>
+
+      <p>La couleur de la flèche de l'infobulle doit correspondre à la couleur d'arrière-plan de l'infobulle. Si l'infobulle a une bordure, une technique courante consiste à empiler deux pseudo-éléments : un légèrement plus grand, de la couleur de la bordure, et un de la couleur de l'arrière-plan, positionné de façon à le recouvrir, ce qui donne l'illusion d'une flèche bordée. Le <a href="../css-tooltip/css-tooltip.html">générateur d'infobulles CSS</a> de ce site génère le code complet de ce motif dans les quatre directions.</p>
+
+      <h3>Triangles d’angle</h3>
+      <p>Les triangles d’angle (des triangles placés dans un coin plutôt que pointant dans une direction cardinale) se créent avec l’astuce des bordures, en n’utilisant que deux bordures au lieu de trois. Un triangle d’angle en haut à droite utilise <code>border-top</code> en couleur pleine et <code>border-left</code> en transparent, sans aucune <code>border-bottom</code> ni <code>border-right</code>. Le résultat est un triangle rectangle dont l’hypoténuse court en diagonale du coin supérieur gauche au coin inférieur droit de l’élément (ou selon le coin ciblé). Les triangles d’angle servent couramment de décorations en « ruban » sur des cartes et d’indicateurs de promotion ou de badge « nouveau » placés dans le coin d’une carte.</p>
+
+      <h3>Triangles animés qui se transforment</h3>
+      <p>L'approche <code>clip-path: polygon()</code> permet des animations de morphing de formes que l'astuce des bordures ne sait pas faire. Les valeurs de <code>clip-path</code> pouvant être animées par transition lorsque les valeurs de départ et d'arrivée comptent le même nombre de points de polygone, vous pouvez animer un triangle qui change de direction, se réduit à un point ou se transforme en rectangle ou en autre polygone. La contrainte est que les deux polygones doivent avoir le même nombre de sommets : un triangle (3 points) ne peut s'animer que vers un autre polygone à 3 points. Pour passer d'un triangle à une forme comptant plus de points, vous pouvez ajouter au triangle des points en double qui ne modifient pas sa forme mais offrent des sommets supplémentaires à l'animation.</p>
+
+      <h3>Triangles équilatéraux et isocèles</h3>
+      <p>Un triangle équilatéral a trois côtés égaux et trois angles de 60 degrés. Pour l’astuce des bordures, la hauteur d’un triangle équilatéral est sa largeur multipliée par √3/2 ≈ 0.866. Un triangle équilatéral de 100px de large mesure donc environ 86.6px de haut. Avec clip-path, vous pouvez utiliser <code>aspect-ratio: 1 / 0.866</code> sur un élément adaptatif et appliquer <code>clip-path: polygon(50% 0%, 0% 100%, 100% 100%)</code> pour obtenir un triangle équilatéral parfaitement proportionné à toute taille. Un triangle isocèle (deux côtés égaux) est la forme par défaut de l’astuce des bordures quand les deux bordures transparentes sont égales et que la bordure colorée est différente.</p>
+
+      <h3>Chevrons et icônes de flèche en CSS</h3>
+      <p>L'icône classique de chevron de menu déroulant, un triangle ouvert plutôt que plein, n'est pas réalisée avec l'astuce des bordures ni avec clip-path, mais avec un élément carré pivoté dont deux bordures sont visibles. En définissant <code>border-right</code> et <code>border-bottom</code> sur un élément carré, puis en le faisant pivoter de 45 degrés avec <code>transform: rotate(45deg)</code>, on obtient un chevron pointant vers le bas. Une rotation de -45 degrés donne un chevron vers le haut, 135 degrés un chevron vers la gauche et -135 degrés un chevron vers la droite. Cette technique est universellement utilisée dans les menus déroulants et les accordéons.</p>
+
+      <div class="faq-list">
+        <details class="faq-item"><summary>Pourquoi ne puis-je pas ajouter de box-shadow à un triangle fait avec l'astuce des bordures ?</summary><div class="faq-body"><p>L'astuce des bordures produit visuellement un triangle, mais la boîte englobante de l'élément reste un rectangle de largeur et de hauteur nulles. Box-shadow projette l'ombre sur cette boîte englobante, qui est invisible, et n'affiche donc aucune ombre. Utilisez plutôt <code>filter: drop-shadow()</code> sur un élément conteneur : il analyse les pixels réellement rendus de l'élément et n'ombre que les parties visibles, en suivant correctement la forme du triangle.</p></div></details>
+        <details class="faq-item"><summary>Comment créer un triangle avec un remplissage dégradé ?</summary><div class="faq-body"><p>L'astuce des bordures ne permet pas d'utiliser un remplissage en dégradé : la bordure colorée doit être d'une couleur unie. Pour un triangle en dégradé, utilisez <code>clip-path: polygon()</code> avec n'importe quel dégradé comme arrière-plan de l'élément. Le clip-path découpera le dégradé en forme de triangle, et celui-ci s'affichera correctement à l'intérieur des limites du triangle.</p></div></details>
+        <details class="faq-item"><summary>Puis-je animer un triangle CSS qui change de direction ?</summary><div class="faq-body"><p>Avec clip-path, oui. Définissez les deux orientations comme des valeurs <code>polygon()</code> avec le même nombre de points, et faites une transition de l'une à l'autre. Par exemple, de <code>polygon(50% 0%, 0% 100%, 100% 100%)</code> (haut) à <code>polygon(0% 0%, 100% 0%, 50% 100%)</code> (bas). C'est ainsi que fonctionne généralement le chevron animé des en-têtes d'accordéon — la forme de l'élément ne change pas, mais la rotation d'un élément carré avec deux bordures visibles s'en charge via <code>transform: rotate()</code>.</p></div></details>
+        <details class="faq-item"><summary>Quelle est la bonne technique pour une flèche d'infobulle ?</summary><div class="faq-body"><p>Utilisez l'astuce de la bordure via un pseudo-élément (<code>::before</code> ou <code>::after</code>) pour les flèches d'infobulle. Elle produit le moins de code, fonctionne dans tous les navigateurs, même très anciens, et donne un contrôle précis au pixel près sur la taille et la position de la flèche. L'approche clip-path convient mieux aux triangles décoratifs autonomes qui nécessitent des ombres ou des remplissages en dégradé.</p></div></details>
+        <details class="faq-item"><summary>Comment créer un triangle avec contour ou bordure ?</summary><div class="faq-body"><p>Superposez deux triangles réalisés avec la technique des bordures à l'aide d'un pseudo-élément : l'élément de base produit le grand triangle extérieur dans la couleur de la bordure, et son pseudo-élément <code>::after</code> produit un triangle légèrement plus petit dans la couleur de l'arrière-plan, positionné pour se superposer. La différence visible entre les deux donne l'apparence d'un contour. La différence de taille détermine l'épaisseur apparente de la bordure.</p></div></details>
+      </div>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-08-21">août 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span class="tool-icon">◈</span><span>Dégradé</span></a></li>
+        <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon">▥</span><span>Bordure dégradée</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon">◑</span><span>Drop Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon">T</span><span>Text Shadow</span></a></li>
+        <li><a href="../css-filter/css-filter.html"><span class="tool-icon">◐</span><span>Filtres CSS</span></a></li>
+        <li><a href="../clip-path/clip-path.html"><span class="tool-icon">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection">🎨 Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog">📝 Blog</a></li>
+        <li><a href="https://csstools.io/privacy">🔒 Confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml">🗺 Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io</span>
+      <div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div>
+    </div>
+  </footer>
+
+
+  <script>
+
+  var TRI_PRESETS = [
+    {name:'Up ▲',       method:'border', dir:'up'},
+    {name:'Bas ▼',     method:'border', dir:'down'},
+    {name:'Gauche ◀',     method:'border', dir:'left'},
+    {name:'Droite ▶',    method:'border', dir:'right'},
+    {name:'Top-L ↖',    method:'border', dir:'top-left'},
+    {name:'Top-R ↗',    method:'border', dir:'top-right'},
+    {name:'Rognage vers le haut',    method:'clip',   dir:'up'},
+    {name:'Rognage vers le bas',  method:'clip',   dir:'down'},
+    {name:'Rognage vers la droite', method:'clip',   dir:'right'},
+    {name:'Rognage vers la gauche',  method:'clip',   dir:'left'},
+  ];
+
+  function renderTriPresets() {
+    var grid = document.getElementById('triPresets');
+    grid.innerHTML = TRI_PRESETS.map(function(p, i) {
+      return '<button class="preset-btn" onclick="applyTriPreset(' + i + ')">' + p.name + '</button>';
+    }).join('');
+  }
+
+  function applyTriPreset(i) {
+    var p = TRI_PRESETS[i];
+    document.getElementById('triMethod').value = p.method;
+    document.getElementById('triDir').value    = p.dir;
+    updateTriangle();
+  }
+
+  function updateTriangle() {
+    var method = document.getElementById('triMethod').value;
+    var dir    = document.getElementById('triDir').value;
+    var size   = parseInt(document.getElementById('triSize').value);
+    var color  = document.getElementById('triColor').value;
+    document.getElementById('triSizeVal').textContent = size + 'px';
+    var h = Math.round(size * 0.866);
+    var el = document.getElementById('triangleEl');
+
+    // Reset
+    el.style.cssText = '';
+    el.style.display = 'block';
+    var css = '';
+
+    if (method === 'border') {
+      el.style.width  = '0';
+      el.style.height = '0';
+      if (dir === 'up') {
+        el.style.borderLeft   = (size/2) + 'px solid transparent';
+        el.style.borderRight  = (size/2) + 'px solid transparent';
+        el.style.borderBottom = h + 'px solid ' + color;
+        css = '.triangle {\n  width: 0; height: 0;\n  border-left: ' + (size/2) + 'px solid transparent;\n  border-right: ' + (size/2) + 'px solid transparent;\n  border-bottom: ' + h + 'px solid ' + color + ';\n}';
+      } else if (dir === 'down') {
+        el.style.borderLeft  = (size/2) + 'px solid transparent';
+        el.style.borderRight = (size/2) + 'px solid transparent';
+        el.style.borderTop   = h + 'px solid ' + color;
+        css = '.triangle {\n  width: 0; height: 0;\n  border-left: ' + (size/2) + 'px solid transparent;\n  border-right: ' + (size/2) + 'px solid transparent;\n  border-top: ' + h + 'px solid ' + color + ';\n}';
+      } else if (dir === 'right') {
+        el.style.borderTop    = (size/2) + 'px solid transparent';
+        el.style.borderBottom = (size/2) + 'px solid transparent';
+        el.style.borderLeft   = h + 'px solid ' + color;
+        css = '.triangle {\n  width: 0; height: 0;\n  border-top: ' + (size/2) + 'px solid transparent;\n  border-bottom: ' + (size/2) + 'px solid transparent;\n  border-left: ' + h + 'px solid ' + color + ';\n}';
+      } else if (dir === 'left') {
+        el.style.borderTop    = (size/2) + 'px solid transparent';
+        el.style.borderBottom = (size/2) + 'px solid transparent';
+        el.style.borderRight  = h + 'px solid ' + color;
+        css = '.triangle {\n  width: 0; height: 0;\n  border-top: ' + (size/2) + 'px solid transparent;\n  border-bottom: ' + (size/2) + 'px solid transparent;\n  border-right: ' + h + 'px solid ' + color + ';\n}';
+      } else if (dir === 'top-left') {
+        el.style.borderTop   = size + 'px solid ' + color;
+        el.style.borderRight = size + 'px solid transparent';
+        css = '.triangle {\n  width: 0; height: 0;\n  border-top: ' + size + 'px solid ' + color + ';\n  border-right: ' + size + 'px solid transparent;\n}';
+      } else if (dir === 'top-right') {
+        el.style.borderTop  = size + 'px solid ' + color;
+        el.style.borderLeft = size + 'px solid transparent';
+        css = '.triangle {\n  width: 0; height: 0;\n  border-top: ' + size + 'px solid ' + color + ';\n  border-left: ' + size + 'px solid transparent;\n}';
+      } else if (dir === 'bottom-left') {
+        el.style.borderBottom = size + 'px solid ' + color;
+        el.style.borderRight  = size + 'px solid transparent';
+        css = '.triangle {\n  width: 0; height: 0;\n  border-bottom: ' + size + 'px solid ' + color + ';\n  border-right: ' + size + 'px solid transparent;\n}';
+      } else {
+        el.style.borderBottom = size + 'px solid ' + color;
+        el.style.borderLeft   = size + 'px solid transparent';
+        css = '.triangle {\n  width: 0; height: 0;\n  border-bottom: ' + size + 'px solid ' + color + ';\n  border-left: ' + size + 'px solid transparent;\n}';
+      }
+    } else {
+      // clip-path method
+      el.style.background = color;
+      var cp = '';
+      var elW = size, elH = h;
+      if (dir === 'up')           { cp = 'polygon(50% 0%, 0% 100%, 100% 100%)'; elW = size; elH = h; }
+      else if (dir === 'down')    { cp = 'polygon(0% 0%, 100% 0%, 50% 100%)';   elW = size; elH = h; }
+      else if (dir === 'right')   { cp = 'polygon(0% 0%, 100% 50%, 0% 100%)';   elW = h; elH = size; }
+      else if (dir === 'left')    { cp = 'polygon(100% 0%, 0% 50%, 100% 100%)'; elW = h; elH = size; }
+      else if (dir === 'top-left')    { cp = 'polygon(0% 0%, 100% 0%, 0% 100%)'; elW = size; elH = size; }
+      else if (dir === 'top-right')   { cp = 'polygon(0% 0%, 100% 0%, 100% 100%)'; elW = size; elH = size; }
+      else if (dir === 'bottom-left') { cp = 'polygon(0% 0%, 0% 100%, 100% 100%)'; elW = size; elH = size; }
+      else                            { cp = 'polygon(100% 0%, 0% 100%, 100% 100%)'; elW = size; elH = size; }
+      el.style.width    = elW + 'px';
+      el.style.height   = elH + 'px';
+      el.style.clipPath = cp;
+      css = '.triangle {\n  width: ' + elW + 'px;\n  height: ' + elH + 'px;\n  background: ' + color + ';\n  clip-path: ' + cp + ';\n}';
+    }
+    document.getElementById('triCode').textContent = css;
+  }
+
+  function copyTri() {
+    navigator.clipboard.writeText(document.getElementById('triCode').textContent).then(function() {
+      var btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copié !'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+
+  renderTriPresets();
+  updateTriangle();
+  </script>
+    <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

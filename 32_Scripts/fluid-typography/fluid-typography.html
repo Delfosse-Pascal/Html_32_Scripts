@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de clamp CSS — Typographie fluide et échelle de police</title>
+  <meta name="description" content="Générez des valeurs CSS clamp() pour une typographie fluide qui s’adapte entre différentes tailles de zone d’affichage. Réglez le minimum, le maximum et les tailles de police préférées : produit un code clamp() prêt à l’emploi.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="css clamp generator, fluid typography, responsive font size, clamp calculator, fluid type scale, viewport units typography">
+  <link rel="canonical" href="fluid-typography.html">
+  <meta property="og:title" content="Générateur de clamp CSS — Typographie fluide et échelle de police">
+  <meta property="og:description" content="Générez des valeurs CSS clamp() pour une typographie fluide qui s’adapte entre différentes tailles de zone d’affichage. Réglez le minimum, le maximum et les tailles de police : copiez instantanément le code clamp().">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/fluid-typography">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Générateur de clamp CSS — Typographie fluide et échelle de police">
+  <meta name="twitter:description" content="Générez des valeurs CSS clamp() pour une typographie fluide qui s’adapte entre différentes tailles de zone d’affichage. Réglez le minimum, le maximum et les tailles de police : copiez instantanément le code clamp().">
+  <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link href="fonts.css" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CSSTools.io","url":"https://csstools.io/","description":"Online CSS tools for developers and designers."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fluid Typography & CSS Clamp Generator","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate fluid typography with CSS clamp(). Set min/max font sizes and viewport breakpoints — live preview and full type scale.","url":"https://csstools.io/fluid-typography"}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c28;--border:#2a2a3d;--text:#f0f0ff;--muted:#7070a0;--accent:#7c6fff;--accent2:#ff6fb0;--success:#00d4aa;--error:#ff5c5c;--font:'Syne',sans-serif;--mono:'DM Mono',monospace}
+    :root.light{--bg:#f5f5f8;--surface:#ffffff;--surface2:#eeeef2;--border:#d8d8e4;--text:#1a1a2e;--muted:#6a6a8a;--accent:#6c5ce7;--accent2:#e84393}
+    :root.light header{background:rgba(255,255,255,0.88)}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    .skip-link{position:absolute;top:-40px;left:16px;background:var(--accent);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:.8rem;font-weight:600;text-decoration:none;z-index:999;transition:top .2s}
+    .skip-link:focus{top:0}
+    header{padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(10,10,15,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+    .logo{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    nav{display:flex;gap:6px;align-items:center}
+    .nav-link{color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid var(--border);transition:all .18s;letter-spacing:.04em;font-family:var(--font);white-space:nowrap}
+    .nav-link:hover{color:var(--text);border-color:var(--accent)}
+    .nav-link.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;flex-shrink:0;margin-left:8px}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}
+    :root.light .theme-toggle .icon-sun{display:block}
+    :root.light .theme-toggle .icon-moon{display:none}
+    /* Layout */
+    .page-wrap{max-width:1200px;margin:0 auto;width:100%;padding:0 32px}
+    .breadcrumb{padding:16px 0 0}
+    .breadcrumb ol{display:flex;gap:6px;align-items:center;list-style:none;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+    .breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+    .breadcrumb a:hover{color:var(--accent)}
+    .breadcrumb li:not(:last-child)::after{content:'/';margin-left:6px;opacity:.4}
+    .page-heading{padding:20px 0 0}
+    .page-heading h1{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
+    .page-heading h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .page-heading p{font-size:.88rem;color:var(--muted);max-width:620px;line-height:1.7}
+    /* Controls bar */
+    .controls-bar{padding:18px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .options-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .opt-label{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);transition:all .18s;user-select:none;white-space:nowrap}
+    .opt-label:hover{border-color:var(--accent);color:var(--text)}
+    .opt-label input{display:none}
+    .opt-label.checked{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+    .opt-check{width:14px;height:14px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .opt-check::after{content:'✓';font-size:9px;display:none}
+    .opt-label.checked .opt-check::after{display:block}
+    select.opt-select{padding:6px 10px;font-family:var(--font);font-size:.72rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;outline:none;transition:border-color .18s}
+    select.opt-select:hover,select.opt-select:focus{border-color:var(--accent)}
+    /* ── Main tool area: left inputs, right output ── */
+    .tool-area{padding:14px 0 0;display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+    /* Input panel */
+    .input-panel{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+    .pane-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:6px}
+    .pane-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+    .lang-badge{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:.62rem;padding:2px 8px;border-radius:999px;letter-spacing:.06em}
+    .pane-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.65rem;font-weight:700;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all .18s;letter-spacing:.04em}
+    .pane-btn:hover{border-color:var(--accent);color:var(--text)}
+    .pane-btn.accent{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .pane-btn.accent:hover{opacity:.88}
+    /* Fields inside input panel */
+    .fields-body{padding:16px}
+    .field-group{margin-bottom:16px}
+    .field-group:last-child{margin-bottom:0}
+    .group-label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .field{display:flex;flex-direction:column;gap:4px}
+    .field label{font-size:.68rem;font-weight:600;color:var(--muted)}
+    .field-inner{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface2);transition:border-color .18s}
+    .field-inner:focus-within{border-color:var(--accent)}
+    .field-inner input{flex:1;min-width:0;padding:8px 10px;background:transparent;color:var(--text);font-family:var(--mono);font-size:.82rem;border:none;outline:none}
+    .field-inner input::-webkit-inner-spin-button,.field-inner input::-webkit-outer-spin-button{opacity:.35}
+    .field-unit{padding:8px 10px;background:var(--surface);border-left:1px solid var(--border);font-size:.65rem;font-weight:700;color:var(--muted);display:flex;align-items:center;white-space:nowrap}
+    .field-unit select{background:transparent;border:none;color:var(--muted);font-family:var(--font);font-size:.65rem;font-weight:700;outline:none;cursor:pointer}
+    .field-divider{height:1px;background:var(--border);margin:14px 0}
+    /* Output panel (right side) */
+    .output-panel{display:flex;flex-direction:column;gap:16px}
+    /* Result box */
+    .result-pane{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+    .result-body{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+    .result-row{display:flex;flex-direction:column;gap:4px}
+    .result-label{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .result-value{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:.8rem;color:var(--accent);word-break:break-all;line-height:1.5;cursor:pointer;transition:border-color .18s,color .18s;user-select:all}
+    .result-value:hover{border-color:var(--accent)}
+    .result-value.copied{border-color:var(--success);color:var(--success)}
+    .result-math{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:.72rem;color:var(--muted);line-height:1.8}
+    .copy-hint{font-size:.6rem;color:var(--muted);margin-top:2px}
+    /* Preview pane */
+    .preview-pane{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+    .preview-body{padding:16px}
+    .preview-text-area{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:20px;min-height:72px;display:flex;align-items:center;overflow:hidden}
+    .preview-text{font-weight:800;line-height:1.2;transition:font-size .06s linear;word-break:break-word}
+    .preview-meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap;gap:8px}
+    .preview-size{font-size:.65rem;color:var(--muted);font-family:var(--mono)}
+    .preview-size span{color:var(--accent);font-weight:600}
+    .slider-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+    .slider-row label{font-size:.65rem;color:var(--muted);font-weight:600;white-space:nowrap;font-family:var(--mono)}
+    .slider-row label span{color:var(--text)}
+    .slider-row input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer}
+    /* Convert row */
+    .convert-row{padding:14px 0 0;display:flex;justify-content:center;gap:12px}
+    .convert-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;font-family:var(--font);font-size:.88rem;font-weight:700;padding:12px 36px;border-radius:10px;cursor:pointer;letter-spacing:.04em;transition:opacity .18s,transform .18s;display:flex;align-items:center;gap:8px}
+    .convert-btn:hover{opacity:.88;transform:translateY(-1px)}
+    .convert-btn:active{transform:translateY(0)}
+    .clear-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.88rem;font-weight:700;padding:12px 24px;border-radius:10px;cursor:pointer;transition:all .18s}
+    .clear-btn:hover{border-color:var(--accent);color:var(--text)}
+    /* Type scale section */
+    .scale-section{padding:28px 0 0}
+    .scale-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:10px}
+    .scale-title{font-size:.95rem;font-weight:800;letter-spacing:-.01em}
+    .ratio-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .ratio-label{font-size:.65rem;color:var(--muted);font-weight:600}
+    .ratio-btn{font-size:.65rem;font-weight:700;letter-spacing:.04em;padding:5px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer;transition:all .18s;font-family:var(--font)}
+    .ratio-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .ratio-btn.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+    /* Scale table */
+    .scale-table-wrap{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+    .scale-table{width:100%;border-collapse:collapse;font-size:.78rem}
+    .scale-table th{text-align:left;padding:8px 14px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface2);border-bottom:1px solid var(--border)}
+    .scale-table td{padding:10px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.76rem;vertical-align:middle}
+    .scale-table tr:last-child td{border-bottom:none}
+    .scale-table tr:hover td{background:var(--surface2)}
+    .scale-table .td-step{color:var(--muted);font-size:.7rem;width:42px}
+    .scale-table .td-name{color:var(--text);font-family:var(--font);font-weight:600;font-size:.76rem;white-space:nowrap}
+    .scale-table .td-min,.scale-table .td-max{color:var(--muted)}
+    .scale-table .td-clamp{color:var(--accent);word-break:break-all}
+    .copy-row-btn{background:none;border:1px solid transparent;color:var(--muted);cursor:pointer;font-size:.62rem;padding:3px 8px;border-radius:5px;transition:all .15s;font-family:var(--font);font-weight:600}
+    .copy-row-btn:hover{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+    /* Info section — exactly matches scss-converter */
+    .info-section{background:var(--surface);border-top:1px solid var(--border);padding:56px 32px;margin-top:32px}
+    .info-inner{max-width:1100px;margin:0 auto}
+    .info-inner h2{font-size:1.4rem;font-weight:800;margin-bottom:16px}
+    .info-inner h3{font-size:1rem;font-weight:700;margin:28px 0 10px;color:var(--text)}
+    .info-inner p{font-size:.88rem;color:var(--muted);line-height:1.8;max-width:760px;margin-bottom:14px}
+    .info-inner code{font-family:var(--mono);background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.85em;color:var(--accent)}
+    .info-inner ul{font-size:.88rem;color:var(--muted);line-height:1.8;padding-left:1.4rem;margin-bottom:14px}
+    .info-inner li{margin-bottom:6px}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+    .feature-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+    .feature-card h4{font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--text)}
+    .feature-card p{font-size:.78rem;color:var(--muted);line-height:1.6;margin:0}
+    .faq-list{max-width:760px;margin:8px 0 24px}
+    .faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--surface2);overflow:hidden}
+    .faq-item summary{cursor:pointer;padding:14px 18px;font-size:.92rem;font-weight:700;color:var(--text);list-style:none;position:relative;padding-right:44px}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:var(--accent);font-weight:400;transition:transform .2s}
+    .faq-item[open] summary::after{content:'−'}
+    .faq-item summary:hover{color:var(--accent)}
+    .faq-body{padding:14px 18px 16px;border-top:1px solid var(--border)}
+    .faq-body p{margin:0 0 8px;font-size:.86rem;color:var(--muted);line-height:1.7}
+    .faq-body p:last-child{margin-bottom:0}
+    .faq-body code{font-family:var(--mono);background:var(--bg);padding:2px 6px;border-radius:4px;font-size:.85em;color:var(--accent)}
+    /* Footer — exactly matches */
+    .last-updated-badge{text-align:center;padding:8px;font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.03em;border-top:1px solid var(--border)}
+    .last-updated-badge time{color:var(--accent);font-weight:600}
+    footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 32px 24px}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;max-width:1100px;margin:0 auto 36px}
+    .f-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;margin-bottom:10px}
+    .footer-brand p{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:240px}
+    .footer-col h4{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+    .footer-links{display:flex;flex-direction:column;gap:10px;list-style:none}
+    .footer-links a{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-size:.8rem;font-weight:600;opacity:.7;transition:opacity .15s}
+    .footer-links a:hover{opacity:1}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:10px}
+    .footer-bottom span{font-size:.72rem;color:var(--muted)}
+    .footer-legal{display:flex;gap:16px}
+    .footer-legal a{font-size:.72rem;color:var(--muted);text-decoration:none;transition:color .15s}
+    .footer-legal a:hover{color:var(--text)}
+    /* Responsive breakpoints */
+    @media(max-width:820px){
+      .tool-area{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .page-wrap{padding:0 20px}
+      .info-section{padding:40px 20px}
+      footer{padding:40px 20px 20px}
+    }
+    @media(max-width:540px){
+      .controls-bar{flex-direction:column;align-items:flex-start}
+      .convert-row{flex-direction:column;align-items:stretch}
+      .convert-btn,.clear-btn{justify-content:center}
+      .field-row{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .scale-table th:nth-child(3),.scale-table th:nth-child(4),.scale-table td:nth-child(3),.scale-table td:nth-child(4){display:none}
+    }
+    /* ── Sidebar nav ── */
+    :root{--sb-w:240px}
+    #navSidebar{position:fixed!important;top:0!important;left:0!important;right:auto!important;height:100vh!important;width:var(--sb-w)!important;max-height:100vh!important;background:var(--surface)!important;border-right:1px solid var(--border)!important;border-bottom:none!important;padding:0!important;display:flex!important;flex-direction:column!important;z-index:200;transform:translateX(calc(-1 * var(--sb-w)));transition:transform 0.28s cubic-bezier(.4,0,.2,1)!important;overflow:hidden!important}
+    body.sb-open #navSidebar{transform:translateX(0)}
+    #sbTab{position:fixed;top:16px;right:16px;z-index:201;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);cursor:pointer;width:44px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:background .15s,border-color .15s,box-shadow .15s;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+    #sbTab:hover{background:var(--surface);border-color:var(--accent);box-shadow:0 2px 12px rgba(124,111,255,0.3)}
+    #sbTab .hb{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s,width .25s}
+    body.sb-open #sbTab .hb:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    body.sb-open #sbTab .hb:nth-child(2){opacity:0;width:0}
+    body.sb-open #sbTab .hb:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .sb-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--border);min-height:58px;flex-shrink:0}
+    .sb-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;white-space:nowrap}
+    .sb-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    .sb-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 0}
+    .sb-body::-webkit-scrollbar{width:3px}
+    .sb-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+    .sb-section-label{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 16px 4px;white-space:nowrap}
+    .sb-link{display:flex;align-items:center;gap:10px;padding:8px 16px;text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:600;font-family:var(--font);transition:all .15s;white-space:nowrap;position:relative;border-left:2px solid transparent}
+    .sb-link:hover{color:var(--text);background:var(--surface2)}
+    .sb-link.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-left-color:var(--accent)}
+    .sb-icon{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;border-radius:5px;background:var(--surface2);transition:background .15s}
+    .sb-link.active .sb-icon{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+    .sb-link:hover .sb-icon{background:var(--border)}
+    .sb-footer{border-top:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+    .sb-footer-label{font-size:.68rem;color:var(--muted);font-weight:600}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:28px;height:28px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;flex-shrink:0}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}
+    .theme-toggle .icon-moon{display:inline}
+    :root.light .theme-toggle .icon-sun{display:inline}
+    :root.light .theme-toggle .icon-moon{display:none}
+    #sbOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:199;backdrop-filter:blur(1px)}
+    #topBar{display:none;position:sticky;top:0;z-index:210;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 16px;height:52px;align-items:center;justify-content:space-between}
+    :root.light #topBar{background:rgba(255,255,255,.92)}
+    .topbar-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .topbar-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    .topbar-right{display:flex;gap:8px;align-items:center}
+    .sb-open-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;transition:all .2s;padding:0}
+    .sb-open-btn:hover{border-color:var(--accent)}
+    .sb-open-btn span{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+    body{transition:padding-left 0.28s cubic-bezier(.4,0,.2,1)}
+    body.sb-open{padding-left:var(--sb-w)}
+    .lang-switcher{padding:8px 16px}
+    .lang-opt{font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--muted);border:1px solid transparent;transition:all 0.15s;font-family:var(--font)}
+    .lang-opt:hover{border-color:var(--border);color:var(--text)}
+    .lang-opt.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    @media(max-width:768px){body,body.sb-open{padding-left:0!important}#topBar{display:flex}#sbTab{display:none}#navSidebar{width:var(--sb-w)!important;transform:translateX(calc(-1 * var(--sb-w)))!important}body.sb-open #navSidebar{transform:translateX(0)!important}}
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+    <div class="lang-switcher" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+      <a href="fluid-typography.html" class="lang-opt active">EN</a>
+    </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la barre latérale de navigation" title="Ouvrir la navigation">
+    <span class="hb"></span><span class="hb"></span><span class="hb"></span>
+  </button>
+  <div id="topBar">
+    <a href="https://csstools.io/" class="topbar-logo">CSS<span>Tools</span>.io</a>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div class="page-wrap" id="main-content">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="https://csstools.io/">Accueil</a></li>
+        <li><span aria-current="page">Typographie fluide & calculateur Clamp</span></li>
+      </ol>
+    </nav>
+    <div class="page-heading">
+      <h1><span>Typographie fluide</span> & calculateur Clamp</h1>
+      <p>Générez des valeurs <code style="font-family:var(--mono);font-size:.85em;background:var(--surface2);padding:1px 5px;border-radius:4px">clamp()</code> responsives pour des tailles de police, des espacements ou n’importe quelle propriété CSS. Réglez vos valeurs min/max et vos points de rupture de zone d’affichage : le calcul se fait instantanément.</p>
+    </div>
+
+    <!-- Options bar -->
+    <div class="controls-bar">
+      <div class="options-row">
+        <label for="rootSizeCtrl" style="font-size:.72rem;font-weight:600;color:var(--muted);white-space:nowrap">Racine px :</label>
+        <div style="display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface);transition:border-color .18s" id="rootSizeWrap">
+          <input type="number" id="rootSizeCtrl" value="16" min="8" max="32" step="1" style="width:52px;padding:6px 8px;background:transparent;color:var(--text);font-family:var(--mono);font-size:.78rem;border:none;outline:none" aria-label="Root font size in px">
+          <span style="padding:6px 8px;font-size:.65rem;font-weight:700;color:var(--muted);display:flex;align-items:center">px</span>
+        </div>
+        <label for="outputUnitCtrl" style="font-size:.72rem;font-weight:600;color:var(--muted);white-space:nowrap;margin-left:4px">Unité de sortie :</label>
+        <select class="opt-select" id="outputUnitCtrl" aria-label="Unité de sortie">
+          <option value="rem">rem</option>
+          <option value="px">px</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tool area: inputs left, outputs right -->
+    <div class="tool-area">
+
+      <!-- LEFT: Inputs -->
+      <div class="input-panel">
+        <div class="pane-header">
+          <span class="pane-title"><span class="lang-badge">Config</span></span>
+          <button class="pane-btn" onclick="resetDefaults()">Réinitialiser</button>
+        </div>
+        <div class="fields-body">
+
+          <div class="field-group">
+            <span class="group-label">Plage de tailles de police</span>
+            <div class="field-row">
+              <div class="field">
+                <label for="minSizeVal">Taille min</label>
+                <div class="field-inner">
+                  <input type="number" id="minSizeVal" value="16" min="1" max="200" step="0.5">
+                  <div class="field-unit">
+                    <select id="minSizeUnit" aria-label="Unité de la taille min">
+                      <option value="px">px</option>
+                      <option value="rem">rem</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="maxSizeVal">Taille max</label>
+                <div class="field-inner">
+                  <input type="number" id="maxSizeVal" value="24" min="1" max="200" step="0.5">
+                  <div class="field-unit">
+                    <select id="maxSizeUnit" aria-label="Unité de la taille max">
+                      <option value="px">px</option>
+                      <option value="rem">rem</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-divider"></div>
+
+          <div class="field-group">
+            <span class="group-label">Points de rupture du viewport</span>
+            <div class="field-row">
+              <div class="field">
+                <label for="minVpVal">Viewport min</label>
+                <div class="field-inner">
+                  <input type="number" id="minVpVal" value="320" min="100" max="3000" step="10">
+                  <div class="field-unit">px</div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="maxVpVal">Viewport max</label>
+                <div class="field-inner">
+                  <input type="number" id="maxVpVal" value="1280" min="100" max="3000" step="10">
+                  <div class="field-unit">px</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-divider"></div>
+
+          <!-- Quick presets -->
+          <div class="field-group">
+            <span class="group-label">Préréglages rapides</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <button class="ratio-btn" onclick="applyPreset(16,24,320,1280)">Corps</button>
+              <button class="ratio-btn" onclick="applyPreset(20,32,320,1280)">H4</button>
+              <button class="ratio-btn" onclick="applyPreset(24,40,320,1280)">H3</button>
+              <button class="ratio-btn" onclick="applyPreset(30,52,320,1280)">H2</button>
+              <button class="ratio-btn" onclick="applyPreset(36,72,320,1280)">H1</button>
+              <button class="ratio-btn" onclick="applyPreset(12,16,320,1280)">Petit</button>
+              <button class="ratio-btn" onclick="applyPreset(16,32,320,1280)">Espacement</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Output -->
+      <div class="output-panel">
+
+        <!-- Generated CSS -->
+        <div class="result-pane">
+          <div class="pane-header">
+            <span class="pane-title">CSS généré</span>
+            <div style="display:flex;gap:5px">
+              <button class="pane-btn accent" id="copyClampBtn" onclick="copyClamp()">Copier clamp()</button>
+              <button class="pane-btn" onclick="copyFull()">Copier la déclaration</button>
+            </div>
+          </div>
+          <div class="result-body">
+            <div class="result-row">
+              <div class="result-label">Valeur clamp()</div>
+              <div class="result-value" id="resultClamp" onclick="copyClamp()" title="Cliquer pour copier">—</div>
+              <div class="copy-hint">Cliquer pour copier</div>
+            </div>
+            <div class="result-row">
+              <div class="result-label">Déclaration complète</div>
+              <div class="result-value" id="resultFull" onclick="copyFull()" title="Cliquer pour copier">—</div>
+              <div class="copy-hint">Cliquer pour copier</div>
+            </div>
+            <div class="result-row">
+              <div class="result-label">Détail du calcul</div>
+              <div class="result-math" id="resultMath">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live preview -->
+        <div class="preview-pane">
+          <div class="pane-header">
+            <span class="pane-title">Aperçu en direct</span> <span style="font-size:.65rem;color:var(--muted)">Faites glisser le curseur pour simuler la fenêtre d'affichage</span>
+          </div>
+          <div style="padding:14px 16px">
+            <div class="preview-text-area">
+              <div class="preview-text" id="previewText">Portez ce vieux whisky au juge blond qui fume</div>
+            </div>
+            <div class="slider-row">
+              <label for="vpSlider">Viewport : <span id="vpSliderLabel">800px</span></label>
+              <input type="range" id="vpSlider" min="320" max="1280" value="800" oninput="onSlider()">
+            </div>
+            <div class="preview-meta">
+              <div class="preview-size">Taille calculée : <span id="previewSizeLabel">—</span></div>
+              <div class="preview-size">Plage : <span id="previewRangeLabel">—</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Generate button -->
+    <div class="convert-row">
+      <button class="clear-btn" onclick="resetDefaults()">Rétablir les valeurs par défaut</button>
+      <button class="convert-btn" onclick="calculate()">⚡ Générer clamp()</button>
+    </div>
+
+    <!-- Type scale section -->
+    <div class="scale-section">
+      <div class="scale-header">
+        <div class="scale-title">Échelle typographique modulaire</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="ratio-label">Ratio :</span>
+          <div class="ratio-row">
+            <button class="ratio-btn" onclick="setRatio(1.125)" data-ratio="1.125">Seconde mineure</button>
+            <button class="ratio-btn active" onclick="setRatio(1.2)" data-ratio="1.2">Tierce mineure</button>
+            <button class="ratio-btn" onclick="setRatio(1.25)" data-ratio="1.25">Tierce majeure</button>
+            <button class="ratio-btn" onclick="setRatio(1.333)" data-ratio="1.333">Quarte juste</button>
+            <button class="ratio-btn" onclick="setRatio(1.414)" data-ratio="1.414">4 août</button>
+            <button class="ratio-btn" onclick="setRatio(1.5)" data-ratio="1.5">Quinte juste</button>
+            <button class="ratio-btn" onclick="setRatio(1.618)" data-ratio="1.618">Nombre d’or</button>
+          </div>
+        </div>
+      </div>
+      <div class="scale-table-wrap">
+        <table class="scale-table" aria-label="Échelle typographique">
+          <thead>
+            <tr>
+              <th class="td-step">Étape</th>
+              <th>Nom / Rôle</th>
+              <th>Min (px)</th>
+              <th>Max (px)</th>
+              <th>Valeur clamp()</th>
+              <th style="width:60px"></th>
+            </tr>
+          </thead>
+          <tbody id="scaleTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /page-wrap -->
+
+  <!-- Info section -->
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>Typographie fluide et CSS clamp() : guide complet</h2>
+      <p>La typographie fluide s’adapte en douceur entre une taille minimale et une taille maximale quand la zone d’affichage change. Une seule déclaration <code>clamp()</code> remplace plusieurs surcharges par point de rupture et produit un texte parfaitement proportionnel à toutes les largeurs intermédiaires.</p>
+      <p>La fonction CSS <code>clamp(min, preferred, max)</code> choisit la valeur du milieu lorsqu'elle se situe dans la plage, et se limite aux extrêmes dans le cas contraire. La valeur préférée est une expression linéaire basée sur <code>vw</code>, calculée à partir de vos points de rupture exacts.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card"><h4>📐 Calcul précis</h4><p>La pente et l'ordonnée à l'origine sont calculées à partir de vos points d'arrêt exacts, sans approximation ni tâtonnement.</p></div>
+        <div class="feature-card"><h4>🔢 Unités flexibles</h4><p>Entrée en px ou rem. Sortie en px ou rem. Toutes les conversions utilisent la taille de police racine que vous avez configurée.</p></div>
+        <div class="feature-card"><h4>📊 Échelle typographique</h4><p>Générez en un clic une échelle modulaire complète (de xs à h1) à partir de ratios classiques.</p></div>
+        <div class="feature-card"><h4>👁 Aperçu en direct</h4><p>Faites glisser le curseur de la zone d’affichage et regardez votre texte se redimensionner en temps réel, exactement comme dans le navigateur.</p></div>
+      </div>
+
+      <h3>Comment fonctionne le calcul</h3>
+      <p>À partir d’une taille de police minimale pour une zone d’affichage minimale et d’une taille de police maximale pour une zone d’affichage maximale, l’outil interpole de façon linéaire. La <strong>pente</strong> est <code>(maxSize − minSize) / (maxVp − minVp)</code>. L’<strong>ordonnée à l’origine</strong> est <code>minSize − slope × minVp</code>. L’expression préférée de clamp devient <code>slope × 100vw + intercept</code>.</p>
+      <p>Par exemple, pour passer de 16px à 320px à 24px à 1280px : pente = 8/960 ≈ 0.00833, ordonnée à l’origine ≈ 13.33px. Résultat : <code>clamp(1rem, 0.833vw + 13.33px, 1.5rem)</code>.</p>
+
+      <h3>Quand utiliser clamp() plutôt que des media queries</h3>
+      <p><code>clamp()</code> gère la mise à l'échelle fluide et continue — tailles de police, padding, gap, largeurs de conteneur. Les media queries gèrent les changements de mise en page discrets — changements de colonnes, remplacement de composants, activation de fonctionnalités. Les deux se complètent : utilisez <code>clamp()</code> pour une mise à l'échelle progressive des propriétés au sein d'une même phase de mise en page, et les media queries pour passer d'une phase à l'autre.</p>
+
+      <h3>Les échelles typographiques modulaires expliquées</h3>
+      <p>Une échelle modulaire utilise un rapport fixe entre chaque palier. <strong>Tierce mineure (1.2)</strong> est compacte et lisible pour les interfaces denses. <strong>Quarte juste (1.333)</strong> crée une hiérarchie claire pour les mises en page éditoriales. <strong>Nombre d’or (1.618)</strong> produit des écarts spectaculaires — saisissants pour les bannières d’accueil, mais à utiliser avec précaution dans un contenu dense.</p>
+
+      <h2 style="margin-top:48px">Foire aux questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Pourquoi y a-t-il parfois des valeurs négatives dans clamp() ?</summary>
+          <div class="faq-body"><p>L'ordonnée à l'origine (la partie fixe en px de l'expression préférée) peut être négative lorsque la pente est forte par rapport à la fenêtre d'affichage de départ. C'est mathématiquement correct : le terme en <code>vw</code> compense à chaque largeur de fenêtre. Le bornage garantit que le résultat ne sort jamais de la plage min/max que vous avez indiquée.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Faut-il utiliser px ou rem dans clamp() ?</summary>
+          <div class="faq-body"><p>Utiliser <code>rem</code> pour le min et le max respecte les préférences de taille de police du navigateur de l'utilisateur (une bonne pratique d'accessibilité). Mélanger <code>rem</code> et <code>vw</code> dans la valeur préférée est du CSS valide. Choisissez la sortie en <code>rem</code> sauf raison précise d'utiliser <code>px</code>.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Puis-je utiliser clamp() aussi pour les espacements et le padding ?</summary>
+          <div class="faq-body"><p>Absolument. <code>clamp()</code> fonctionne avec n’importe quelle propriété CSS de longueur — <code>padding</code>, <code>margin</code>, <code>gap</code>, <code>width</code>, <code>border-radius</code>, etc. Saisissez simplement les valeurs min/max souhaitées ; le calcul est identique.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Qu'est-ce qu'une échelle typographique modulaire ?</summary>
+          <div class="faq-body"><p>Une suite de tailles où chaque palier multiplie le précédent par un rapport fixe. À partir d’une base (par ex. 16px) et d’un rapport de tierce mineure (1.2) : 16 → 19.2 → 23.04 → 27.65... Le nom du rapport vient de la musique : une quarte juste signifie 4/3 fois le palier précédent.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Comment utiliser ces valeurs dans un système de propriétés personnalisées CSS ?</summary>
+          <div class="faq-body"><p>Affectez chaque valeur clamp à un token : <code>--type-base: clamp(1rem, 0.833vw + 13.33px, 1.5rem);</code> défini sur <code>:root</code>, puis référencez-le avec <code>font-size: var(--type-base);</code> dans toute votre feuille de style. Vous disposez ainsi d’un seul endroit pour modifier l’échelle globalement.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Quelle prise en charge navigateur pour clamp() ?</summary>
+          <div class="faq-body"><p>Prise en charge moderne universelle : Chrome 79+, Firefox 75+, Safari 13.1+, Edge 79+. L'utilisation mondiale dépasse 96 %. Aucun polyfill n'est nécessaire pour les navigateurs actuels. Pour les très anciens navigateurs, la valeur se replie sur la taille minimale.</p></div>
+        </details>
+      </div>
+    </div>
+        <p><strong>Référence CSS :</strong> consultez toutes les valeurs de <a href="https://csstools.io/reference/font-family"><code>font-family</code></a>, <a href="https://csstools.io/reference/font-weight"><code>font-weight</code></a> dans notre référence CSS interactive.</p>
+</section>
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-07-21">juillet 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../scss-converter/scss-converter.html"><span aria-hidden="true">↔</span><span>SCSS ↔ CSS</span></a></li>
+        <li><a href="../css-validator/css-validator.html"><span aria-hidden="true">✓</span><span>Validateur CSS</span></a></li>
+        <li><a href="fluid-typography.html"><span aria-hidden="true">Aa</span><span>Typographie fluide</span></a></li>
+        <li><a href="../tailwind-converter/tailwind-converter.html"><span aria-hidden="true">⇢</span><span>Tailwind → CSS</span></a></li>
+        <li><a href="../css-minifier/css-minifier.html"><span aria-hidden="true">⚡</span><span>Minificateur & formateur</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+        <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CSSTools.io — Outils CSS pour développeurs</span><div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div></div>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},{"@type":"ListItem","position":2,"name":"Fluid Typography & Clamp Calculator","item":"https://csstools.io/fluid-typography"}]}</script>
+
+  <script>
+  // ── State ──────────────────────────────────────────────────
+  let currentRatio = 1.2;
+  let _calculated = false;
+  let _slope = 0, _intercept = 0, _minSizePx = 16, _maxSizePx = 24, _minVp = 320, _maxVp = 1280;
+
+  // ── Helpers ────────────────────────────────────────────────
+  function getRoot() { return parseFloat(document.getElementById('rootSizeCtrl').value) || 16; }
+  function getOutputUnit() { return document.getElementById('outputUnitCtrl').value; }
+  function toPx(val, unit) { return unit === 'rem' ? val * getRoot() : val; }
+  function fromPx(px, unit) { return unit === 'rem' ? px / getRoot() : px; }
+  function round(n, d) { return +n.toFixed(d); }
+
+  // ── Core calculation ───────────────────────────────────────
+  function calculate() {
+    const root = getRoot();
+    const outUnit = getOutputUnit();
+
+    const minSizePx = toPx(parseFloat(document.getElementById('minSizeVal').value), document.getElementById('minSizeUnit').value);
+    const maxSizePx = toPx(parseFloat(document.getElementById('maxSizeVal').value), document.getElementById('maxSizeUnit').value);
+    const minVp = parseFloat(document.getElementById('minVpVal').value);
+    const maxVp = parseFloat(document.getElementById('maxVpVal').value);
+
+    if ([minSizePx, maxSizePx, minVp, maxVp].some(isNaN) || minVp >= maxVp || minSizePx <= 0 || maxSizePx <= 0) {
+      document.getElementById('resultClamp').textContent = '⚠ Vérifiez les valeurs — la fenêtre d’affichage minimale doit être inférieure à la maximale';
+      document.getElementById('resultFull').textContent = '—';
+      document.getElementById('resultMath').textContent = '—';
+      return;
+    }
+
+    const slope = (maxSizePx - minSizePx) / (maxVp - minVp);
+    const intercept = minSizePx - slope * minVp;
+
+    _slope = slope; _intercept = intercept;
+    _minSizePx = minSizePx; _maxSizePx = maxSizePx;
+    _minVp = minVp; _maxVp = maxVp;
+    _calculated = true;
+
+    const slopeVw   = round(slope * 100, 4);
+    const intVal    = round(fromPx(intercept, outUnit), 4);
+    const minOut    = round(fromPx(minSizePx, outUnit), 4);
+    const maxOut    = round(fromPx(maxSizePx, outUnit), 4);
+
+    const intStr = intVal >= 0
+      ? `${slopeVw}vw + ${intVal}${outUnit}`
+      : `${slopeVw}vw - ${Math.abs(intVal)}${outUnit}`;
+
+    const clampVal  = `clamp(${minOut}${outUnit}, ${intStr}, ${maxOut}${outUnit})`;
+    const fullDecl  = `font-size: ${clampVal};`;
+
+    document.getElementById('resultClamp').textContent = clampVal;
+    document.getElementById('resultFull').textContent  = fullDecl;
+    document.getElementById('resultMath').innerHTML =
+      `slope = (${round(maxSizePx,2)}px − ${round(minSizePx,2)}px) / (${maxVp}px − ${minVp}px) = ${round(slope,6)}\n` +
+      `intercept = ${round(minSizePx,2)} − ${round(slope,6)} × ${minVp} = ${round(intercept,4)}px\n` +
+      `preferred = ${slopeVw}vw ${intVal >= 0 ? '+' : '−'} ${Math.abs(intVal)}${outUnit}`;
+
+    // Update slider bounds
+    const slider = document.getElementById('vpSlider');
+    slider.min = minVp;
+    slider.max = maxVp;
+    if (+slider.value < minVp || +slider.value > maxVp) {
+      slider.value = Math.round((minVp + maxVp) / 2);
+    }
+    document.getElementById('previewRangeLabel').textContent = `${round(fromPx(minSizePx,outUnit),4)}${outUnit} – ${round(fromPx(maxSizePx,outUnit),4)}${outUnit}`;
+
+    updatePreview();
+    generateScale();
+  }
+
+  function updatePreview() {
+    if (!_calculated) return;
+    const vp = parseFloat(document.getElementById('vpSlider').value);
+    document.getElementById('vpSliderLabel').textContent = vp + 'px';
+    const computed = Math.min(Math.max(_slope * vp + _intercept, _minSizePx), _maxSizePx);
+    document.getElementById('previewText').style.fontSize = computed + 'px';
+    document.getElementById('previewSizeLabel').textContent = round(computed, 2) + 'px';
+  }
+
+  function onSlider() { updatePreview(); }
+
+  // ── Type scale generation ──────────────────────────────────
+  const SCALE_STEPS = [
+    { step: -2, name: 'xs / caption' },
+    { step: -1, name: 'sm / small' },
+    { step:  0, name: 'base / body' },
+    { step:  1, name: 'md / lead' },
+    { step:  2, name: 'lg / h4' },
+    { step:  3, name: 'xl / h3' },
+    { step:  4, name: '2xl / h2' },
+    { step:  5, name: '3xl / h1' },
+  ];
+
+  function generateScale() {
+    const outUnit = getOutputUnit();
+    const minVp = _minVp, maxVp = _maxVp;
+    const tbody = document.getElementById('scaleTbody');
+    tbody.innerHTML = '';
+
+    SCALE_STEPS.forEach(s => {
+      const minPx = round(_minSizePx * Math.pow(currentRatio, s.step), 2);
+      const maxPx = round(_maxSizePx * Math.pow(currentRatio, s.step), 2);
+      const slope = (maxPx - minPx) / (maxVp - minVp);
+      const intercept = minPx - slope * minVp;
+      const slopeVw   = round(slope * 100, 4);
+      const intVal    = round(fromPx(intercept, outUnit), 4);
+      const minOut    = round(fromPx(minPx, outUnit), 4);
+      const maxOut    = round(fromPx(maxPx, outUnit), 4);
+      const intStr    = intVal >= 0 ? `${slopeVw}vw + ${intVal}${outUnit}` : `${slopeVw}vw - ${Math.abs(intVal)}${outUnit}`;
+      const clamp     = `clamp(${minOut}${outUnit}, ${intStr}, ${maxOut}${outUnit})`;
+
+      const isBase = s.step === 0;
+      const tr = document.createElement('tr');
+      if (isBase) tr.style.background = 'color-mix(in srgb,var(--accent) 5%,transparent)';
+      tr.innerHTML = `
+        <td class="td-step">${s.step >= 0 ? '+'+s.step : s.step}</td>
+        <td class="td-name">${s.name}</td>
+        <td class="td-min">${minPx}</td>
+        <td class="td-max">${maxPx}</td>
+        <td class="td-clamp">${clamp}</td>
+        <td><button class="copy-row-btn" data-clamp="${clamp.replace(/"/g, '&quot;')}">Copier</button></td>`;
+      tbody.appendChild(tr);
+    });
+    // Event delegation: handles copy for all rows without injecting values into onclick
+    tbody.removeEventListener('click', _tbodyClickHandler);
+    tbody.addEventListener('click', _tbodyClickHandler);
+  }
+
+  function _tbodyClickHandler(e) {
+    const btn = e.target.closest('.copy-row-btn');
+    if (!btn) return;
+    const val = btn.getAttribute('data-clamp');
+    if (!val) return;
+    navigator.clipboard.writeText(val).then(() => {
+      const prev = btn.textContent;
+      btn.textContent = '✓';
+      btn.style.color = 'var(--success)';
+      setTimeout(() => { btn.textContent = prev; btn.style.color = ''; }, 1400);
+    });
+  }
+
+  function setRatio(ratio) {
+    currentRatio = ratio;
+    document.querySelectorAll('.ratio-btn[data-ratio]').forEach(b => {
+      b.classList.toggle('active', parseFloat(b.dataset.ratio) === ratio);
+    });
+    generateScale();
+  }
+
+  // ── Presets ────────────────────────────────────────────────
+  function applyPreset(minS, maxS, minV, maxV) {
+    document.getElementById('minSizeVal').value = minS;
+    document.getElementById('maxSizeVal').value = maxS;
+    document.getElementById('minVpVal').value   = minV;
+    document.getElementById('maxVpVal').value   = maxV;
+    document.getElementById('minSizeUnit').value = 'px';
+    document.getElementById('maxSizeUnit').value = 'px';
+    calculate();
+  }
+
+  function resetDefaults() {
+    applyPreset(16, 24, 320, 1280);
+    document.getElementById('rootSizeCtrl').value = '16';
+    document.getElementById('outputUnitCtrl').value = 'rem';
+  }
+
+  // ── Copy helpers ───────────────────────────────────────────
+  function copyEl(id, btnId) {
+    const txt = document.getElementById(id).textContent;
+    if (!txt || txt === '—') return;
+    navigator.clipboard.writeText(txt).then(() => {
+      const el = document.getElementById(id);
+      el.classList.add('copied');
+      const prev = el.textContent;
+      el.textContent = '✓ Copié !';
+      const btn = btnId ? document.getElementById(btnId) : null;
+      if (btn) { const pb = btn.textContent; btn.textContent = '✓ Copié !'; setTimeout(() => btn.textContent = pb, 1400); }
+      setTimeout(() => { el.textContent = prev; el.classList.remove('copied'); }, 1400);
+    });
+  }
+  function copyClamp() { copyEl('resultClamp', 'copyClampBtn'); }
+  function copyFull()  { copyEl('resultFull'); }
+
+  // ── Live recalc on input change ────────────────────────────
+  ['minSizeVal','maxSizeVal','minVpVal','maxVpVal','minSizeUnit','maxSizeUnit','rootSizeCtrl','outputUnitCtrl'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input',  calculate);
+    el.addEventListener('change', calculate);
+  });
+
+  // ── Init ──────────────────────────────────────────────────
+  calculate();
+  </script>
+
+  <script>
+  // ── Sidebar ────────────────────────────────────────────────
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+    function applyTheme(t) { if (t === 'light') root.classList.add('light'); else root.classList.remove('light'); }
+    applyTheme(localStorage.getItem('csstools-theme'));
+    function onTheme() { var isLight = root.classList.toggle('light'); localStorage.setItem('csstools-theme', isLight ? 'light' : 'dark'); localStorage.setItem('theme', isLight ? 'light' : 'dark'); }
+    var tt = document.getElementById('themeToggle');
+    var ttm = document.getElementById('themeToggleMobile');
+    if (tt) tt.addEventListener('click', onTheme);
+    if (ttm) ttm.addEventListener('click', onTheme);
+    var isOpen = false;
+    function setSidebar(open) { isOpen = open; if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); } if (overlay) overlay.style.display = open ? 'block' : 'none'; body.classList.toggle('sb-open', open); }
+    window.sbToggle = function() { setSidebar(!isOpen); };
+    window.sbOpen   = function() { setSidebar(true); };
+    window.sbClose  = function() { setSidebar(false); };
+    if (overlay) overlay.addEventListener('click', sbClose);
+    var path = window.location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) { var dp = a.getAttribute('data-path').replace(/\/+$/, ''); if (path === dp || (dp !== '/' && path.startsWith(dp))) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); } });
+    if (sidebar) sidebar.addEventListener('click', function(e) { if (e.target.closest('.sb-link')) setSidebar(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) sbClose(); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

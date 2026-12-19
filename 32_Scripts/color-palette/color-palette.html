@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de palette de couleurs CSS — Nuances et variables CSS</title>
+    <meta name="description" content="Générez des palettes de couleurs complètes à partir de n’importe quelle couleur hexadécimale. Obtenez des nuances, des teintes et des harmonies sous forme de propriétés personnalisées CSS (--color-500) prêtes à coller dans votre projet.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="color-palette.html">
+  <link rel="alternate" hreflang="x-default" href="color-palette.html">
+  <link rel="alternate" hreflang="en" href="color-palette.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/color-palette">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/color-palette">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/color-palette">
+                                                    <meta property="og:title" content="Générateur de palette de couleurs CSS — Nuances et variables CSS">
+    <meta property="og:description" content="Générez des palettes de couleurs complètes à partir de n’importe quelle couleur hexadécimale. Obtenez des nuances, des teintes et des harmonies sous forme de propriétés personnalisées CSS prêtes à coller dans votre projet.">
+    <meta property="og:image" content="https://csstools.io/MetaImage.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csstools.io/color-palette">
+    <meta property="og:site_name" content="CSSTools.io">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Générateur de palette de couleurs CSS — Nuances et variables CSS">
+    <meta name="twitter:description" content="Générez des palettes de couleurs complètes à partir de n’importe quelle couleur hexadécimale. Obtenez des nuances, des teintes et des harmonies sous forme de propriétés personnalisées CSS prêtes à coller dans votre projet.">
+    <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+    <meta name="keywords" content="color palette generator, css color palette, color shades generator, tints and shades, css variables colors">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="fonts.css" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CSS Color Palette Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Generate CSS color palettes from any base color. Create shades, tints, and complementary color harmonies.",
+      "url": "https://csstools.io/color-palette"
+    }
+    </script>
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d;
+        --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0;
+        --font: "Syne", sans-serif; --mono: "DM Mono", monospace;
+      }
+      :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+      :root.light header { background: rgba(255,255,255,0.88); }
+      body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; }
+      .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; transition: top 0.2s; }
+      .skip-link:focus { top: 0; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+      .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      main { flex: 1; display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 70px); }
+      .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
+      .section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+      .color-picker-row { display: flex; align-items: center; gap: 10px; }
+      input[type="color"] { width: 44px; height: 40px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; padding: 3px; background: var(--surface2); flex-shrink: 0; }
+      .hex-input { font-family: var(--mono); font-size: 0.85rem; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; flex: 1; outline: none; transition: border-color 0.15s; }
+      .hex-input:focus { border-color: var(--accent); }
+      .type-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .type-tab { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.7rem; font-weight: 700; padding: 8px 4px; border-radius: 8px; cursor: pointer; transition: all 0.18s; text-align: center; letter-spacing: 0.04em; }
+      .type-tab:hover { border-color: var(--accent); color: var(--text); }
+      .type-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+      .format-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+      .format-tab { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.68rem; font-weight: 700; padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+      .format-tab:hover { border-color: var(--accent); color: var(--text); }
+      .format-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+      .steps-row { display: flex; align-items: center; gap: 10px; }
+      .steps-row input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 4px; background: var(--border); outline: none; cursor: pointer; }
+      .steps-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 2px solid #fff; cursor: pointer; }
+      .steps-val { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); min-width: 28px; text-align: right; }
+      .preview-panel { display: flex; flex-direction: column; overflow: hidden; }
+      .palette-area { flex: 1; padding: 28px; overflow-y: auto; background: var(--bg); }
+      .palette-section { margin-bottom: 28px; }
+      .palette-section-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+      .swatch-row { display: flex; border-radius: 12px; overflow: hidden; height: 64px; }
+      .swatch { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: flex 0.15s; position: relative; gap: 2px; }
+      .swatch:hover { flex: 2; }
+      .swatch-label { font-size: 0.6rem; font-weight: 700; font-family: var(--mono); opacity: 0; transition: opacity 0.15s; white-space: nowrap; }
+      .swatch:hover .swatch-label { opacity: 1; }
+      .swatch-step { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.06em; opacity: 0; transition: opacity 0.15s; }
+      .swatch:hover .swatch-step { opacity: 0.7; }
+      .harmony-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; }
+      .harmony-swatch { border-radius: 10px; height: 64px; cursor: pointer; display: flex; align-items: flex-end; padding: 6px 8px; transition: transform 0.15s; position: relative; }
+      .harmony-swatch:hover { transform: scale(1.04); }
+      .harmony-label { font-size: 0.6rem; font-weight: 700; font-family: var(--mono); }
+      .code-section { background: var(--surface); border-top: 1px solid var(--border); padding: 20px 24px; }
+      .code-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .copy-btn { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 7px 16px; border-radius: 8px; cursor: pointer; transition: opacity 0.15s; letter-spacing: 0.04em; }
+      .copy-btn:hover { opacity: 0.88; }
+      .code-block { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; font-family: var(--mono); font-size: 0.78rem; color: #a8b8ff; white-space: pre; overflow-x: auto; max-height: 200px; line-height: 1.7; }
+      .shade-links { display: flex; flex-direction: column; gap: 6px; }
+      .shade-link { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.78rem; font-weight: 700; transition: border-color 0.15s; }
+      .shade-link:hover, .shade-link:focus-visible { border-color: var(--accent); }
+      .shade-strip { display: flex; height: 22px; border-radius: 5px; overflow: hidden; }
+      .shade-strip span { flex: 1; }
+      .shade-count { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); font-weight: 400; }
+      .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 32px; }
+      .info-inner { max-width: 760px; }
+      .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+      .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+      .info-inner p { font-size: 0.86rem; color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+      .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+      .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .info-inner ol, .info-inner ul { padding-left: 1.4em; }
+      .info-inner li { font-size: 0.86rem; color: var(--muted); line-height: 1.8; margin-bottom: 6px; }
+      pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; line-height: 1.7; }
+      .faq-list { max-width: 760px; margin: 8px 0 24px; }
+      .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+      .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; }
+      .faq-item[open] summary::after { content: '−'; }
+      .faq-item summary:hover { color: var(--accent); }
+      .faq-body { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+      .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+      .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+      .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .last-updated-badge { text-align: center; padding: 10px; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); }
+      footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; }
+      .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+      .f-logo { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+      .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+      .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+      .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+      .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+      .footer-links a:hover { opacity: 1; }
+      .tool-icon { font-size: 0.8rem; }
+      .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+      .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+      .footer-legal { display: flex; gap: 16px; }
+      .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+      .footer-legal a:hover { color: var(--text); }
+      /* Sidebar nav */
+      :root { --sb-w: 240px; }
+      #navSidebar { position: fixed; top: 0; left: 0; height: 100vh; width: var(--sb-w); background: var(--surface); border-right: 1px solid var(--border); z-index: 200; display: flex; flex-direction: column; transform: translateX(calc(-1 * var(--sb-w))); transition: transform 0.28s cubic-bezier(.4,0,.2,1); overflow: hidden; }
+      #sbTab { position: fixed; top: 16px; right: 16px; z-index: 201; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; width: 44px; height: 44px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; transition: background .15s, border-color .15s, box-shadow .15s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+      #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+      #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+      body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+      body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .hb { display: block; width: 8px; height: 1.5px; background: currentColor; border-radius: 2px; }
+      .sb-head { padding: 18px 16px 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+      .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sb-body { flex: 1; overflow-y: auto; padding: 8px 0; }
+      .sb-section-label { font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+      .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+      .sb-link:hover { color: var(--text); background: var(--surface2); }
+      .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+      .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); }
+      .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+      .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+      .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+      .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+      .sb-theme-btn .icon-sun { display: none; }
+      .sb-theme-btn .icon-moon { display: inline; }
+      :root.light .sb-theme-btn .icon-sun { display: inline; }
+      :root.light .sb-theme-btn .icon-moon { display: none; }
+      #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+      #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+      :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+      .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      .sbtb-right { display: flex; gap: 8px; align-items: center; }
+      .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+      .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+      body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+      body.sb-open { padding-left: var(--sb-w); }
+      @media (max-width: 768px) {
+        body, body.sb-open { padding-left: 0 !important; }
+        #sbTopBar { display: flex; }
+        #sbTab { display: none; }
+        #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+        body.sb-open #navSidebar { transform: translateX(0) !important; }
+        main { grid-template-columns: 1fr; }
+        .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+        .info-section { padding: 36px 16px; }
+        .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      }
+    </style>
+  
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+  <body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="color-palette.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/color-palette" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/color-palette" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/color-palette" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <aside class="sidebar" aria-label="Réglages de la palette">
+      <div>
+        <h1 class="section-label" style="font-size:0.8rem;color:var(--text); margin-top: 0;">Générateur de palette de couleurs</h1>
+        <div class="section-label">Couleur de base</div>
+        <div class="color-picker-row">
+          <input type="color" id="colorPicker" value="#7c6fff" oninput="onColorPick(this.value)">
+          <input class="hex-input" type="text" id="hexInput" value="#7c6fff" maxlength="7" placeholder="#7c6fff" oninput="onHexInput(this.value)">
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Type de palette</div>
+        <div class="type-tabs">
+          <button class="type-tab active" id="tab-shades" onclick="setType('shades')">Shades</button>
+          <button class="type-tab" id="tab-tints" onclick="setType('tints')">Tints</button>
+          <button class="type-tab" id="tab-both" onclick="setType('both')">Shades + Tints</button>
+          <button class="type-tab" id="tab-harmony" onclick="setType('harmony')">Harmonies</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Étapes</div>
+        <div class="steps-row">
+          <input type="range" min="5" max="15" value="9" id="stepsSlider" oninput="onSteps(this.value)">
+          <span class="steps-val" id="stepsVal">9</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Copier le format</div>
+        <div class="format-tabs">
+          <button class="format-tab active" id="fmt-cssvar" onclick="setFormat('cssvar')">Variables CSS</button>
+          <button class="format-tab" id="fmt-hex" onclick="setFormat('hex')">HEX</button>
+          <button class="format-tab" id="fmt-rgb" onclick="setFormat('rgb')">RGB</button>
+          <button class="format-tab" id="fmt-hsl" onclick="setFormat('hsl')">HSL</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Préréglages rapides</div>
+        <div style="display:flex;flex-direction:column;gap:6px" id="presetList"></div>
+      </div>
+
+      <div id="shade-collections">
+        <div class="section-label">Collections de nuances</div>
+        <nav class="shade-links" aria-label="Collections de nuances de couleurs">
+          <a href="https://csstools.io/shades-of-blue" class="shade-link"><span class="shade-strip" aria-hidden="true"><span style="background:#191970"></span><span style="background:#4169E1"></span><span style="background:#00BFFF"></span><span style="background:#87CEEB"></span><span style="background:#B0E0E6"></span><span style="background:#E0FFFF"></span></span><span>Nuances de bleu</span><span class="shade-count">129+</span></a> <a href="https://csstools.io/shades-of-green" class="shade-link"><span class="shade-strip" aria-hidden="true"><span style="background:#006400"></span><span style="background:#228B22"></span><span style="background:#2E8B57"></span><span style="background:#3CB371"></span><span style="background:#90EE90"></span><span style="background:#D0F0C0"></span></span><span>Nuances de vert</span><span class="shade-count">94+</span></a> <a href="https://csstools.io/shades-of-red" class="shade-link"><span class="shade-strip" aria-hidden="true"><span style="background:#8B0000"></span><span style="background:#DC143C"></span><span style="background:#FF0000"></span><span style="background:#FF6347"></span><span style="background:#FF7F50"></span><span style="background:#FFA07A"></span></span><span>Nuances de rouge</span><span class="shade-count">104+</span></a> <a href="https://csstools.io/shades-of-purple" class="shade-link"><span class="shade-strip" aria-hidden="true"><span style="background:#301934"></span><span style="background:#4B0082"></span><span style="background:#800080"></span><span style="background:#9370DB"></span><span style="background:#DDA0DD"></span><span style="background:#E6E6FA"></span></span><span>Nuances de violet</span><span class="shade-count">73+</span></a> <a href="https://csstools.io/shades-of-yellow" class="shade-link"><span class="shade-strip" aria-hidden="true"><span style="background:#B8860B"></span><span style="background:#DAA520"></span><span style="background:#FFD700"></span><span style="background:#FFFF00"></span><span style="background:#FFFF99"></span><span style="background:#FFFFF0"></span></span><span>Nuances de jaune</span><span class="shade-count">106+</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="preview-panel">
+      <div class="palette-area" id="paletteArea"></div>
+      <div class="code-section">
+        <div class="code-header">
+          <span class="section-label" style="margin:0">CSS généré</span>
+          <button class="copy-btn" onclick="copyCode()">Copier le code</button>
+        </div>
+        <div class="code-block" id="codeBlock"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var state = { color: '#7c6fff', type: 'shades', steps: 9, format: 'cssvar' };
+
+    var presets = [
+      { name: 'Violet', hex: '#7c6fff' },
+      { name: 'Rose', hex: '#ff6fb0' },
+      { name: 'Bleu', hex: '#0070f3' },
+      { name: 'Vert', hex: '#22c55e' },
+      { name: 'Ambre', hex: '#f59e0b' },
+      { name: 'Rouge', hex: '#ef4444' },
+      { name: 'Sarcelle', hex: '#14b8a6' },
+      { name: 'Gris', hex: '#6b7280' },
+    ];
+
+    function hexToHsl(hex) {
+      var r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+      var max = Math.max(r,g,b), min = Math.min(r,g,b), h, s, l = (max+min)/2;
+      if (max === min) { h = s = 0; } else {
+        var d = max - min;
+        s = l > 0.5 ? d/(2-max-min) : d/(max+min);
+        switch(max) {
+          case r: h = ((g-b)/d + (g<b?6:0))/6; break;
+          case g: h = ((b-r)/d + 2)/6; break;
+          case b: h = ((r-g)/d + 4)/6; break;
+        }
+      }
+      return [Math.round(h*360), Math.round(s*100), Math.round(l*100)];
+    }
+
+    function hslToHex(h, s, l) {
+      s /= 100; l /= 100;
+      var a = s * Math.min(l, 1-l);
+      function f(n) {
+        var k = (n + h/30) % 12;
+        var color = l - a*Math.max(Math.min(k-3,9-k,1),-1);
+        return Math.round(255*color).toString(16).padStart(2,'0');
+      }
+      return '#' + f(0) + f(8) + f(4);
+    }
+
+    function hslToRgb(h, s, l) {
+      s /= 100; l /= 100;
+      var a = s * Math.min(l, 1-l);
+      function f(n) {
+        var k = (n + h/30) % 12;
+        return Math.round((l - a*Math.max(Math.min(k-3,9-k,1),-1)) * 255);
+      }
+      return [f(0), f(8), f(4)];
+    }
+
+    function getContrastColor(hex) {
+      var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+      var luminance = (0.299*r + 0.587*g + 0.114*b) / 255;
+      return luminance > 0.5 ? '#1a1a2e' : '#f0f0ff';
+    }
+
+    function generateShades(hex, steps) {
+      var hsl = hexToHsl(hex);
+      var h = hsl[0], s = hsl[1];
+      var result = [];
+      for (var i = 0; i < steps; i++) {
+        var t = i / (steps - 1);
+        var l = Math.round(10 + t * 80);
+        result.push({ hex: hslToHex(h, Math.max(s - t*20, 10), l), step: Math.round(100 + i * (900-100)/(steps-1)) });
+      }
+      return result.reverse();
+    }
+
+    function generateTints(hex, steps) {
+      var hsl = hexToHsl(hex);
+      var h = hsl[0], s = hsl[1], baseLightness = hsl[2];
+      var result = [];
+      for (var i = 0; i < steps; i++) {
+        var t = i / (steps - 1);
+        var l = Math.round(baseLightness + t * (95 - baseLightness));
+        result.push({ hex: hslToHex(h, Math.max(s - t*30, 5), l), step: Math.round((1-t)*100)*10 });
+      }
+      return result;
+    }
+
+    function generateHarmony(hex) {
+      var hsl = hexToHsl(hex);
+      var h = hsl[0], s = hsl[1], l = hsl[2];
+      return [
+        { label: 'Base', hex: hex },
+        { label: 'Complement', hex: hslToHex((h+180)%360, s, l) },
+        { label: 'Triadic 1', hex: hslToHex((h+120)%360, s, l) },
+        { label: 'Triadic 2', hex: hslToHex((h+240)%360, s, l) },
+        { label: 'Analogous 1', hex: hslToHex((h+30)%360, s, l) },
+        { label: 'Analogous 2', hex: hslToHex((h-30+360)%360, s, l) },
+        { label: 'Split Comp 1', hex: hslToHex((h+150)%360, s, l) },
+        { label: 'Split Comp 2', hex: hslToHex((h+210)%360, s, l) },
+        { label: 'Tetradic 1', hex: hslToHex((h+90)%360, s, l) },
+        { label: 'Tetradic 2', hex: hslToHex((h+270)%360, s, l) },
+        { label: 'Lighter', hex: hslToHex(h, s, Math.min(l+20,95)) },
+        { label: 'Darker', hex: hslToHex(h, s, Math.max(l-20,5)) },
+      ];
+    }
+
+    function colorToFormat(hex, fmt, varName) {
+      var hsl = hexToHsl(hex);
+      if (fmt === 'hex') return hex;
+      if (fmt === 'rgb') { var rgb = hslToRgb(hsl[0],hsl[1],hsl[2]); return 'rgb('+rgb[0]+', '+rgb[1]+', '+rgb[2]+')'; }
+      if (fmt === 'hsl') return 'hsl('+hsl[0]+', '+hsl[1]+'%, '+hsl[2]+'%)';
+      return hex;
+    }
+
+    function render() {
+      var area = document.getElementById('paletteArea');
+      area.innerHTML = '';
+      var codeLines = [];
+
+      if (state.type === 'harmony') {
+        var harmonies = generateHarmony(state.color);
+        var sec = document.createElement('div');
+        sec.className = 'palette-section';
+        sec.innerHTML = '<div class="palette-section-title">Harmonies de couleurs</div>';
+        var grid = document.createElement('div');
+        grid.className = 'harmony-grid';
+        harmonies.forEach(function(c) {
+          var sw = document.createElement('div');
+          sw.className = 'harmony-swatch';
+          sw.style.background = c.hex;
+          var tc = getContrastColor(c.hex);
+          sw.innerHTML = '<span class="harmony-label" style="color:'+tc+'">'+c.hex+'</span>';
+          sw.title = c.label + ': ' + c.hex;
+          sw.onclick = function() { navigator.clipboard.writeText(c.hex); };
+          grid.appendChild(sw);
+          if (state.format === 'cssvar') codeLines.push('--color-' + c.label.toLowerCase().replace(/\s+/g,'-') + ': ' + c.hex + ';');
+          else codeLines.push('/* ' + c.label + ' */ ' + colorToFormat(c.hex, state.format));
+        });
+        sec.appendChild(grid);
+        area.appendChild(sec);
+      } else {
+        var palettes = [];
+        if (state.type === 'shades' || state.type === 'both') palettes.push({ title: 'Shades', colors: generateShades(state.color, state.steps) });
+        if (state.type === 'tints' || state.type === 'both') palettes.push({ title: 'Tints', colors: generateTints(state.color, state.steps) });
+
+        palettes.forEach(function(p) {
+          var sec = document.createElement('div');
+          sec.className = 'palette-section';
+          sec.innerHTML = '<div class="palette-section-title">' + p.title + '</div>';
+          var row = document.createElement('div');
+          row.className = 'swatch-row';
+          p.colors.forEach(function(c, i) {
+            var sw = document.createElement('div');
+            sw.className = 'swatch';
+            sw.style.background = c.hex;
+            var tc = getContrastColor(c.hex);
+            sw.innerHTML = '<span class="swatch-step" style="color:'+tc+'">' + c.step + '</span><span class="swatch-label" style="color:'+tc+'">' + c.hex + '</span>';
+            sw.title = 'Cliquer pour copier ' + c.hex;
+            sw.onclick = function() { navigator.clipboard.writeText(c.hex); };
+            row.appendChild(sw);
+            var varName = '--color-' + p.title.toLowerCase() + '-' + c.step;
+            if (state.format === 'cssvar') codeLines.push(varName + ': ' + c.hex + ';');
+            else codeLines.push('/* ' + c.step + ' */ ' + colorToFormat(c.hex, state.format));
+          });
+          sec.appendChild(row);
+          area.appendChild(sec);
+        });
+      }
+
+      var prefix = state.format === 'cssvar' ? ':root {\n  ' + codeLines.join('\n  ') + '\n}' : codeLines.join('\n');
+      document.getElementById('codeBlock').textContent = prefix;
+    }
+
+    function renderPresets() {
+      var list = document.getElementById('presetList');
+      list.innerHTML = presets.map(function(p) {
+        return '<button onclick="applyPreset(\'' + p.hex + '\')" style="display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--text);font-family:var(--font);font-size:0.72rem;font-weight:600;transition:border-color 0.15s;width:100%;text-align:left;" onmouseover="this.style.borderColor=\'var(--accent)\'" onmouseout="this.style.borderColor=\'var(--border)\'">' +
+          '<span style="width:18px;height:18px;border-radius:4px;background:' + p.hex + ';flex-shrink:0;display:inline-block;"></span>' + p.name + '</button>';
+      }).join('');
+    }
+
+    function applyPreset(hex) {
+      state.color = hex;
+      document.getElementById('colorPicker').value = hex;
+      document.getElementById('hexInput').value = hex;
+      render();
+    }
+
+    function onColorPick(v) { state.color = v; document.getElementById('hexInput').value = v; render(); }
+    function onHexInput(v) { if (/^#[0-9a-fA-F]{6}$/.test(v)) { state.color = v; document.getElementById('colorPicker').value = v; render(); } }
+    function setType(t) {
+      state.type = t;
+      ['shades','tints','both','harmony'].forEach(function(id){ document.getElementById('tab-'+id).classList.toggle('active', id===t); });
+      render();
+    }
+    function onSteps(v) { state.steps = parseInt(v); document.getElementById('stepsVal').textContent = v; render(); }
+    function setFormat(f) {
+      state.format = f;
+      ['cssvar','hex','rgb','hsl'].forEach(function(id){ document.getElementById('fmt-'+id).classList.toggle('active', id===f); });
+      render();
+    }
+    function copyCode() {
+      var text = document.getElementById('codeBlock').textContent;
+      navigator.clipboard.writeText(text).then(function() {
+        var btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copié !';
+        setTimeout(function(){ btn.textContent = 'Copier le code'; }, 2000);
+      });
+    }
+
+    renderPresets();
+    render();
+  </script>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Palettes de couleurs CSS : le guide complet</h2>
+      <p>Une palette de couleurs CSS bien structurée est le socle de tout design system. Plutôt que d’utiliser des valeurs hexadécimales ponctuelles dans tout votre code, une palette systématique de nuances, de teintes et d’harmonies — stockée dans des propriétés personnalisées CSS — vous apporte des couleurs cohérentes, un changement de thème facile et une prise en charge simple du mode sombre.</p>
+      <p>Utilisez le générateur ci-dessus pour créer une palette complète à partir de n'importe quelle couleur de base. Choisissez des nuances (plus sombres), des teintes (plus claires), nuances et teintes combinées, ou des harmonies de couleurs (complémentaires, triadiques, analogues). Cliquez sur un échantillon pour copier sa valeur hexadécimale, puis copiez la palette complète en variables CSS, HEX, RGB ou HSL.</p>
+
+      <h3>Comment utiliser ce générateur de palette de couleurs</h3>
+      <ol>
+        <li><strong>Choisissez une couleur de base</strong> — utilisez le sélecteur de couleur ou saisissez une valeur hexadécimale. C'est la couleur principale de votre marque.</li>
+        <li><strong>Choisissez le type de palette</strong> — « Nuances » assombrit la couleur, « Teintes » l'éclaircit, « Nuances + teintes » vous donne les deux, et « Harmonies » génère des couleurs associées selon la théorie des couleurs.</li>
+        <li><strong>Choisissez le nombre de paliers</strong> — plus il y a de paliers, plus la palette est fine, comme l’échelle 50–950 de Tailwind.</li>
+        <li><strong>Choisissez le format</strong> — Les variables CSS sont idéales pour le code de production. HEX, RGB et HSL sont utiles dans des contextes précis.</li>
+        <li><strong>Copier</strong> — cliquez sur une pastille pour copier cette couleur seule, ou sur « Copier le code » pour toute la palette.</li>
+      </ol>
+
+      <h3>Utiliser les propriétés personnalisées CSS pour les palettes de couleurs</h3>
+      <p>Les propriétés personnalisées CSS (variables CSS) sont la méthode standard du secteur pour définir des palettes de couleurs. Définissez-les sur <code>:root</code> et utilisez-les partout :</p>
+      <pre>:root {
+  --color-primary-50:  #ede9ff;
+  --color-primary-100: #d4ccff;
+  --color-primary-200: #b3a8ff;
+  --color-primary-300: #9080ff;
+  --color-primary-400: #7c6fff;  /* base */
+  --color-primary-500: #6456e0;
+  --color-primary-600: #4d3fc0;
+  --color-primary-700: #38299a;
+  --color-primary-800: #231773;
+}
+
+/* Usage */
+.button {
+  background: var(--color-primary-400);
+  color: var(--color-primary-50);
+}
+.button:hover {
+  background: var(--color-primary-500);
+}</pre>
+      <p>Pour en savoir plus sur les propriétés personnalisées CSS, consultez notre <a href="https://csstools.io/blog/css-variables-guide">guide des variables CSS</a> et l’<a href="https://csstools.io/blog/css-custom-properties">analyse approfondie des propriétés personnalisées CSS</a>.</p>
+
+      <h3>Les types d’harmonies de couleurs expliqués</h3>
+      <p><strong>Complémentaire :</strong> La couleur directement opposée sur le cercle chromatique (à 180°). Crée un fort contraste — idéale pour les appels à l'action sur un arrière-plan.</p>
+      <p><strong>Triadique :</strong> Trois couleurs régulièrement espacées (120°). Vives et équilibrées — courant dans le design d’interface illustré.</p>
+      <p><strong>Analogues :</strong> Couleurs adjacentes sur le cercle chromatique (à 30°). Naturelles et harmonieuses — idéales pour les arrière-plans et les dégradés.</p>
+      <p><strong>Complémentaire divisée :</strong> Votre couleur plus les deux couleurs voisines de sa complémentaire. Fort contraste avec moins de tension qu’une complémentaire pure.</p>
+      <p><strong>Tétradique :</strong> Quatre couleurs espacées de 90°. Riche et complexe — demande un équilibrage soigné pour ne pas écraser le design.</p>
+
+      <h3>Mode sombre avec des palettes de couleurs CSS</h3>
+      <p>Les propriétés personnalisées CSS simplifient le mode sombre. Redéfinissez votre palette dans une media query <code>prefers-color-scheme: dark</code> ou dans une classe <code>.dark</code> :</p>
+      <pre>:root {
+  --bg: #ffffff;
+  --surface: #f5f5f8;
+  --text: #1a1a2e;
+  --primary: #7c6fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --text: #f0f0ff;
+    --primary: #9d8fff; /* slightly lighter for dark bg */
+  }
+}</pre>
+      <p>Utiliser les nuances de la palette selon ce schéma permet de changer tout le thème en quelques lignes. Consultez notre <a href="../gradient/gradient.html">Générateur de dégradé CSS</a> pour utiliser les couleurs de votre palette dans des dégradés.</p>
+
+      <h3>Palettes numérotées façon Tailwind</h3>
+      <p>Tailwind CSS a popularisé l'échelle 50–950 pour les palettes de couleurs. Les nombres représentent la luminosité : 50 est très clair, 950 très sombre. Cette échelle est utile car elle est prévisible : vous savez toujours que <code>-100</code> est plus clair que <code>-400</code> pour chaque couleur de votre système :</p>
+      <pre>:root {
+  --purple-50:  #ede9ff;
+  --purple-100: #d4ccff;
+  --purple-200: #b3a8ff;
+  --purple-300: #9080ff;
+  --purple-400: #7c6fff;
+  --purple-500: #6456e0;
+  --purple-600: #4d3fc0;
+  --purple-700: #38299a;
+  --purple-800: #231773;
+  --purple-900: #120a4d;
+}</pre>
+
+      <h3>Foire aux questions</h3>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Quelle est la différence entre nuances et teintes ?</summary><div class="faq-body"><p>Une <strong>nuance (shade)</strong> est une couleur mélangée à du noir — elle s’assombrit. Une <strong>teinte (tint)</strong> est une couleur mélangée à du blanc — elle s’éclaircit. Une palette complète comprend généralement les deux, pour couvrir toute la plage du presque blanc au presque noir. Le mode « Shades + Tints » du générateur produit cette plage complète.</p></div></details>
+        <details class="faq-item"><summary>Combien de couleurs une palette CSS doit-elle comporter ?</summary><div class="faq-body"><p>Pour un design system d’interface, 9 à 11 paliers (de 50 à 900 ou 950) par couleur sont la norme, popularisée par Tailwind CSS et Material Design. Cela offre assez de granularité pour les arrière-plans, les bordures, le texte et les états interactifs sans devenir ingérable.</p></div></details>
+        <details class="faq-item"><summary>Faut-il utiliser HEX, RGB ou HSL en CSS ?</summary><div class="faq-body"><p>HEX est le format le plus concis et le plus lisible pour les couleurs statiques. HSL est le meilleur pour générer et manipuler des palettes, car il correspond directement à la perception humaine (teinte, saturation, luminosité). RGB est utile quand vous devez composer des couleurs avec <code>rgba()</code> pour la transparence, ou quand vous travaillez avec <code>color-mix()</code> en CSS. En production, définissez votre palette en variables HEX ou HSL et utilisez les variables partout.</p></div></details>
+        <details class="faq-item"><summary>Comment créer une palette de couleurs accessible ?</summary><div class="faq-body"><p>Vérifiez les rapports de contraste entre les couleurs de texte et d’arrière-plan. Le niveau AA des WCAG exige au moins 4,5:1 pour le texte normal et 3:1 pour le texte large. Dans une palette numérotée, un texte clair (50, 100) passe généralement sur des arrière-plans sombres (700, 800, 900), et un texte sombre (800, 900) passe sur des arrière-plans clairs (50, 100, 200). Évitez les combinaisons de tons moyens comme 400 sur 500.</p></div></details>
+        <details class="faq-item"><summary>Puis-je utiliser cette palette dans Tailwind CSS ?</summary><div class="faq-body"><p>Oui — copiez les couleurs générées et ajoutez-les à votre <code>tailwind.config.js</code> sous <code>theme.extend.colors</code> : <code>colors: { primary: { 50: '#ede9ff', 100: '#d4ccff', ... } }</code>. Utilisez-les ensuite avec <code>bg-primary-400</code>, <code>text-primary-900</code>, etc.</p></div></details>
+        <details class="faq-item"><summary>Qu'est-ce qu'une harmonie de couleurs ?</summary><div class="faq-body"><p>Les harmonies de couleurs sont des combinaisons de couleurs liées mathématiquement sur le cercle chromatique. Les harmonies complémentaires (opposées), triadiques (espacées en tiers égaux) et analogues (adjacentes) produisent des combinaisons visuellement équilibrées. Le mode Harmony du générateur vous donne toutes les harmonies principales dérivées de votre couleur de base.</p></div></details>
+      </div>
+
+      <p>Vous cherchez une couleur nommée précise plutôt que d'en générer une ? Parcourez nos collections de nuances : <a href="https://csstools.io/shades-of-blue">nuances de bleu</a>, <a href="https://csstools.io/shades-of-green">nuances de vert</a>, <a href="https://csstools.io/shades-of-red">nuances de rouge</a>, <a href="https://csstools.io/shades-of-purple">nuances de violet</a> et <a href="https://csstools.io/shades-of-yellow">nuances de jaune</a>. Chacune répertorie toutes les nuances par nom avec leur code hexadécimal, et n'importe laquelle peut être collée dans le générateur ci-dessus comme couleur de base.</p>
+
+      <p>Vous utilisez votre palette dans des dégradés ? Essayez notre <a href="../gradient/gradient.html">Générateur de dégradé CSS</a> ou explorez la <a href="https://csstools.io/gradient-collection">Collection de dégradés</a> pour vous inspirer.</p>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-06">juin 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">CSSTools.io</div>
+        <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des palettes de couleurs, des dégradés, des ombres et plus encore.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../gradient/gradient.html"><span class="tool-icon" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon" aria-hidden="true">▥</span><span>Bordure dégradée</span></a></li>
+          <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon" aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+          <li><a href="../css-filter/css-filter.html"><span class="tool-icon" aria-hidden="true">◐</span><span>Filtres CSS</span></a></li>
+          <li><a href="../css-transform/css-transform.html"><span class="tool-icon" aria-hidden="true">⤢</span><span>Transformations CSS</span></a></li>
+          <li><a href="../button-generator/button-generator.html"><span class="tool-icon" aria-hidden="true">⬜</span><span>Générateur de boutons</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/blog/css-variables-guide"><span aria-hidden="true">📝</span> Guide des variables CSS</a></li>
+          <li><a href="https://csstools.io/blog/css-custom-properties"><span aria-hidden="true">📝</span> Propriétés personnalisées</a></li>
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/about"><span aria-hidden="true">ℹ</span> À propos</a></li>
+          <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+      <div class="footer-legal">
+        <a href="https://csstools.io/privacy">Politique de confidentialité</a> <a href="https://csstools.io/terms">Conditions d'utilisation</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://csstools.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Color Palette Generator", "item": "https://csstools.io/color-palette" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"What is the difference between shades and tints?","acceptedAnswer":{"@type":"Answer","text":"A shade is a color mixed with black — it gets darker. A tint is a color mixed with white — it gets lighter. A complete palette typically includes both."}},
+    {"@type":"Question","name":"How many colors should a CSS palette have?","acceptedAnswer":{"@type":"Answer","text":"For a UI design system, 9–11 steps (50 through 900 or 950) per color is the standard, popularized by Tailwind CSS and Material Design."}},
+    {"@type":"Question","name":"Should I use HEX, RGB, or HSL in CSS?","acceptedAnswer":{"@type":"Answer","text":"HEX is the most concise for static colors. HSL is best for palette generation because it maps to human perception. RGB is useful for rgba transparency. For production, define your palette as variables and use them everywhere."}},
+    {"@type":"Question","name":"Can I use this palette in Tailwind CSS?","acceptedAnswer":{"@type":"Answer","text":"Yes — add the generated colors to tailwind.config.js under theme.extend.colors. Then use them as bg-primary-400, text-primary-900, etc."}}
+  ]}
+  </script>
+
+  <script>
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+  <script src="notifications.js" defer=""></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../" data-bureau="../../" data-page="experience">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertisseur SCSS ↔ CSS</title>
+<meta name="description" content="Convertisseur SCSS ↔ CSS : Convertissez du SCSS en CSS (ou du CSS en SCSS) instantanément dans votre navigateur. Prend en charge les variables, l’imbrication, les mixins et les partials. Collez, copiez, sans installation.">
+<script>
+window.POLICES=[["Calligraphie", "'Segoe Script','Brush Script MT',cursive"], ["Georgia", "Georgia,'Times New Roman',serif"], ["Segoe UI", "'Segoe UI',system-ui,sans-serif"], ["Cambria", "Cambria,Georgia,serif"], ["Palatino Linotype", "'Palatino Linotype',Palatino,serif"], ["Trebuchet MS", "'Trebuchet MS',sans-serif"], ["Garamond", "Garamond,'Times New Roman',serif"], ["Verdana", "Verdana,Geneva,sans-serif"], ["Consolas", "Consolas,'Courier New',monospace"]];
+(function(){var d=document.documentElement,t=null,p=null;try{t=localStorage.getItem('theme');p=localStorage.getItem('police')}catch(x){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';d.setAttribute('data-theme',t);
+for(var i=0;i<POLICES.length;i++)if(POLICES[i][0]===p)d.style.setProperty('--police',POLICES[i][1]);})();
+</script>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<!-- Nos fichiers APRÈS les externes : ils ont le dernier mot -->
+<link rel="stylesheet" href="../_site/site.css">
+<script src="../../11111111/_Bibliotheque_Sites/sites.js" defer></script>
+<script src="../_site/donnees.js" defer></script>
+<script src="../_site/site.js" defer></script>
+<script src="../_site/effets.js" defer></script>
+</head>
+<body>
+<nav class="social-menu" aria-label="Réseaux sociaux">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+<header class="toolbar">
+  <button id="btn-musique" type="button">♫ Musique</button>
+  <button id="btn-police" type="button">Aa Calligraphie</button>
+  <a id="btn-accueil" href="../index.html">⌂ Accueil</a>
+  <button id="btn-themes" type="button" aria-expanded="false" aria-controls="panneau-themes">◐ Thèmes</button>
+  <div id="panneau-themes" hidden></div>
+</header>
+<main id="contenu" data-disposition="serree">
+<section class="entete">
+  <h1>Convertisseur SCSS ↔ CSS</h1>
+  <p class="sous-titre">Atelier du code : minifier, valider, convertir · 10 fichiers · 388,0 Ko</p>
+  <div class="trait-bezier" aria-hidden="true"><svg viewBox="0 0 560 48" width="560" height="48">
+    <path class="poignee" d="M10 40H190M550 8H370"/><circle class="ctrl" cx="190" cy="40" r="5"/><circle class="ctrl" cx="370" cy="8" r="5"/>
+    <path class="courbe" pathLength="1" d="M10 40C190 40 370 8 550 8"/>
+    <rect class="ancre" x="5" y="35" width="10" height="10"/><rect class="ancre" x="545" y="3" width="10" height="10"/></svg></div>
+</section>
+<section class="bloc fiche" aria-label="L’outil">
+  <figure class="capture-fiche media" id="m-capture"><button type="button" class="vignette capture" data-lb="../_site/captures/scss-converter.jpg" data-type="image" data-nom="Convertisseur SCSS ↔ CSS — capture" data-info="Atelier du code : minifier, valider, convertir · 1280 × 800 px" data-couleurs="#0b0a0f,#1b1823,#0c0a10" data-loupe="../_site/captures/scss-converter.jpg" aria-label="Agrandir la capture de Convertisseur SCSS ↔ CSS"><img src="../_site/miniatures/captures/scss-converter.webp" alt="Capture de l’outil « Convertisseur SCSS ↔ CSS »" width="384" height="240" decoding="async"></button><figcaption>Capture de l’outil à l’ouverture · 1280 × 800 px · cliquez pour agrandir (<kbd>L</kbd> : loupe)</figcaption></figure>
+  <div class="fiche-texte">
+    <p><a class="famille-puce" href="famille-code.html">🛠 Atelier du code : minifier, valider, convertir</a></p>
+    <p class="fiche-desc">Convertissez du SCSS en CSS (ou du CSS en SCSS) instantanément dans votre navigateur. Prend en charge les variables, l’imbrication, les mixins et les partials. Collez, copiez, sans installation.</p>
+    <p class="fiche-conseil"><strong>Comment s’en servir ?</strong> Collez du SCSS (variables, imbrication, mixins) pour obtenir le CSS, ou faites l’inverse ; tout se passe dans le navigateur.</p>
+    <p class="etat etat-ok">✔ S’ouvre en double-clic, sans Internet : 0 ressource bloquée, 0 erreur JavaScript (mesuré à l’ouverture).</p>
+    <p class="lancer"><a class="btn-lancer" href="../32_Scripts/scss-converter/scss-converter.html" target="_blank" rel="noopener"><span>▶ Lancer l’outil</span></a></p>
+    <p class="meta">Page d’entrée : <code>32_Scripts/scss-converter/scss-converter.html</code> (s’ouvre dans un nouvel onglet ; les liens de sa barre latérale mènent aux 35 autres outils) · 10 fichiers · 388,0 Ko</p>
+    
+  </div>
+</section>
+<nav class="voisins" aria-label="Outils voisins"><a href="fluid-typography.html">← Typographie fluide (clamp)</a><a href="tailwind-converter.html">Convertisseur Tailwind → CSS →</a></nav>
+<h2 class="titre-section">Sous le capot</h2>
+<section class="bloc fichiers" aria-label="Fichiers et code de l’outil">
+  <p>10 fichiers · 388,0 Ko — 6 police · 3 code · 1 image. L’outil tient dans une seule page : son balisage, sa feuille de style et son script sont écrits dedans ;
+  à côté, l’icône d’onglet, les polices DM Mono et Syne (<code>fonts/</code>, <code>fonts.css</code>) et la cloche des nouveautés (<code>notifications.js</code>). Aperçu coloré, lignes très longues coupées.</p>
+  <details class="code" open><summary>‹/› scss-converter.html <small>(balisage de l’outil (début du &lt;main&gt;) · 907 lignes)</small></summary><pre class="code-apercu"><code>&lt;!doctype html<span class="k-bal">&gt;</span>
+<span class="k-bal">&lt;html</span> <span class="k-att">lang</span>=<span class="k-chn">&quot;fr&quot;</span><span class="k-bal">&gt;</span>
+<span class="k-bal">&lt;head</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">charset</span>=<span class="k-chn">&quot;UTF-8&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">name</span>=<span class="k-chn">&quot;viewport&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;width=device-width, initial-scale=1.0&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;title</span><span class="k-bal">&gt;</span>Convertisseur SCSS vers CSS — Gratuit, en ligne, résultat instantané<span class="k-bal">&lt;/title</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">name</span>=<span class="k-chn">&quot;description&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;Convertissez du SCSS en CSS (ou du CSS en SCSS) instantanément dans votre navigateur. Prend en charge les variable …
+  &lt;meta name=&quot;</span>robots<span class="k-chn">&quot; content=&quot;</span>index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1<span class="k-chn">&quot;&gt;
+  &lt;meta name=&quot;</span>keywords<span class="k-chn">&quot; content=&quot;</span>scss to css, css to scss, scss converter, sass to css, compile scss online, scss compiler, css preprocessor converter …
+  <span class="k-bal">&lt;link</span> <span class="k-att">rel</span>=<span class="k-chn">&quot;canonical&quot;</span> <span class="k-att">href</span>=<span class="k-chn">&quot;scss-converter.html&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;link</span> <span class="k-att">rel</span>=<span class="k-chn">&quot;alternate&quot;</span> <span class="k-att">hreflang</span>=<span class="k-chn">&quot;x-default&quot;</span> <span class="k-att">href</span>=<span class="k-chn">&quot;scss-converter.html&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;link</span> <span class="k-att">rel</span>=<span class="k-chn">&quot;alternate&quot;</span> <span class="k-att">hreflang</span>=<span class="k-chn">&quot;en&quot;</span> <span class="k-att">href</span>=<span class="k-chn">&quot;scss-converter.html&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;link</span> <span class="k-att">rel</span>=<span class="k-chn">&quot;alternate&quot;</span> <span class="k-att">hreflang</span>=<span class="k-chn">&quot;es&quot;</span> <span class="k-att">href</span>=<span class="k-chn">&quot;https://csstools.io/es/scss-converter&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;link</span> <span class="k-att">rel</span>=<span class="k-chn">&quot;alternate&quot;</span> <span class="k-att">hreflang</span>=<span class="k-chn">&quot;pt-BR&quot;</span> <span class="k-att">href</span>=<span class="k-chn">&quot;https://csstools.io/pt-br/scss-converter&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;link</span> <span class="k-att">rel</span>=<span class="k-chn">&quot;alternate&quot;</span> <span class="k-att">hreflang</span>=<span class="k-chn">&quot;zh&quot;</span> <span class="k-att">href</span>=<span class="k-chn">&quot;https://csstools.io/zh/scss-converter&quot;</span><span class="k-bal">&gt;</span>
+                                                  <span class="k-bal">&lt;meta</span> <span class="k-att">property</span>=<span class="k-chn">&quot;og:title&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;Convertisseur SCSS vers CSS — Gratuit, en ligne, résultat instant …
+  &lt;meta property=&quot;</span>og:description<span class="k-chn">&quot; content=&quot;</span>Convertissez du SCSS en CSS (ou du CSS en SCSS) instantanément dans votre navigateur. Prend en charge les v …
+  <span class="k-bal">&lt;meta</span> <span class="k-att">property</span>=<span class="k-chn">&quot;og:image&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;https://csstools.io/MetaImage.png&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">property</span>=<span class="k-chn">&quot;og:type&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;website&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">property</span>=<span class="k-chn">&quot;og:url&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;https://csstools.io/scss-converter&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">property</span>=<span class="k-chn">&quot;og:site_name&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;CSSTools.io&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">property</span>=<span class="k-chn">&quot;og:locale&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;en_US&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">name</span>=<span class="k-chn">&quot;twitter:card&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;summary_large_image&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">name</span>=<span class="k-chn">&quot;twitter:title&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;Convertisseur SCSS vers CSS — Gratuit, en ligne, résultat instantané&quot;</span><span class="k-bal">&gt;</span>
+  <span class="k-bal">&lt;meta</span> <span class="k-att">name</span>=<span class="k-chn">&quot;twitter:description&quot;</span> <span class="k-att">content</span>=<span class="k-chn">&quot;Convertissez du SCSS en CSS (ou du CSS en SCSS) instantanément dans votre navigateur. Prend en charge les  …
+  &lt;meta name=&quot;</span>twitter:image<span class="k-chn">&quot; content=&quot;</span>https://csstools.io/MetaImage.png<span class="k-chn">&quot;&gt;
+  &lt;link rel=&quot;</span>icon<span class="k-chn">&quot; type=&quot;</span>image/svg+xml<span class="k-chn">&quot; href=&quot;</span>favicon.svg<span class="k-chn">&quot;&gt;
+  &lt;link rel=&quot;</span>dns-prefetch<span class="k-chn">&quot; href=&quot;</span>https://fonts.googleapis.com<span class="k-chn">&quot;&gt;
+  &lt;link href=&quot;</span>fonts.css<span class="k-chn">&quot; rel=&quot;</span>stylesheet<span class="k-chn">&quot;&gt;
+  &lt;script type=&quot;</span>application/ld+json<span class="k-chn">&quot;&gt;{&quot;</span>@context<span class="k-chn">&quot;:&quot;</span>https://schema.org<span class="k-chn">&quot;,&quot;</span>@type<span class="k-chn">&quot;:&quot;</span>WebSite<span class="k-chn">&quot;,&quot;</span>name<span class="k-chn">&quot;:&quot;</span>CSSTools.io<span class="k-chn">&quot;,&quot;</span>url<span class="k-chn">&quot;:&quot;</span>https://csstools.io/<span class="k-chn">&quot;,&quot;</span>description …
+  <span class="k-bal">&lt;script</span> <span class="k-att">type</span>=<span class="k-chn">&quot;application/ld+json&quot;</span><span class="k-bal">&gt;</span>{<span class="k-chn">&quot;@context&quot;</span>:<span class="k-chn">&quot;https://schema.org&quot;</span>,<span class="k-chn">&quot;@type&quot;</span>:<span class="k-chn">&quot;SoftwareApplication&quot;</span>,<span class="k-chn">&quot;name&quot;</span>:<span class="k-chn">&quot;SCSS to CSS Converter&quot;</span>,&quot;applicationCategor …
+  <span class="k-bal">&lt;style</span><span class="k-bal">&gt;</span>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c28;--border:#2a2a3d;--text:#f0f0ff;--muted:#7070a0;--accent:#7c6fff;--accent2:#ff6fb0;--succe …
+    :root.light{--bg:#f5f5f8;--surface:#ffffff;--surface2:#eeeef2;--border:#d8d8e4;--text:#1a1a2e;--muted:#6a6a8a;--accent:#6c5ce7;--accent2:#e84393}
+    :root.light header{background:rgba(255,255,255,0.88)}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    .skip-link{position:absolute;top:-40px;left:16px;background:var(--accent);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:.8rem;fo …
+    .skip-link:focus{top:0}
+    header{padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(10,10 …
+    .logo{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-cli …
+    .logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    nav{display:flex;gap:6px;align-items:center}
+    .nav-link{color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid var(--borde …
+    .nav-link:hover{color:var(--text);border-color:var(--accent)}
+    .nav-link.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer; …
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}
+    :root.light .theme-toggle .icon-sun{display:block}
+    :root.light .theme-toggle .icon-moon{display:none}
+    .nav-hamburger.open span:nth-child(2){opacity:0}
+    /* Layout */
+    .page-wrap{max-width:1200px;margin:0 auto;width:100%;padding:0 32px}
+    .breadcrumb{padding:16px 0 0}
+    .breadcrumb ol{display:flex;gap:6px;align-items:center;list-style:none;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+    .breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+    .breadcrumb a:hover{color:var(--accent)}
+    .breadcrumb li:not(:last-child)::after{content:<span class="k-chn">&#x27;/&#x27;</span>;margin-left:6px;opacity:.4}
+    .page-heading{padding:20px 0 0}
+… (847 lignes de plus)</code></pre></details><details class="code"><summary>‹/› scss-converter.html <small>(feuille de style en ligne (&lt;style&gt;) · 254 lignes)</small></summary><pre class="code-apercu"><code>    *,*::before,*::after{<span class="k-att">box-sizing</span>:border-box;<span class="k-att">margin</span>:<span class="k-nbr">0</span>;<span class="k-att">padding</span>:<span class="k-nbr">0</span>}
+    :root{<span class="k-att">--bg</span>:#0a0a0f;<span class="k-att">--surface</span>:#13131a;--surface2:#1c1c28;<span class="k-att">--border</span>:#2a2a3d;<span class="k-att">--text</span>:#f0f0ff;<span class="k-att">--muted</span>:#7070a0;<span class="k-att">--accent</span>:#7c6fff;--accent2:#ff6fb0;--succe …
+    :root.light{<span class="k-att">--bg</span>:#f5f5f8;<span class="k-att">--surface</span>:#ffffff;--surface2:#eeeef2;<span class="k-att">--border</span>:#d8d8e4;<span class="k-att">--text</span>:#1a1a2e;<span class="k-att">--muted</span>:#6a6a8a;<span class="k-att">--accent</span>:#6c5ce7;--accent2:#e84393}
+    :root.light header{<span class="k-att">background</span>:rgba(<span class="k-nbr">255</span>,<span class="k-nbr">255</span>,<span class="k-nbr">255</span>,<span class="k-nbr">0.88</span>)}
+    body{<span class="k-att">font-family</span>:var(--font);<span class="k-att">background</span>:var(--bg);<span class="k-att">color</span>:var(--text);<span class="k-att">min-height</span>:<span class="k-nbr">100vh</span>;<span class="k-att">display</span>:flex;<span class="k-att">flex-direction</span>:column}
+    .skip-link{<span class="k-att">position</span>:absolute;<span class="k-att">top</span>:<span class="k-nbr">-40px</span>;<span class="k-att">left</span>:<span class="k-nbr">16px</span>;<span class="k-att">background</span>:var(--accent);<span class="k-att">color</span>:#fff;<span class="k-att">padding</span>:<span class="k-nbr">8px</span> <span class="k-nbr">16px</span>;<span class="k-att">border-radius</span>:<span class="k-nbr">0</span> <span class="k-nbr">0</span> <span class="k-nbr">8px</span> <span class="k-nbr">8px</span>;<span class="k-att">font-size</span>:.<span class="k-nbr">8rem</span>;fo …
+    .skip-link:focus{<span class="k-att">top</span>:<span class="k-nbr">0</span>}
+    header{<span class="k-att">padding</span>:<span class="k-nbr">18px</span> <span class="k-nbr">32px</span>;<span class="k-att">display</span>:flex;<span class="k-att">align-items</span>:center;<span class="k-att">justify-content</span>:space-between;<span class="k-att">border-bottom</span>:<span class="k-nbr">1px</span> solid var(--border);background:rgba(<span class="k-nbr">10</span>,<span class="k-nbr">10</span> …
+    .logo{<span class="k-att">font-size</span>:<span class="k-nbr">1.2rem</span>;<span class="k-att">font-weight</span>:<span class="k-nbr">800</span>;<span class="k-att">letter-spacing</span>:-.<span class="k-nbr">03em</span>;<span class="k-att">background</span>:linear-gradient(<span class="k-nbr">90deg</span>,var(--accent),var(--accent2));-webkit-background-cli …
+    .logo span{<span class="k-att">font-weight</span>:<span class="k-nbr">400</span>;<span class="k-att">-webkit-text-fill-color</span>:#7070a0}
+    nav{<span class="k-att">display</span>:flex;<span class="k-att">gap</span>:<span class="k-nbr">6px</span>;<span class="k-att">align-items</span>:center}
+    .nav-link{<span class="k-att">color</span>:var(--muted);<span class="k-att">text-decoration</span>:none;<span class="k-att">font-size</span>:.<span class="k-nbr">72rem</span>;<span class="k-att">font-weight</span>:<span class="k-nbr">700</span>;<span class="k-att">padding</span>:<span class="k-nbr">7px</span> <span class="k-nbr">14px</span>;<span class="k-att">border-radius</span>:<span class="k-nbr">8px</span>;border:<span class="k-nbr">1px</span> solid var(--borde …
+    .nav-link:hover{<span class="k-att">color</span>:var(--text);<span class="k-att">border-color</span>:var(--accent)}
+    .nav-link.active{<span class="k-att">background</span>:linear-gradient(<span class="k-nbr">135deg</span>,var(--accent),var(--accent2));<span class="k-att">border-color</span>:transparent;<span class="k-att">color</span>:#fff}
+    .theme-toggle{<span class="k-att">background</span>:var(--surface2);<span class="k-att">border</span>:<span class="k-nbr">1px</span> solid var(--border);<span class="k-att">color</span>:var(--text);<span class="k-att">width</span>:<span class="k-nbr">34px</span>;<span class="k-att">height</span>:<span class="k-nbr">34px</span>;<span class="k-att">border-radius</span>:<span class="k-nbr">8px</span>;<span class="k-att">cursor</span>:pointer; …
+    .theme-toggle:hover{<span class="k-att">border-color</span>:var(--accent);<span class="k-att">transform</span>:scale(<span class="k-nbr">1.05</span>)}
+    .theme-toggle .icon-sun{<span class="k-att">display</span>:none}
+    :root.light .theme-toggle .icon-sun{<span class="k-att">display</span>:block}
+    :root.light .theme-toggle .icon-moon{<span class="k-att">display</span>:none}
+    .nav-hamburger.open span:nth-child(<span class="k-nbr">2</span>){<span class="k-att">opacity</span>:<span class="k-nbr">0</span>}
+    <span class="k-com">/* Layout */</span>
+    .page-wrap{<span class="k-att">max-width</span>:<span class="k-nbr">1200px</span>;<span class="k-att">margin</span>:<span class="k-nbr">0</span> auto;<span class="k-att">width</span>:<span class="k-nbr">100</span>%;<span class="k-att">padding</span>:<span class="k-nbr">0</span> <span class="k-nbr">32px</span>}
+    .breadcrumb{<span class="k-att">padding</span>:<span class="k-nbr">16px</span> <span class="k-nbr">0</span> <span class="k-nbr">0</span>}
+    .breadcrumb ol{<span class="k-att">display</span>:flex;<span class="k-att">gap</span>:<span class="k-nbr">6px</span>;<span class="k-att">align-items</span>:center;<span class="k-att">list-style</span>:none;<span class="k-att">font-size</span>:.<span class="k-nbr">72rem</span>;<span class="k-att">color</span>:var(--muted);<span class="k-att">flex-wrap</span>:wrap}
+    .breadcrumb a{<span class="k-att">color</span>:var(--muted);<span class="k-att">text-decoration</span>:none;<span class="k-att">transition</span>:color .<span class="k-nbr">15s</span>}
+    .breadcrumb a:hover{<span class="k-att">color</span>:var(--accent)}
+    .breadcrumb li:not(:last-child)::after{<span class="k-att">content</span>:<span class="k-chn">&#x27;/&#x27;</span>;<span class="k-att">margin-left</span>:<span class="k-nbr">6px</span>;<span class="k-att">opacity</span>:.<span class="k-nbr">4</span>}
+    .page-heading{<span class="k-att">padding</span>:<span class="k-nbr">20px</span> <span class="k-nbr">0</span> <span class="k-nbr">0</span>}
+    .page-heading h1{<span class="k-att">font-size</span>:clamp(<span class="k-nbr">1.4rem</span>,<span class="k-nbr">3vw</span>,<span class="k-nbr">1.9rem</span>);<span class="k-att">font-weight</span>:<span class="k-nbr">800</span>;<span class="k-att">letter-spacing</span>:-.<span class="k-nbr">025em</span>;<span class="k-att">margin-bottom</span>:<span class="k-nbr">8px</span>}
+    .page-heading h1 span{<span class="k-att">background</span>:linear-gradient(<span class="k-nbr">135deg</span>,var(--accent),var(--accent2));<span class="k-att">-webkit-background-clip</span>:text;-webkit-text-fill-color:transpa …
+    .page-heading p{<span class="k-att">font-size</span>:.<span class="k-nbr">88rem</span>;<span class="k-att">color</span>:var(--muted);<span class="k-att">max-width</span>:<span class="k-nbr">620px</span>;<span class="k-att">line-height</span>:<span class="k-nbr">1.7</span>}
+    <span class="k-com">/* Controls */</span>
+    .controls-bar{<span class="k-att">padding</span>:<span class="k-nbr">18px</span> <span class="k-nbr">0</span> <span class="k-nbr">0</span>;<span class="k-att">display</span>:flex;<span class="k-att">align-items</span>:center;<span class="k-att">gap</span>:<span class="k-nbr">10px</span>;<span class="k-att">flex-wrap</span>:wrap}
+    .direction-toggle{<span class="k-att">display</span>:flex;<span class="k-att">background</span>:var(--surface);<span class="k-att">border</span>:<span class="k-nbr">1px</span> solid var(--border);<span class="k-att">border-radius</span>:<span class="k-nbr">10px</span>;<span class="k-att">overflow</span>:hidden;<span class="k-att">flex-shrink</span>:<span class="k-nbr">0</span>}
+    .direction-btn{<span class="k-att">padding</span>:<span class="k-nbr">8px</span> <span class="k-nbr">18px</span>;<span class="k-att">font-family</span>:var(--font);<span class="k-att">font-size</span>:.<span class="k-nbr">78rem</span>;<span class="k-att">font-weight</span>:<span class="k-nbr">700</span>;<span class="k-att">color</span>:var(--muted);<span class="k-att">background</span>:transparent;<span class="k-att">border</span>:none;cur …
+    .direction-btn.active{<span class="k-att">background</span>:linear-gradient(<span class="k-nbr">135deg</span>,var(--accent),var(--accent2));<span class="k-att">color</span>:#fff}
+    .direction-btn:not(.active):hover{<span class="k-att">color</span>:var(--text);<span class="k-att">background</span>:var(--surface2)}
+    .swap-btn{<span class="k-att">background</span>:var(--surface2);<span class="k-att">border</span>:<span class="k-nbr">1px</span> solid var(--border);<span class="k-att">color</span>:var(--muted);<span class="k-att">width</span>:<span class="k-nbr">34px</span>;<span class="k-att">height</span>:<span class="k-nbr">34px</span>;<span class="k-att">border-radius</span>:<span class="k-nbr">8px</span>;<span class="k-att">cursor</span>:pointer;dis …
+    .swap-btn:hover{<span class="k-att">border-color</span>:var(--accent);<span class="k-att">color</span>:var(--accent);<span class="k-att">transform</span>:rotate(<span class="k-nbr">180deg</span>)}
+    .options-row{<span class="k-att">display</span>:flex;<span class="k-att">gap</span>:<span class="k-nbr">8px</span>;<span class="k-att">flex-wrap</span>:wrap;<span class="k-att">align-items</span>:center}
+… (214 lignes de plus)</code></pre></details><details class="code"><summary>‹/› scss-converter.html <small>(script de l’outil (&lt;script&gt; en ligne) · 267 lignes)</small></summary><pre class="code-apercu"><code>  <span class="k-mot">let</span> direction = <span class="k-chn">&#x27;scss-to-css&#x27;</span>;
+  <span class="k-mot">const</span> EXAMPLES = {
+    <span class="k-chn">&#x27;scss-to-css&#x27;</span>: <span class="k-chn">`// SCSS Example\n$primary: #7c6fff;\n$secondary: #ff6fb0;\n$radius: 8px;\n\n@mixin flex-center {\n  display: flex;\n  align-items: …
+    &#x27;css-to-scss&#x27;: `</span>.card {\n  background: #13131a;\n  border: 1px solid #2a2a3d;\n  border-radius: 16px;\n  padding: 24px;\n}\n.card .card-title {\n  …
+  };
+
+  <span class="k-mot">function</span> setDirection(dir) {
+    direction = dir;
+    <span class="k-mot">const</span> toCSS = dir === <span class="k-chn">&#x27;scss-to-css&#x27;</span>;
+    document.getElementById(<span class="k-chn">&#x27;btnScssToCSS&#x27;</span>).classList.toggle(<span class="k-chn">&#x27;active&#x27;</span>, toCSS);
+    document.getElementById(<span class="k-chn">&#x27;btnCSSToScss&#x27;</span>).classList.toggle(<span class="k-chn">&#x27;active&#x27;</span>, !toCSS);
+    document.getElementById(<span class="k-chn">&#x27;inputBadge&#x27;</span>).textContent = toCSS ? <span class="k-chn">&#x27;SCSS&#x27;</span> : <span class="k-chn">&#x27;CSS&#x27;</span>;
+    document.getElementById(<span class="k-chn">&#x27;inputBadge&#x27;</span>).className = <span class="k-chn">&#x27;lang-badge&#x27;</span> + (toCSS ? <span class="k-chn">&#x27;&#x27;</span> : <span class="k-chn">&#x27; css-badge&#x27;</span>);
+    document.getElementById(<span class="k-chn">&#x27;outputBadge&#x27;</span>).textContent = toCSS ? <span class="k-chn">&#x27;CSS&#x27;</span> : <span class="k-chn">&#x27;SCSS&#x27;</span>;
+    document.getElementById(<span class="k-chn">&#x27;outputBadge&#x27;</span>).className = <span class="k-chn">&#x27;lang-badge&#x27;</span> + (toCSS ? <span class="k-chn">&#x27; css-badge&#x27;</span> : <span class="k-chn">&#x27;&#x27;</span>);
+    document.getElementById(<span class="k-chn">&#x27;copyOutputBtn&#x27;</span>).textContent = toCSS ? <span class="k-chn">&#x27;Copier le CSS&#x27;</span> : <span class="k-chn">&#x27;Copier le SCSS&#x27;</span>;
+    document.getElementById(<span class="k-chn">&#x27;inputCode&#x27;</span>).placeholder = toCSS ? <span class="k-chn">&#x27;Collez votre SCSS ici…&#x27;</span> : <span class="k-chn">&#x27;Collez votre CSS ici…&#x27;</span>;
+    [<span class="k-chn">&#x27;optMinify&#x27;</span>,<span class="k-chn">&#x27;optSourceMap&#x27;</span>,<span class="k-chn">&#x27;optIndented&#x27;</span>].forEach(id =&gt; document.getElementById(id).style.display = toCSS ? <span class="k-chn">&#x27;&#x27;</span> : <span class="k-chn">&#x27;none&#x27;</span>);
+    [<span class="k-chn">&#x27;optNesting&#x27;</span>,<span class="k-chn">&#x27;optVars&#x27;</span>].forEach(id =&gt; document.getElementById(id).style.display = toCSS ? <span class="k-chn">&#x27;none&#x27;</span> : <span class="k-chn">&#x27;&#x27;</span>);
+    clearOutput();
+    updateStats();
+  }
+
+  <span class="k-mot">function</span> swapDirection() {
+    <span class="k-mot">const</span> outEl = document.getElementById(<span class="k-chn">&#x27;outputCode&#x27;</span>);
+    <span class="k-mot">const</span> outTxt = outEl.querySelector(<span class="k-chn">&#x27;.output-placeholder&#x27;</span>) ? <span class="k-chn">&#x27;&#x27;</span> : outEl.textContent;
+    setDirection(direction === <span class="k-chn">&#x27;scss-to-css&#x27;</span> ? <span class="k-chn">&#x27;css-to-scss&#x27;</span> : <span class="k-chn">&#x27;scss-to-css&#x27;</span>);
+    <span class="k-mot">if</span> (outTxt) { document.getElementById(<span class="k-chn">&#x27;inputCode&#x27;</span>).value = outTxt; clearOutput(); }
+    updateStats();
+  }
+
+  <span class="k-mot">function</span> toggleOpt(el, id) { document.getElementById(id).classList.toggle(<span class="k-chn">&#x27;checked&#x27;</span>, el.checked); }
+  <span class="k-mot">function</span> loadExample() { document.getElementById(<span class="k-chn">&#x27;inputCode&#x27;</span>).value = EXAMPLES[direction]; updateStats(); clearOutput(); }
+  <span class="k-mot">function</span> clearInput() { document.getElementById(<span class="k-chn">&#x27;inputCode&#x27;</span>).value = <span class="k-chn">&#x27;&#x27;</span>; updateStats(); clearOutput(); }
+  <span class="k-mot">function</span> clearOutput() {
+    document.getElementById(<span class="k-chn">&#x27;outputCode&#x27;</span>).innerHTML = <span class="k-chn">&#x27;&lt;span class=&quot;output-placeholder&quot;&gt;Le résultat s’affichera ici après la conversion…&lt;/span&gt;&#x27;</span>;
+    document.getElementById(<span class="k-chn">&#x27;statusBar&#x27;</span>).className = <span class="k-chn">&#x27;status-bar&#x27;</span>;
+    document.getElementById(<span class="k-chn">&#x27;statusBar&#x27;</span>).textContent = <span class="k-chn">&#x27;&#x27;</span>;
+    document.getElementById(<span class="k-chn">&#x27;statOutputLines&#x27;</span>).textContent = <span class="k-chn">&#x27;—&#x27;</span>;
+    document.getElementById(<span class="k-chn">&#x27;statOutputSize&#x27;</span>).textContent = <span class="k-chn">&#x27;—&#x27;</span>;
+… (227 lignes de plus)</code></pre></details>
+  <details class="arbre"><summary>📂 Les 10 fichiers du dossier « 32_Scripts/scss-converter »</summary><ul class="arbre-liste"><li class="f-dossier"><span class="f-titre">📁 racine <small>(4 fichiers · 94,2 Ko)</small></span><ul><li><span class="f-nom">favicon.svg</span><span class="f-type">image</span><span class="f-taille">557 o</span></li><li><span class="f-nom">fonts.css</span><span class="f-type">code</span><span class="f-taille">1,0 Ko</span></li><li><span class="f-nom">notifications.js</span><span class="f-type">code</span><span class="f-taille">21,8 Ko</span></li><li><span class="f-nom">scss-converter.html</span><span class="f-type">code</span><span class="f-taille">70,9 Ko</span></li></ul></li><li class="f-dossier"><span class="f-titre">📁 fonts <small>(6 fichiers · 293,8 Ko)</small></span><ul><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_3fvj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,5 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_3mvj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,5 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_04uT6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,1 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_24vj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,6 Ko</span></li><li><span class="f-nom">aFTR7PB1QTsUX8KYvumzIYQ.ttf</span><span class="f-type">police</span><span class="f-taille">44,2 Ko</span></li><li><span class="f-nom">aFTU7PB1QTsUX8KYhh0.ttf</span><span class="f-type">police</span><span class="f-taille">43,7 Ko</span></li></ul></li></ul></details>
+</section>
+</main>
+</body>
+</html>

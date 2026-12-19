@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de drop-shadow CSS — filter() et box-shadow</title>
+  <meta name="description" content="Générez des drop shadows CSS pour des éléments et du texte. Ajustez le flou, l’étalement, la couleur et le décalage : obtenez un code filter: drop-shadow() ou box-shadow prêt à copier.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="drop-shadow.html">
+  <link rel="alternate" hreflang="x-default" href="drop-shadow.html">
+  <link rel="alternate" hreflang="en" href="drop-shadow.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/drop-shadow">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/drop-shadow">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/drop-shadow">
+                                                                                      <meta property="og:title" content="Générateur de drop-shadow CSS — filter() et box-shadow">
+  <meta property="og:description" content="Générez des drop shadows CSS pour des éléments et du texte. Ajustez le flou, l’étalement, la couleur et le décalage : obtenez un code filter: drop-shadow() prêt à copier.">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/drop-shadow">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Générateur de drop-shadow CSS — filter() et box-shadow">
+  <meta name="twitter:description" content="Générez des drop shadows CSS pour des éléments et du texte. Ajustez le flou, l’étalement, la couleur et le décalage : obtenez un code filter: drop-shadow() prêt à copier.">
+  <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+  <meta name="keywords" content="css drop shadow, drop shadow generator, filter drop-shadow, css drop shadow text, drop shadow filter, drop-shadow vs box-shadow, css filter drop shadow, png drop shadow, irregular shape shadow">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="fonts.css" rel="stylesheet">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSS Drop Shadow Generator","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://csstools.io/drop-shadow","description":"CSS drop-shadow filter generator. Build shadows that follow PNG transparency and clip-path edges with visual sliders for offset, blur, color and opacity."}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"What is the difference between drop-shadow and box-shadow?","acceptedAnswer":{"@type":"Answer","text":"box-shadow shadows the element's bounding box (rectangle, respects border-radius). filter: drop-shadow() shadows the element's actual visible shape — it follows transparent areas in PNGs, clip-path edges, and irregular geometry. Use box-shadow for cards and buttons; use drop-shadow for shadows on logos, icons, and clipped shapes."}},
+    {"@type":"Question","name":"How do I add a drop shadow to a PNG image?","acceptedAnswer":{"@type":"Answer","text":"Apply filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.4)) to the img element. Unlike box-shadow, drop-shadow follows the transparent areas of the PNG, casting a shadow only where actual pixels exist. The generator above produces the exact filter syntax."}},
+    {"@type":"Question","name":"Can I use drop-shadow on text?","acceptedAnswer":{"@type":"Answer","text":"Yes, but text-shadow is usually a better choice for text — it's purpose-built, performs better, and supports comma-separated stacking. Use filter: drop-shadow() on text only when you need the shadow to follow the actual glyph outline including any text-decoration borders or backgrounds."}},
+    {"@type":"Question","name":"How do I stack multiple drop shadows?","acceptedAnswer":{"@type":"Answer","text":"Chain them with spaces in the filter declaration: filter: drop-shadow(0 2px 4px black) drop-shadow(0 8px 16px rgba(0,0,0,0.3)). Each drop-shadow is computed in sequence — the second shadow shadows the result of the first, including its shadow. This produces a richer multi-layer effect than a single shadow."}},
+    {"@type":"Question","name":"Why is my drop-shadow performance poor?","acceptedAnswer":{"@type":"Answer","text":"drop-shadow rasterizes the element to compute its shape, which is more expensive than box-shadow. Avoid animating drop-shadow with large blur values on full-screen elements. For animated shadows, use box-shadow if shape doesn't matter, or animate opacity on a pseudo-element with the shadow pre-applied."}},
+    {"@type":"Question","name":"Does drop-shadow work on clip-path?","acceptedAnswer":{"@type":"Answer","text":"Yes — and this is its main advantage over box-shadow. drop-shadow follows the clipped shape, casting a shadow that matches whatever polygon, circle or ellipse you've clipped. box-shadow ignores clip-path and shadows the original bounding box. This makes drop-shadow essential for hexagons, stars, speech bubbles and any shape created with clip-path."}}
+  ]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},
+    {"@type":"ListItem","position":2,"name":"Drop Shadow Generator","item":"https://csstools.io/drop-shadow"}
+  ]}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0; --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace; }
+    :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; }
+    .skip-link:focus { top: 0; }
+    header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+    :root.light header { background: rgba(255,255,255,0.88); }
+    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.18s; letter-spacing: 0.04em; }
+    .nav-link:hover { color: var(--text); border-color: var(--accent); }
+    .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+    .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; flex-shrink: 0; margin-left: 8px; }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root.light .theme-toggle .icon-sun { display: block; }
+    :root.light .theme-toggle .icon-moon { display: none; }
+
+    /* Hamburger nav (responsive) */
+    .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+    .nav-hamburger:hover { border-color: var(--accent); }
+    .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    @media (max-width: 860px) {
+      header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; }
+      .nav-hamburger { display: flex; }
+      nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+      nav.mobile-open { max-height: 80vh; overflow-y: auto; }
+      nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+      nav .nav-link:last-of-type { border-bottom: none !important; }
+      nav .nav-link.active, nav .nav-link[aria-current=page] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; }
+      .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; }
+    }
+
+    .app { display: grid; grid-template-columns: 290px 1fr; gap: 0; flex: 1; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+    .main-area { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+
+    h1.section-label { font-size: 0.8rem; color: var(--text); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .sec-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; display: block; }
+
+    .control-group { margin-bottom: 13px; }
+    .control-label { font-size: 0.76rem; font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; }
+    .control-val { font-family: var(--mono); font-size: 0.73rem; color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="color"] { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: none; padding: 0; }
+
+    .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .preset-card { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; padding: 0; transition: border-color .15s, transform .12s; overflow: hidden; display: flex; flex-direction: column; }
+    .preset-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .preset-preview { height: 50px; display: flex; align-items: center; justify-content: center; background: #1a1a2e; }
+    .preset-shape { width: 32px; height: 32px; background: #fff; clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+    .preset-name { font-size: 0.62rem; font-weight: 700; color: var(--muted); text-align: center; padding: 5px 4px; letter-spacing: 0.04em; font-family: var(--font); }
+    .preset-card:hover .preset-name { color: var(--accent); }
+
+    .shape-tabs { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+    .shape-tab { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.66rem; font-weight: 700; padding: 6px 8px; border-radius: 8px; cursor: pointer; transition: all 0.15s; flex: 1; }
+    .shape-tab:hover { border-color: var(--accent); color: var(--text); }
+    .shape-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .preview-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 60px 40px; min-height: 320px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+    .preview-box::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(124,111,255,0.06), transparent 50%), radial-gradient(circle at 80% 30%, rgba(255,111,176,0.06), transparent 50%); pointer-events: none; }
+    #previewWrap { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+    /* Shape demos */
+    .shape-star { width: 140px; height: 140px; background: var(--accent); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+    .shape-hex { width: 140px; height: 140px; background: var(--accent2); clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); }
+    .shape-text { font-size: 3.2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+    .shape-img { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+    .shape-card { width: 200px; height: 120px; background: var(--accent); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.05rem; }
+
+    .code-output { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .code-tabs { display: flex; gap: 4px; }
+    .code-tab { background: transparent; border: 1px solid transparent; color: var(--muted); font-family: var(--font); font-size: 0.7rem; font-weight: 700; padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .code-tab:hover { color: var(--text); }
+    .code-tab.active { background: var(--accent); color: #fff; }
+    .copy-btn { background: var(--accent); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .copy-btn:hover { background: var(--accent2); }
+    .copy-btn.copied { background: #2ecc71; }
+    .code-block { padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; color: #a8b8ff; white-space: pre-wrap; word-break: break-all; line-height: 1.6; background: var(--bg); }
+
+    .layer-row { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+    .layer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .layer-title { font-size: 0.72rem; font-weight: 700; }
+    .layer-remove { background: var(--surface); border: 1px solid var(--border); color: var(--muted); border-radius: 6px; width: 24px; height: 24px; cursor: pointer; font-weight: 700; font-size: 0.85rem; line-height: 1; transition: all 0.15s; }
+    .layer-remove:hover { color: var(--accent2); border-color: var(--accent2); }
+    .add-layer-btn { width: 100%; background: var(--surface2); border: 1px dashed var(--border); color: var(--muted); font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 9px 10px; border-radius: 8px; cursor: pointer; transition: all 0.18s; margin-bottom: 14px; }
+    .add-layer-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .mini-control { font-size: 0.66rem; }
+    .mini-control label { display: block; color: var(--muted); margin-bottom: 2px; font-weight: 700; }
+
+    .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 28px; }
+    .info-inner { max-width: 900px; margin: 0 auto; }
+    .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+    .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+    .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    .info-inner pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; }
+
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; transition: transform 0.2s; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 0 18px 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .info-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+    .last-updated-badge { text-align: center; padding: 10px; font-size: 0.7rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+    .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-size: 0.8rem; transition: color 0.15s; display: flex; align-items: center; gap: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .tool-icon { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; font-size: 0.85rem; color: var(--accent); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--text); }
+
+    @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { order: 2; } .preview-panel { order: 1; } .sidebar { max-height: none; position: static; border-right: none; border-bottom: 1px solid var(--border); } }
+    @media (max-width: 768px) { header { padding: 14px 18px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } .main-area { padding: 18px 14px; } .footer-bottom { flex-direction: column; gap: 8px; align-items: flex-start; } }
+  
+  /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+</style>
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="drop-shadow.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/drop-shadow" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/drop-shadow" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/drop-shadow" class="lang-opt">ZH</a>
+  </div>
+    <div class="sb-body">
+      <div class="sb-section-label">Outils</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">⌒</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊡</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">↕</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+      <a href="https://csstools.io/privacy" class="sb-link" data-path="/privacy"><span class="sb-icon">🔒</span><span>Confidentialité</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  
+
+  <main id="main-content">
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="section-label" style="margin: 0; font-size: 16px; font-weight: 400; letter-spacing: normal;">Générateur de drop-shadow CSS</h1>
+
+        <span class="sec-label">Forme de l'aperçu</span>
+        <div class="shape-tabs">
+          <button class="shape-tab active" data-shape="star" onclick="setShape('star')">Étoile</button>
+          <button class="shape-tab" data-shape="hex" onclick="setShape('hex')">Hex</button>
+          <button class="shape-tab" data-shape="text" onclick="setShape('text')">Texte</button>
+          <button class="shape-tab" data-shape="card" onclick="setShape('card')">Carte</button>
+        </div>
+
+        <span class="sec-label">Couches d'ombre</span>
+        <div id="layersList"></div>
+        <button class="add-layer-btn" onclick="addLayer()">+ Ajouter une couche d'ombre</button>
+
+        <span class="sec-label">Préréglages</span>
+        <div class="presets-grid" id="presetsGrid"></div>
+      </aside>
+
+      <div class="main-area">
+        <div class="preview-box">
+          <div id="previewWrap"></div>
+        </div>
+        <div class="code-output">
+          <div class="code-header">
+            <div class="code-tabs">
+              <button class="code-tab active" data-tab="css" onclick="setTab('css')">CSS</button>
+              <button class="code-tab" data-tab="tailwind" onclick="setTab('tailwind')">Tailwind</button>
+            </div>
+            <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copier le code</button>
+          </div>
+          <div class="code-block" id="codeBlock"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Filtre CSS Drop Shadow : le guide complet</h2>
+      <p>La fonction CSS <code>filter: drop-shadow()</code> ajoute une ombre à la forme réellement visible d'un élément, et non à sa boîte englobante. Contrairement à <code>box-shadow</code>, drop-shadow suit les zones transparentes des PNG, les bords des formes <code>clip-path</code> et la géométrie irrégulière des SVG. C'est donc le bon choix chaque fois que votre élément n'est pas un simple rectangle.</p>
+
+      <h3>Comment utiliser ce générateur de drop shadow</h3>
+      <ol class="howto-list">
+        <li><strong>Choisissez une forme d'aperçu</strong> — Étoile ou Hex illustrent les bords de clip-path ; Texte montre les ombres de glyphes ; Carte montre le comportement de la boîte pour comparer avec box-shadow.</li>
+        <li><strong>Ajustez l'ombre</strong> — Faites glisser le décalage X/Y, le rayon de flou, l'opacité et la couleur. Le changement s'applique en direct à l'aperçu.</li>
+        <li><strong>Empilez les couches</strong> — Cliquez sur « + Ajouter une couche d'ombre » pour enchaîner plusieurs filtres drop-shadow et obtenir une profondeur plus riche, sur plusieurs niveaux.</li>
+        <li><strong>Copiez le CSS</strong> — Le résultat est un <code>filter: drop-shadow(...)</code> prêt à coller, avec toutes vos couches enchaînées.</li>
+      </ol>
+
+      <h3>drop-shadow ou box-shadow — la différence essentielle</h3>
+      <p>Voici le point le plus important à comprendre à propos de drop-shadow :</p>
+      <table class="info-table" style="width:100%;border-collapse:collapse;font-size:0.85rem;margin:8px 0 16px;">
+        <tr style="background:var(--surface2)"><th style="padding:10px 12px;text-align:left;border:1px solid var(--border)">Propriété</th><th style="padding:10px 12px;text-align:left;border:1px solid var(--border)">Ombres</th><th style="padding:10px 12px;text-align:left;border:1px solid var(--border)">Idéal pour</th></tr>
+        <tr><td style="padding:10px 12px;border:1px solid var(--border)"><code>box-shadow</code></td><td style="padding:10px 12px;border:1px solid var(--border);color:var(--muted)">La boîte englobante de l'élément (rectangle)</td><td style="padding:10px 12px;border:1px solid var(--border);color:var(--muted)">Cartes, boutons, panneaux</td></tr>
+        <tr><td style="padding:10px 12px;border:1px solid var(--border)"><code>filter: drop-shadow()</code></td><td style="padding:10px 12px;border:1px solid var(--border);color:var(--muted)">La forme réellement visible de l'élément</td><td style="padding:10px 12px;border:1px solid var(--border);color:var(--muted)">PNG avec transparence, formes clip-path, SVG, géométries irrégulières</td></tr>
+        <tr><td style="padding:10px 12px;border:1px solid var(--border)"><code>text-shadow</code></td><td style="padding:10px 12px;border:1px solid var(--border);color:var(--muted)">Chaque glyphe individuellement</td><td style="padding:10px 12px;border:1px solid var(--border);color:var(--muted)">Titres, texte de bannière, effets néon</td></tr>
+      </table>
+
+      <h3>Exemples courants de drop shadow</h3>
+      <pre>/* Subtle elevation — like a floating image */
+filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+
+/* Hard offset — comic book / poster style */
+filter: drop-shadow(4px 4px 0 #ff6fb0);
+
+/* Glow effect — neon pop */
+filter: drop-shadow(0 0 8px #7c6fff) drop-shadow(0 0 16px #7c6fff);
+
+/* Stacked depth — realistic layered shadow */
+filter:
+  drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1))
+  drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15))
+  drop-shadow(0 18px 36px rgba(0, 0, 0, 0.1));</pre>
+
+      <h3>Drop shadow sur les images et les PNG</h3>
+      <p>Quand vous appliquez <code>box-shadow</code> à un PNG transparent, l'ombre suit les limites rectangulaires de l'image — même là où le PNG est transparent. <code>drop-shadow</code> ne suit que les pixels opaques :</p>
+      <pre>img.logo {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  /* Shadow follows the actual logo shape, not the PNG's bounding box */
+}</pre>
+
+      <h3>Drop shadow avec clip-path</h3>
+      <p>Si vous avez utilisé <a href="../clip-path/clip-path.html">clip-path</a> pour donner une forme à un élément (hexagone, étoile, bulle de dialogue), <code>box-shadow</code> projettera l'ombre du rectangle d'origine, sans tenir compte de votre découpe. Utilisez <code>drop-shadow</code> sur un parent, ou directement sur l'élément, pour suivre la forme découpée :</p>
+      <pre>.hexagon {
+  width: 200px; height: 200px;
+  background: #7c6fff;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  /* box-shadow here would shadow the rectangle, not the hexagon */
+}
+.hexagon-wrapper {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+  /* Apply to a wrapper to shadow the hexagon shape */
+}</pre>
+
+      <h3>Empiler plusieurs drop-shadow</h3>
+      <p>Enchaînez les filtres drop-shadow séparés par des espaces pour les superposer. Chaque filtre s’applique au résultat du précédent, ce qui signifie que les ombres suivantes projettent aussi une ombre sur les précédentes, pour des effets riches à plusieurs niveaux :</p>
+      <pre>filter:
+  drop-shadow(0 1px 2px rgba(0,0,0,0.2))
+  drop-shadow(0 4px 8px rgba(0,0,0,0.15))
+  drop-shadow(0 16px 24px rgba(0,0,0,0.1));</pre>
+
+      <h3>Conseils de performance</h3>
+      <p><code>drop-shadow</code> est plus coûteux que <code>box-shadow</code> car le navigateur doit rastériser l'élément pour déterminer sa forme. Conseils pour le garder rapide :</p>
+      <ul style="color:var(--muted);font-size:0.88rem;line-height:1.8;max-width:760px;margin:0 0 22px 22px;">
+        <li>Évitez d’animer drop-shadow sur des éléments plein écran ou de grandes images</li>
+        <li>Limitez les valeurs de flou à environ 30px pour les transitions ; de très grands flous déclenchent une rastérisation coûteuse à chaque image</li>
+        <li>Pour les effets d’apparition animés, animez <code>opacity</code> sur un conteneur dont l’ombre est déjà appliquée</li>
+        <li>Utilisez <code>will-change: filter</code> avec parcimonie, uniquement pour les éléments en cours de transition</li>
+      </ul>
+
+      <h3>Compatibilité des navigateurs</h3>
+      <table class="info-table" style="width:100%;border-collapse:collapse;font-size:0.82rem;margin:8px 0 16px;">
+        <tr style="background:var(--surface2)"><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Fonctionnalité</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Chrome</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Firefox</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Safari</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Edge</th></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">filter: drop-shadow()</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">18+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">35+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">9.1+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">12+</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">drop-shadow empilés</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">18+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">35+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">9.1+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">12+</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Animation de drop-shadow</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">53+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">52+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">9.1+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">79+</td></tr>
+      </table>
+
+      <h3>Foire aux questions</h3>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Quelle est la différence entre drop-shadow et box-shadow ?</summary><div class="faq-body"><p><code>box-shadow</code> projette l'ombre de la <strong>boîte englobante</strong> de l'élément (un rectangle, qui respecte border-radius). <code>filter: drop-shadow()</code> projette l'ombre de la <strong>forme réellement visible</strong> de l'élément — elle suit les zones transparentes des PNG, les bords de clip-path et les géométries irrégulières. Utilisez box-shadow pour les cartes et les boutons ; utilisez drop-shadow pour les ombres de logos, d'icônes et de formes découpées.</p></div></details>
+        <details class="faq-item"><summary>Comment ajouter une drop shadow à une image PNG ?</summary><div class="faq-body"><p>Appliquez <code>filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.4))</code> à l’élément <code>&lt;img&gt;</code>. Contrairement à box-shadow, drop-shadow suit les zones transparentes du PNG et ne projette une ombre que là où il y a de vrais pixels. Le générateur ci-dessus produit la syntaxe exacte du filtre — choisissez le préréglage qui correspond au rendu voulu.</p></div></details>
+        <details class="faq-item"><summary>Puis-je utiliser drop-shadow sur du texte ?</summary><div class="faq-body"><p>Oui, mais <a href="../text-shadow/text-shadow.html">text-shadow</a> est généralement un meilleur choix pour le texte — il est conçu pour cela, plus performant et accepte l'empilement séparé par des virgules. N'utilisez <code>filter: drop-shadow()</code> sur du texte que si l'ombre doit suivre le contour réel des glyphes, y compris les bordures de text-decoration, ou si le texte se trouve dans un élément que vous filtrez déjà.</p></div></details>
+        <details class="faq-item"><summary>Comment empiler plusieurs drop shadows ?</summary><div class="faq-body"><p>Enchaînez-les avec des espaces dans la déclaration du filtre : <code>filter: drop-shadow(0 2px 4px black) drop-shadow(0 8px 16px rgba(0,0,0,0.3))</code>. Chaque drop-shadow est calculé en séquence : la deuxième ombre est projetée sur le résultat de la première, ombre comprise. Cela produit un effet multicouche plus riche qu’une seule ombre.</p></div></details>
+        <details class="faq-item"><summary>Pourquoi mon drop-shadow est-il peu performant ?</summary><div class="faq-body"><p>drop-shadow rastérise l'élément pour calculer sa forme, ce qui coûte plus cher que box-shadow. Évitez d'animer drop-shadow avec de grandes valeurs de flou sur des éléments plein écran. Pour des ombres animées, utilisez <code>box-shadow</code> si la forme n'a pas d'importance, ou animez l'opacité d'un pseudo-élément portant déjà l'ombre.</p></div></details>
+        <details class="faq-item"><summary>drop-shadow fonctionne-t-il avec clip-path ?</summary><div class="faq-body"><p>Oui — et c'est son principal avantage sur box-shadow. drop-shadow suit la forme découpée et projette une ombre qui épouse le polygone, le cercle ou l'ellipse que vous avez découpé. box-shadow ignore clip-path et ombre la boîte englobante d'origine. Cela rend drop-shadow indispensable pour les hexagones, les étoiles, les bulles de dialogue et toute forme créée avec <a href="../clip-path/clip-path.html">clip-path</a>.</p></div></details>
+      </div>
+
+      <p>Vous voulez une vue d'ensemble des filtres CSS ? Consultez notre <a href="../css-filter/css-filter.html">générateur de filtres CSS complet</a> avec flou, niveaux de gris, hue-rotate, sépia et plus encore.</p>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">
+    Outil mis à jour le : <time datetime="2026-05-10">mai 2026</time>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span class="tool-icon">◈</span><span>Dégradé</span></a></li>
+        <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon">▥</span><span>Bordure dégradée</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="drop-shadow.html"><span class="tool-icon">◑</span><span>Drop Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon">T</span><span>Text Shadow</span></a></li>
+        <li><a href="../css-filter/css-filter.html"><span class="tool-icon">◐</span><span>Filtres CSS</span></a></li>
+        <li><a href="../clip-path/clip-path.html"><span class="tool-icon">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection">🎨 Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog">📝 Blog</a></li>
+        <li><a href="https://csstools.io/privacy">🔒 Confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml">🗺 Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io</span>
+      <div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+    if (themeToggle) themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('light');
+      localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    // State
+    let state = {
+      shape: 'star',
+      layers: [
+        { x: 0, y: 4, blur: 8, color: '#000000', opacity: 30 }
+      ],
+      tab: 'css'
+    };
+
+    const PRESETS = [
+      { name: 'Subtil',       layers: [{x:0,y:4,blur:8,color:'#000000',opacity:15}] },
+      { name: 'Flottement doux',   layers: [{x:0,y:8,blur:24,color:'#000000',opacity:18}] },
+      { name: 'Ombre portée profonde',    layers: [{x:0,y:14,blur:30,color:'#000000',opacity:35}] },
+      { name: 'Décalage net',  layers: [{x:6,y:6,blur:0,color:'#ff6fb0',opacity:100}] },
+      { name: 'Lueur néon',    layers: [{x:0,y:0,blur:8,color:'#7c6fff',opacity:80},{x:0,y:0,blur:18,color:'#7c6fff',opacity:60}] },
+      { name: 'Flottant',     layers: [{x:0,y:1,blur:2,color:'#000000',opacity:10},{x:0,y:6,blur:14,color:'#000000',opacity:15},{x:0,y:18,blur:36,color:'#000000',opacity:10}] },
+      { name: 'Pop rétro',    layers: [{x:4,y:4,blur:0,color:'#7c6fff',opacity:100},{x:8,y:8,blur:0,color:'#ff6fb0',opacity:100}] },
+      { name: 'Lueur dorée',    layers: [{x:0,y:0,blur:14,color:'#feca57',opacity:90}] },
+      { name: 'Aura rose',    layers: [{x:0,y:0,blur:20,color:'#ff6fb0',opacity:70}] },
+      { name: 'Double calque', layers: [{x:2,y:4,blur:6,color:'#000000',opacity:20},{x:0,y:16,blur:32,color:'#7c6fff',opacity:40}] },
+    ];
+
+    function setShape(s) {
+      state.shape = s;
+      document.querySelectorAll('.shape-tab').forEach(el => el.classList.toggle('active', el.dataset.shape === s));
+      renderPreview();
+    }
+
+    function setTab(t) {
+      state.tab = t;
+      document.querySelectorAll('.code-tab').forEach(el => el.classList.toggle('active', el.dataset.tab === t));
+      renderCode();
+    }
+
+    function addLayer() {
+      state.layers.push({ x: 0, y: 4, blur: 8, color: '#000000', opacity: 30 });
+      renderLayers();
+      render();
+    }
+
+    function removeLayer(i) {
+      if (state.layers.length <= 1) return;
+      state.layers.splice(i, 1);
+      renderLayers();
+      render();
+    }
+
+    function updateLayer(i, key, val) {
+      state.layers[i][key] = key === 'color' ? val : +val;
+      // Update display
+      const valSpan = document.querySelector(`#layer-${i}-${key}-val`);
+      if (valSpan) {
+        if (key === 'opacity') valSpan.textContent = val + '%';
+        else if (key !== 'color') valSpan.textContent = val + 'px';
+      }
+      render();
+    }
+
+    function renderLayers() {
+      const list = document.getElementById('layersList');
+      list.innerHTML = state.layers.map((l, i) => `
+        <div class="layer-row">
+          <div class="layer-head">
+            <span class="layer-title">Layer ${i + 1}</span>
+            <button class="layer-remove" onclick="removeLayer(${i})" aria-label="Remove layer">×</button>
+          </div>
+          <div class="control-group" style="margin-bottom:8px">
+            <div class="control-label" style="font-size:0.7rem"><span>X offset</span><span class="control-val" id="layer-${i}-x-val">${l.x}px</span></div>
+            <input type="range" min="-30" max="30" value="${l.x}" oninput="updateLayer(${i}, 'x', this.value)">
+          </div>
+          <div class="control-group" style="margin-bottom:8px">
+            <div class="control-label" style="font-size:0.7rem"><span>Y offset</span><span class="control-val" id="layer-${i}-y-val">${l.y}px</span></div>
+            <input type="range" min="-30" max="30" value="${l.y}" oninput="updateLayer(${i}, 'y', this.value)">
+          </div>
+          <div class="control-group" style="margin-bottom:8px">
+            <div class="control-label" style="font-size:0.7rem"><span>Blur</span><span class="control-val" id="layer-${i}-blur-val">${l.blur}px</span></div>
+            <input type="range" min="0" max="50" value="${l.blur}" oninput="updateLayer(${i}, 'blur', this.value)">
+          </div>
+          <div class="mini-row">
+            <div class="mini-control">
+              <label>Color</label>
+              <input type="color" value="${l.color}" oninput="updateLayer(${i}, 'color', this.value)" style="height:28px">
+            </div>
+            <div class="mini-control">
+              <label>Opacity <span class="control-val" id="layer-${i}-opacity-val">${l.opacity}%</span></label>
+              <input type="range" min="0" max="100" value="${l.opacity}" oninput="updateLayer(${i}, 'opacity', this.value)">
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyPreset(idx) {
+      const p = PRESETS[idx];
+      state.layers = JSON.parse(JSON.stringify(p.layers));
+      renderLayers();
+      render();
+    }
+
+    function dsFilter(lyrs) {
+      return lyrs.map(l=>{const r=parseInt(l.color.slice(1,3),16),g=parseInt(l.color.slice(3,5),16),b=parseInt(l.color.slice(5,7),16);return `drop-shadow(${l.x}px ${l.y}px ${l.blur}px rgba(${r},${g},${b},${(l.opacity/100).toFixed(2)}))`;}).join(' ');
+    }
+    function renderPresets() {
+      const grid = document.getElementById('presetsGrid');
+      grid.innerHTML = PRESETS.map((p,i)=>`<button class="preset-card" onclick="applyPreset(${i})" title="${p.name}"><div class="preset-preview"><div class="preset-shape" style="filter:${dsFilter(p.layers)}"></div></div><div class="preset-name">${p.name}</div></button>`).join('');
+    }
+
+    function renderPreview() {
+      const wrap = document.getElementById('previewWrap');
+      let inner = '';
+      if (state.shape === 'star') inner = '<div class="shape-star"></div>';
+      else if (state.shape === 'hex') inner = '<div class="shape-hex"></div>';
+      else if (state.shape === 'text') inner = '<div class="shape-text">Drop</div>';
+      else if (state.shape === 'card') inner = '<div class="shape-card">Card</div>';
+      wrap.innerHTML = inner;
+      wrap.style.filter = buildFilter();
+    }
+
+    function hexToRgb(hex) {
+      hex = hex.replace('#','');
+      if (hex.length === 3) hex = hex.split('').map(c => c+c).join('');
+      const n = parseInt(hex, 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function buildFilter() {
+      return state.layers.map(l => {
+        const [r, g, b] = hexToRgb(l.color);
+        const a = (l.opacity / 100).toFixed(2);
+        return `drop-shadow(${l.x}px ${l.y}px ${l.blur}px rgba(${r},${g},${b},${a}))`;
+      }).join(' ');
+    }
+
+    function generateCss() {
+      return `filter:\n  ${buildFilter().split(' drop-shadow').join('\n  drop-shadow').replace(/^drop-shadow/, 'drop-shadow')};`;
+    }
+
+    function generateTailwind() {
+      const fs = state.layers.map(l => {
+        const [r,g,b] = hexToRgb(l.color);
+        const a = (l.opacity/100).toFixed(2);
+        return `drop-shadow(${l.x}px_${l.y}px_${l.blur}px_rgba(${r},${g},${b},${a}))`;
+      }).join(' ');
+      return `<div class="[filter:${fs}]">\n  Your Element\n
+      <div class="related-posts" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <h3 style="font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:1rem;">Related Guides</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="https://csstools.io/blog/text-shadow-vs-drop-shadow" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ Text Shadow vs Drop Shadow – Key Differences</a>
+          <a href="https://csstools.io/blog/box-shadow-techniques" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ CSS Box Shadow Techniques</a>
+        </div>
+      </div>
+    </div>`;
+    }
+
+    function renderCode() {
+      const block = document.getElementById('codeBlock');
+      if (state.tab === 'css') block.textContent = generateCss();
+      else block.textContent = generateTailwind();
+    }
+
+    function render() {
+      renderPreview();
+      renderCode();
+    }
+
+    function copyCode() {
+      const btn = document.getElementById('copyBtn');
+      navigator.clipboard.writeText(document.getElementById('codeBlock').textContent).then(() => {
+        btn.textContent = 'Copié !';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 1500);
+      });
+    }
+
+    // Init
+    renderLayers();
+    renderPresets();
+    render();
+  </script>
+  <script>
+  </script>
+
+  <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

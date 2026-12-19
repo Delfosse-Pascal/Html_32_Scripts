@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minificateur et formateur CSS — Compressez du CSS en ligne gratuitement</title>
+  <meta name="description" content="Minifiez le CSS pour réduire la taille du fichier, ou formatez et embellissez du CSS compressé. Supprime les espaces, les commentaires et les règles redondantes — collez votre code et copiez-le instantanément.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="css minifier, css formatter, css beautifier, css splitter, compress css, minify css online, format css, css prettifier">
+  <link rel="canonical" href="css-minifier.html">
+  <meta property="og:title" content="Minificateur et formateur CSS — Compressez du CSS en ligne gratuitement">
+  <meta property="og:description" content="Minifiez le CSS pour réduire la taille du fichier, ou formatez et embellissez du CSS compressé. Supprime les espaces, les commentaires et les règles redondantes — outil en ligne gratuit.">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/css-minifier">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Minificateur et formateur CSS — Compressez du CSS en ligne gratuitement">
+  <meta name="twitter:description" content="Minifiez le CSS pour réduire la taille du fichier, ou formatez et embellissez du CSS compressé. Supprime les espaces, les commentaires et les règles redondantes — outil en ligne gratuit.">
+  <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link href="fonts.css" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CSSTools.io","url":"https://csstools.io/","description":"Online CSS tools for developers and designers."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSS Minifier, Formatter & Splitter","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Minify, beautify, and split CSS online. Compress CSS for production or format it for readability.","url":"https://csstools.io/css-minifier","featureList":["CSS minification","CSS formatting/beautifying","CSS splitting by selector","Remove comments","Vendor prefix removal","Statistics"]}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c28;--border:#2a2a3d;--text:#f0f0ff;--muted:#7070a0;--accent:#7c6fff;--accent2:#ff6fb0;--success:#00d4aa;--error:#ff5c5c;--font:'Syne',sans-serif;--mono:'DM Mono',monospace}
+    :root.light{--bg:#f5f5f8;--surface:#ffffff;--surface2:#eeeef2;--border:#d8d8e4;--text:#1a1a2e;--muted:#6a6a8a;--accent:#6c5ce7;--accent2:#e84393}
+    :root.light header{background:rgba(255,255,255,0.88)}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    .skip-link{position:absolute;top:-40px;left:16px;background:var(--accent);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:.8rem;font-weight:600;text-decoration:none;z-index:999;transition:top .2s}
+    .skip-link:focus{top:0}
+    header{padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(10,10,15,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+    .logo{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    nav{display:flex;gap:6px;align-items:center}
+    .nav-link{color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid var(--border);transition:all .18s;letter-spacing:.04em;font-family:var(--font);white-space:nowrap}
+    .nav-link:hover{color:var(--text);border-color:var(--accent)}
+    .nav-link.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;flex-shrink:0;margin-left:8px}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}
+    :root.light .theme-toggle .icon-sun{display:block}
+    :root.light .theme-toggle .icon-moon{display:none}
+    .page-wrap{max-width:1200px;margin:0 auto;width:100%;padding:0 32px}
+    .breadcrumb{padding:16px 0 0}
+    .breadcrumb ol{display:flex;gap:6px;align-items:center;list-style:none;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+    .breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+    .breadcrumb a:hover{color:var(--accent)}
+    .breadcrumb li:not(:last-child)::after{content:'/';margin-left:6px;opacity:.4}
+    .page-heading{padding:20px 0 0}
+    .page-heading h1{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
+    .page-heading h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .page-heading p{font-size:.88rem;color:var(--muted);max-width:620px;line-height:1.7}
+    /* Mode tabs */
+    .controls-bar{padding:18px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .direction-toggle{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-shrink:0}
+    .direction-btn{padding:8px 18px;font-family:var(--font);font-size:.78rem;font-weight:700;color:var(--muted);background:transparent;border:none;cursor:pointer;transition:all .18s;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+    .direction-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+    .direction-btn:not(.active):hover{color:var(--text);background:var(--surface2)}
+    .opt-label{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);transition:all .18s;user-select:none;white-space:nowrap}
+    .opt-label:hover{border-color:var(--accent);color:var(--text)}
+    .opt-label input{display:none}
+    .opt-label.checked{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+    .opt-check{width:14px;height:14px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .opt-check::after{content:'✓';font-size:9px;display:none}
+    .opt-label.checked .opt-check::after{display:block}
+    select.opt-select{padding:6px 10px;font-family:var(--font);font-size:.72rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;outline:none;transition:border-color .18s}
+    select.opt-select:hover,select.opt-select:focus{border-color:var(--accent)}
+    /* Editors */
+    .editor-area{padding:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .editor-pane{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+    .pane-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:6px}
+    .pane-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+    .lang-badge{background:linear-gradient(135deg,#264de4,#2965f1);color:#fff;font-size:.62rem;padding:2px 8px;border-radius:999px;letter-spacing:.06em}
+    .pane-actions{display:flex;gap:5px;flex-wrap:wrap}
+    .pane-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.65rem;font-weight:700;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all .18s;letter-spacing:.04em}
+    .pane-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .pane-btn.accent{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .pane-btn.accent:hover{opacity:.85}
+    .code-input{width:100%;min-height:340px;padding:14px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:.8rem;line-height:1.7;border:none;outline:none;resize:vertical;tab-size:2}
+    .code-output{width:100%;min-height:340px;padding:14px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:.8rem;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-word}
+    .output-placeholder{color:var(--muted);font-style:italic}
+    .status-bar{padding:8px 14px;font-size:.72rem;font-family:var(--mono);border-top:1px solid var(--border);min-height:34px;color:var(--muted)}
+    .status-bar.success{color:var(--success)}
+    .status-bar.error{color:var(--error)}
+    .stats-bar{padding:6px 14px;font-size:.65rem;color:var(--muted);border-top:1px solid var(--border);display:flex;gap:16px;flex-wrap:wrap}
+    .stat-val{color:var(--text);font-weight:600}
+    /* Savings badge */
+    .savings-badge{display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--success) 12%,transparent);color:var(--success);border:1px solid color-mix(in srgb,var(--success) 30%,transparent);padding:3px 8px;border-radius:999px;font-size:.65rem;font-weight:700}
+    /* Convert row */
+    .convert-row{padding:14px 0 0;display:flex;gap:10px;justify-content:flex-end}
+    .convert-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:var(--font);font-size:.85rem;font-weight:700;padding:11px 28px;border:none;border-radius:10px;cursor:pointer;transition:all .2s;letter-spacing:.03em;display:flex;align-items:center;gap:8px}
+    .convert-btn:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,111,255,.3)}
+    .clear-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.85rem;font-weight:700;padding:11px 20px;border-radius:10px;cursor:pointer;transition:all .2s}
+    .clear-btn:hover{border-color:var(--error);color:var(--error)}
+    /* Split output */
+    .split-section{padding:16px 0 0}
+    .split-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+    .split-title{font-size:.88rem;font-weight:700}
+    .split-files{display:flex;flex-direction:column;gap:10px}
+    .split-file{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+    .split-file-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border)}
+    .split-file-name{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--accent)}
+    .split-file-meta{font-size:.65rem;color:var(--muted)}
+    .split-file-actions{display:flex;gap:5px}
+    .split-file-body{padding:12px 14px;font-family:var(--mono);font-size:.75rem;line-height:1.65;color:var(--text);max-height:200px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+    /* Stats panel */
+    .stats-panel{padding:16px 0 0}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+    .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px}
+    .stat-card-val{font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .stat-card-label{font-size:.65rem;color:var(--muted);margin-top:3px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+    /* Info */
+    .info-section{padding:40px 32px 0;max-width:1200px;margin:0 auto}
+    .info-inner{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px 40px}
+    .info-inner h2{font-size:1.2rem;font-weight:800;margin-bottom:14px}
+    .info-inner h3{font-size:.95rem;font-weight:700;margin:24px 0 10px}
+    .info-inner p{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:12px}
+    .info-inner code{font-family:var(--mono);background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.82em;color:var(--accent)}
+    .info-inner ul{padding-left:20px;margin-bottom:12px}
+    .info-inner li{font-size:.85rem;color:var(--muted);line-height:1.8;margin-bottom:4px}
+    .info-inner strong{color:var(--text)}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+    .feature-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px}
+    .feature-card h4{font-size:.82rem;font-weight:700;margin-bottom:6px}
+    .feature-card p{font-size:.78rem;color:var(--muted);line-height:1.6;margin:0}
+    .faq-list{margin-top:16px}
+    .faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--surface);overflow:hidden}
+    .faq-item summary{cursor:pointer;padding:14px 18px;font-size:.88rem;font-weight:700;color:var(--text);list-style:none;position:relative;padding-right:44px}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:var(--accent);font-weight:400}
+    .faq-item[open] summary::after{content:'−'}
+    .faq-item summary:hover{color:var(--accent)}
+    .faq-body{padding:0 18px 16px;border-top:1px solid var(--border);padding-top:14px}
+    .faq-body p{margin:0;font-size:.83rem;color:var(--muted);line-height:1.75}
+    .faq-body code{font-family:var(--mono);background:var(--surface2);padding:2px 5px;border-radius:4px;font-size:.82em}
+    .last-updated-badge{text-align:center;padding:24px 32px 8px;font-size:.7rem;color:var(--muted)}
+    footer{border-top:1px solid var(--border);padding:40px 32px 24px;margin-top:40px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;max-width:1100px;margin:0 auto 32px}
+    .f-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;margin-bottom:10px}
+    .footer-brand p{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:240px}
+    .footer-col h4{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+    .footer-links{display:flex;flex-direction:column;gap:10px;list-style:none}
+    .footer-links a{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-size:.8rem;font-weight:600;opacity:.7;transition:opacity .15s}
+    .footer-links a:hover{opacity:1}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:10px}
+    .footer-bottom span{font-size:.72rem;color:var(--muted)}
+    .footer-legal{display:flex;gap:16px}
+    .footer-legal a{font-size:.72rem;color:var(--muted);text-decoration:none;transition:color .15s}
+    .footer-legal a:hover{color:var(--text)}
+    @media(max-width:820px){.editor-area{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.page-wrap{padding:0 16px}footer{padding:32px 16px 20px}.info-section{padding-left:16px;padding-right:16px}.info-inner{padding:24px 20px}}
+    @media(max-width:540px){.footer-grid{grid-template-columns:1fr}.controls-bar{flex-direction:column;align-items:flex-start}}
+    /* Sidebar */
+    :root{--sb-w:240px}
+    #navSidebar{position:fixed!important;top:0!important;left:0!important;right:auto!important;height:100vh!important;width:var(--sb-w)!important;max-height:100vh!important;background:var(--surface)!important;border-right:1px solid var(--border)!important;border-bottom:none!important;padding:0!important;display:flex!important;flex-direction:column!important;z-index:200;transform:translateX(calc(-1 * var(--sb-w)));transition:transform 0.28s cubic-bezier(.4,0,.2,1)!important;overflow:hidden!important}
+    body.sb-open #navSidebar{transform:translateX(0)}
+    #sbTab{position:fixed;top:16px;right:16px;z-index:201;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);cursor:pointer;width:44px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:background .15s,border-color .15s,box-shadow .15s;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+    #sbTab:hover{background:var(--surface);border-color:var(--accent);box-shadow:0 2px 12px rgba(124,111,255,0.3)}
+    #sbTab .hb{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s,width .25s}
+    body.sb-open #sbTab .hb:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    body.sb-open #sbTab .hb:nth-child(2){opacity:0;width:0}
+    body.sb-open #sbTab .hb:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .sb-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--border);min-height:58px;flex-shrink:0}
+    .sb-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;white-space:nowrap}
+    .sb-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    .sb-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 0}
+    .sb-body::-webkit-scrollbar{width:3px}
+    .sb-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+    .sb-section-label{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 16px 4px;white-space:nowrap}
+    .sb-link{display:flex;align-items:center;gap:10px;padding:8px 16px;text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:600;font-family:var(--font);transition:all .15s;white-space:nowrap;position:relative;border-left:2px solid transparent}
+    .sb-link:hover{color:var(--text);background:var(--surface2)}
+    .sb-link.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-left-color:var(--accent)}
+    .sb-icon{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;border-radius:5px;background:var(--surface2);transition:background .15s}
+    .sb-link.active .sb-icon{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+    .sb-link:hover .sb-icon{background:var(--border)}
+    .sb-footer{border-top:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+    .sb-footer-label{font-size:.68rem;color:var(--muted);font-weight:600}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:28px;height:28px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;flex-shrink:0}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}
+    .theme-toggle .icon-moon{display:inline}
+    :root.light .theme-toggle .icon-sun{display:inline}
+    :root.light .theme-toggle .icon-moon{display:none}
+    #sbOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:199;backdrop-filter:blur(1px)}
+    #topBar{display:none;position:sticky;top:0;z-index:210;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 16px;height:52px;align-items:center;justify-content:space-between}
+    :root.light #topBar{background:rgba(255,255,255,.92)}
+    .topbar-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .topbar-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    .topbar-right{display:flex;gap:8px;align-items:center}
+    .sb-open-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;transition:all .2s;padding:0}
+    .sb-open-btn:hover{border-color:var(--accent)}
+    .sb-open-btn span{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+    body{transition:padding-left 0.28s cubic-bezier(.4,0,.2,1)}
+    body.sb-open{padding-left:var(--sb-w)}
+    .lang-switcher{padding:8px 16px}
+    .lang-opt{font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--muted);border:1px solid transparent;transition:all 0.15s;font-family:var(--font)}
+    .lang-opt:hover{border-color:var(--border);color:var(--text)}
+    .lang-opt.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    @media(max-width:768px){body,body.sb-open{padding-left:0!important}#topBar{display:flex}#sbTab{display:none}#navSidebar{width:var(--sb-w)!important;transform:translateX(calc(-1 * var(--sb-w)))!important}body.sb-open #navSidebar{transform:translateX(0)!important}}
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+    <div class="lang-switcher" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+      <a href="css-minifier.html" class="lang-opt active">EN</a>
+    </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la barre latérale de navigation" title="Ouvrir la navigation">
+    <span class="hb"></span><span class="hb"></span><span class="hb"></span>
+  </button>
+  <div id="topBar">
+    <a href="https://csstools.io/" class="topbar-logo">CSS<span>Tools</span>.io</a>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div class="page-wrap" id="main-content">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="https://csstools.io/">Accueil</a></li>
+        <li><span aria-current="page">Minificateur, formateur & séparateur CSS</span></li>
+      </ol>
+    </nav>
+    <div class="page-heading">
+      <h1><span>Minificateur CSS</span>, formateur & séparateur</h1>
+      <p>Compressez le CSS pour la production, embellissez-le pour la lisibilité ou découpez une grande feuille de style en fichiers logiques. Tout le traitement s’exécute entièrement dans votre navigateur : votre code ne quitte jamais votre machine.</p>
+    </div>
+
+    <div class="controls-bar">
+      <div class="direction-toggle" role="group" aria-label="Mode de traitement">
+        <button class="direction-btn active" id="btnMinify" onclick="setMode('minify')">⚡ Minifier</button>
+        <button class="direction-btn" id="btnFormat" onclick="setMode('format')">✦ Formater</button>
+        <button class="direction-btn" id="btnSplit" onclick="setMode('split')">✂ Découper</button>
+      </div>
+      <div id="minifyOpts" style="display:flex;gap:8px;flex-wrap:wrap">
+        <label class="opt-label checked" id="optComments"><input type="checkbox" id="chkComments" checked="" onchange="toggleOpt(this,'optComments')"><span class="opt-check"></span>Supprimer les commentaires</label>
+        <label class="opt-label" id="optVendor"><input type="checkbox" id="chkVendor" onchange="toggleOpt(this,'optVendor')"><span class="opt-check"></span>Supprimer les préfixes vendeur</label>
+        <label class="opt-label checked" id="optZeroUnits"><input type="checkbox" id="chkZeroUnits" checked="" onchange="toggleOpt(this,'optZeroUnits')"><span class="opt-check"></span>Supprimer les unités nulles</label>
+      </div>
+      <div id="formatOpts" style="display:none;gap:8px;flex-wrap:wrap">
+        <select class="opt-select" id="selIndent" aria-label="Indentation">
+          <option value="2">2 espaces</option>
+          <option value="4">4 espaces</option>
+          <option value="tab">Tabulations</option>
+        </select>
+        <label class="opt-label checked" id="optSortProps"><input type="checkbox" id="chkSortProps" checked="" onchange="toggleOpt(this,'optSortProps')"><span class="opt-check"></span>Trier les propriétés</label>
+        <label class="opt-label checked" id="optOnePerLine"><input type="checkbox" id="chkOnePerLine" checked="" onchange="toggleOpt(this,'optOnePerLine')"><span class="opt-check"></span>Une règle par ligne</label>
+      </div>
+      <div id="splitOpts" style="display:none;gap:8px;flex-wrap:wrap;align-items:center">
+        <span style="font-size:.72rem;color:var(--muted)">Séparer par :</span>
+        <select class="opt-select" id="selSplitBy">
+          <option value="media">Requêtes @media</option>
+          <option value="selector">Préfixe de sélecteur</option>
+          <option value="size">Découpage par taille de fichier</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="editor-area">
+      <div class="editor-pane">
+        <div class="pane-header">
+          <span class="pane-title"><span class="lang-badge">CSS</span>Entrée</span>
+          <div class="pane-actions">
+            <button class="pane-btn" onclick="loadExample()">Exemple</button>
+            <button class="pane-btn" onclick="clearInput()">Effacer</button>
+            <button class="pane-btn" onclick="copyInput()">Copier</button>
+            <label class="pane-btn" style="cursor:pointer">Importer<input type="file" accept=".css,.scss,.less" style="display:none" onchange="loadFile(event)"></label>
+          </div>
+        </div>
+        <textarea class="code-input" id="inputCode" placeholder="Paste your CSS here…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        <div class="stats-bar">
+          <span>Lignes : <span class="stat-val" id="statInputLines">0</span></span> <span>Taille : <span class="stat-val" id="statInputSize">0 B</span></span> <span>Règles : <span class="stat-val" id="statInputRules">0</span></span> <span style="color:var(--muted);font-size:.6rem">Ctrl+Entrée pour traiter</span>
+        </div>
+      </div>
+      <div class="editor-pane">
+        <div class="pane-header">
+          <span class="pane-title"><span class="lang-badge">CSS</span><span id="outputLabel">Minifié</span></span>
+          <div class="pane-actions">
+            <button class="pane-btn accent" onclick="copyOutput()" id="copyOutputBtn">Copier le CSS</button>
+            <button class="pane-btn" onclick="downloadOutput()" id="downloadBtn">Télécharger</button>
+          </div>
+        </div>
+        <div class="code-output" id="outputCode"><span class="output-placeholder">Le CSS traité s'affichera ici…</span></div>
+        <div class="status-bar" id="statusBar"></div>
+        <div class="stats-bar" id="outputStats">
+          <span>Lignes : <span class="stat-val" id="statOutputLines">—</span></span> <span>Taille : <span class="stat-val" id="statOutputSize">—</span></span> <span id="statSavingsWrap" style="display:none"><span class="savings-badge" id="statSavingsBadge">—</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="convert-row">
+      <button class="clear-btn" onclick="clearAll()">Tout effacer</button>
+      <button class="convert-btn" id="processBtn" onclick="process()">⚡ Minifier le CSS</button>
+    </div>
+
+    <!-- Stats cards -->
+    <div class="stats-panel" id="statsPanel" style="display:none">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card-val" id="scOrigSize">—</div><div class="stat-card-label">Taille d'origine</div></div>
+        <div class="stat-card"><div class="stat-card-val" id="scNewSize">—</div><div class="stat-card-label">Taille compressée</div></div>
+        <div class="stat-card"><div class="stat-card-val" id="scSaving">—</div><div class="stat-card-label">Économies</div></div>
+        <div class="stat-card"><div class="stat-card-val" id="scRules">—</div><div class="stat-card-label">Règles CSS</div></div>
+        <div class="stat-card"><div class="stat-card-val" id="scSelectors">—</div><div class="stat-card-label">Sélecteurs</div></div>
+        <div class="stat-card"><div class="stat-card-val" id="scDecls">—</div><div class="stat-card-label">Déclarations</div></div>
+      </div>
+    </div>
+
+    <!-- Split output -->
+    <div class="split-section" id="splitSection" style="display:none">
+      <div class="split-header">
+        <div class="split-title">Fichiers de sortie séparés</div>
+        <button class="pane-btn" onclick="downloadAllSplits()">Tout télécharger</button>
+      </div>
+      <div class="split-files" id="splitFiles"></div>
+    </div>
+  </div>
+
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>Minificateur, formateur et séparateur CSS — Le guide complet</h2>
+      <p>Cet outil combine trois opérations essentielles de traitement du CSS. <strong>La minification</strong> supprime tout ce dont le navigateur n'a pas besoin (espaces blancs, commentaires, points-virgules superflus et unités sur les valeurs nulles) pour produire la feuille de style la plus compacte possible. <strong>Le formatage</strong> fait l'inverse : il prend du CSS compressé ou au style incohérent et produit une version propre, lisible et indentée de façon homogène. <strong>Le découpage</strong> scinde une feuille de style monolithique en fichiers logiques plus petits.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card"><h4>⚡ Minification intelligente</h4><p>Supprime les commentaires, les espaces, les points-virgules redondants et les unités sur les zéros. Supprime éventuellement les anciens préfixes constructeur.</p></div>
+        <div class="feature-card"><h4>✦ Mise en forme CSS</h4><p>Embellissez du CSS compressé ou désordonné avec une indentation cohérente, des propriétés triées et une déclaration par ligne.</p></div>
+        <div class="feature-card"><h4>✂ Découpage intelligent</h4><p>Séparez par @media queries, préfixe de sélecteur ou taille de fragment, idéal pour le code-splitting ou la modularisation d'une feuille de style héritée.</p></div>
+        <div class="feature-card"><h4>📊 Statistiques détaillées</h4><p>Voyez la taille d'origine et la taille compressée, le pourcentage économisé, ainsi que le nombre de règles, de sélecteurs et de déclarations.</p></div>
+      </div>
+
+      <h3>Combien la minification fait-elle gagner ?</h3>
+      <p>Sur une feuille de style typique, la minification seule économise <strong>15 à 30 %</strong> de la taille du fichier. Combinée à la compression gzip côté serveur (que tous les serveurs modernes appliquent automatiquement), l'économie totale atteint souvent <strong>70 à 80 %</strong> par rapport à la source formatée d'origine. Pour une feuille de style de 100 Ko, cela peut signifier n'en servir que 25 Ko sur le réseau.</p>
+      <p>Les plus gros gains viennent de la suppression des commentaires (qui peuvent représenter 20 % d'une feuille de style documentée), de la réduction des espaces blancs (indentation et sauts de ligne), de la suppression des unités sur les zéros (<code>0px</code> → <code>0</code>) et du raccourcissement des valeurs de couleur (<code>#ffffff</code> → <code>#fff</code>).</p>
+
+      <h3>Quand utiliser le découpage CSS</h3>
+      <p>Le découpage de CSS est utile quand : (1) votre feuille de style dépasse ~500 règles et que vous voulez la répartir en modules logiques, (2) vous migrez d’une feuille de style monolithique vers une architecture à base de composants, (3) vous avez besoin de fichiers de media queries distincts pour des stratégies de chargement avancées, ou (4) vous ajoutez le découpage du CSS à une chaîne de build.</p>
+      <p>Séparez par <strong>Requêtes @media</strong> pour extraire les surcharges responsives dans un fichier distinct, chargé uniquement pour les tailles de viewport concernées. Séparez par <strong>préfixe de sélecteur</strong> pour isoler des blocs BEM, des classes utilitaires ou des espaces de noms de composants. Séparez par <strong>taille de fichier</strong> pour obtenir des fragments réguliers adaptés au chargement parallèle HTTP/2.</p>
+
+      <h3>Tri des propriétés dans le formateur</h3>
+      <p>Les propriétés triées suivent un ordre de regroupement logique : positionnement → affichage/modèle de boîte → dimensions → espacement → typographie → effets visuels → divers. Un ordre cohérent accélère la revue de code et rend les diffs git plus propres : deux auteurs qui modifient la même règle ne produiront pas de conflits de fusion à cause d'ordres de propriétés différents.</p>
+
+      <h2 style="margin-top:48px">Foire aux questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>La minification va-t-elle casser mon CSS ?</summary>
+          <div class="faq-body"><p>Une minification CSS bien faite est sémantiquement sans perte — le navigateur produit un rendu identique. La seule exception concerne les sélecteurs basés sur des hacks qui reposent sur des motifs d'espaces précis (très rares en CSS moderne). Cet outil ne fusionne pas les sélecteurs, ne réordonne pas les règles et ne supprime pas les déclarations en double, opérations qui peuvent parfois modifier le rendu.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Faut-il minifier le CSS avant ou après autoprefixer ?</summary>
+          <div class="faq-body"><p>Exécutez d'abord autoprefixer (et les autres plugins PostCSS), puis minifiez le résultat. Minifier avant autoprefixer fonctionne aussi, mais exécuter autoprefixer sur du CSS minifié produit une sortie plus difficile à lire et plus délicate à déboguer en cas de problème. Le pipeline de build standard est : source → PostCSS (autoprefixer, imbrication, etc.) → minificateur.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Que fait exactement « supprimer les préfixes fournisseurs » ?</summary>
+          <div class="faq-body"><p>Elle supprime les propriétés qui commencent par <code>-webkit-</code>, <code>-moz-</code>, <code>-ms-</code> et <code>-o-</code>. C'est sans risque pour les navigateurs modernes (2020+), qui n'ont plus besoin de préfixes pour la plupart des propriétés. N'utilisez cette option que si vous abandonnez volontairement la prise en charge des anciennes versions de navigateurs et que vous l'avez vérifié par rapport à vos cibles de compatibilité des navigateurs.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Comment fonctionne le découpage par préfixe de sélecteur ?</summary>
+          <div class="faq-body"><p>L'outil regroupe les règles selon le premier composant de leur sélecteur. Les règles commençant par <code>.btn</code> vont dans <code>btn.css</code>, celles commençant par <code>.card</code> vont dans <code>card.css</code>, et ainsi de suite. Les sélecteurs d'éléments non qualifiés (<code>body</code>, <code>h1</code>) et les media queries vont dans un fichier <code>base.css</code>.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Puis-je traiter du SCSS ou du Less avec cet outil ?</summary>
+          <div class="faq-body"><p>Le formateur et le minificateur travaillent sur de la syntaxe CSS pure. Les fichiers SCSS/Less fonctionneront pour la plupart s'ils n'utilisent pas de fonctionnalités propres aux préprocesseurs (variables, imbrication, mixins). Pour un traitement SCSS complet, compilation comprise, utilisez le <a href="../scss-converter/scss-converter.html" style="color:var(--accent)">Convertisseur SCSS ↔ CSS</a>.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Cet outil gère-t-il @import ou @charset ?</summary>
+          <div class="faq-body"><p>Oui — les at-rules <code>@import</code>, <code>@charset</code>, <code>@layer</code>, <code>@keyframes</code>, <code>@font-face</code> et <code>@media</code> sont correctement préservées à la minification comme à la mise en forme. Les at-rules imbriquées (comme dans le CSS Nesting moderne et <code>@scope</code>) sont également gérées.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-07-21">juillet 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+        <li><a href="../scss-converter/scss-converter.html"><span aria-hidden="true">↔</span><span>SCSS ↔ CSS</span></a></li>
+        <li><a href="../css-validator/css-validator.html"><span aria-hidden="true">✓</span><span>Validateur CSS</span></a></li>
+        <li><a href="../fluid-typography/fluid-typography.html"><span aria-hidden="true">Aa</span><span>Typographie fluide</span></a></li>
+        <li><a href="../tailwind-converter/tailwind-converter.html"><span aria-hidden="true">⇢</span><span>Tailwind → CSS</span></a></li>
+        <li><a href="css-minifier.html"><span aria-hidden="true">⚡</span><span>Minificateur & formateur</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+        <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CSSTools.io — Outils CSS pour développeurs</span><div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div></div>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},{"@type":"ListItem","position":2,"name":"CSS Minifier, Formatter & Splitter","item":"https://csstools.io/css-minifier"}]}</script>
+
+  <script>
+  // Theme init
+  const rootEl = document.documentElement;
+  if (localStorage.getItem('csstools-theme') === 'light') rootEl.classList.add('light');
+
+  let currentMode = 'minify';
+  let lastOutput = '';
+  let splitFiles = [];
+
+  // ── Utilities ─────────────────────────────────────────────
+  function fmtSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/(1024*1024)).toFixed(2) + ' MB';
+  }
+
+  function enc(s) { return new TextEncoder().encode(s).length; }
+
+  function countRules(css) {
+    return (css.match(/\{[^{}]*\}/g) || []).length;
+  }
+
+  function countSelectors(css) {
+    // Count comma-separated selectors
+    const rules = css.match(/([^{]+)\{[^{}]*\}/g) || [];
+    let total = 0;
+    rules.forEach(r => {
+      const sel = r.split('{')[0].trim();
+      if (!sel.startsWith('@')) total += sel.split(',').length;
+    });
+    return total;
+  }
+
+  function countDeclarations(css) {
+    return (css.match(/[\w-]+\s*:[^{};]+;/g) || []).length;
+  }
+
+  // ── Minifier ──────────────────────────────────────────────
+  function minifyCSS(css) {
+    const rmComments  = document.getElementById('chkComments').checked;
+    const rmVendor    = document.getElementById('chkVendor').checked;
+    const rmZeroUnits = document.getElementById('chkZeroUnits').checked;
+
+    let out = css;
+
+    // Remove comments
+    if (rmComments) {
+      out = out.replace(/\/\*[\s\S]*?\*\//g, '');
+    }
+
+    // Remove vendor prefixes
+    if (rmVendor) {
+      out = out.replace(/\s*-(?:webkit|moz|ms|o)-[\w-]+\s*:[^;]+;/g, '');
+      out = out.replace(/\s*-(?:webkit|moz|ms|o)-[\w-]+\s*\{[\s\S]*?\}/g, '');
+    }
+
+    // Collapse whitespace
+    out = out.replace(/\s+/g, ' ');
+
+    // Remove spaces around key characters
+    out = out.replace(/\s*{\s*/g, '{');
+    out = out.replace(/\s*}\s*/g, '}');
+    out = out.replace(/\s*:\s*/g, ':');
+    out = out.replace(/\s*;\s*/g, ';');
+    out = out.replace(/\s*,\s*/g, ',');
+    out = out.replace(/\s*>\s*/g, '>');
+    out = out.replace(/\s*~\s*/g, '~');
+    out = out.replace(/\s*\+\s*/g, '+');
+
+    // Remove last semicolon before }
+    out = out.replace(/;}/g, '}');
+
+    // Zero units
+    if (rmZeroUnits) {
+      out = out.replace(/:(\s*)0(px|em|rem|%|vh|vw|vmin|vmax|pt|cm|mm|in|ex|ch|pc|fr)/g, ':$10');
+      out = out.replace(/\s0(px|em|rem|%|vh|vw|vmin|vmax|pt|cm|mm|in|ex|ch|pc|fr)/g, ' 0');
+    }
+
+    // Collapse zero shorthand: 0 0 0 0 → 0
+    out = out.replace(/:0 0 0 0([;}])/g, ':0$1');
+    out = out.replace(/:0 0 0([;}])/g, ':0$1');
+    out = out.replace(/:0 0([;}])/g, ':0$1');
+
+    // Shorten colors: #aabbcc → #abc
+    out = out.replace(/#([0-9a-fA-F])\1([0-9a-fA-F])\2([0-9a-fA-F])\3(?![0-9a-fA-F])/g, '#$1$2$3');
+
+    // Remove leading zeros in decimals
+    out = out.replace(/([:(,\s])0\.(\d)/g, '$1.$2');
+
+    // none → 0 for outline and border in some cases
+    // (skipped to be safe — semantic change)
+
+    return out.trim();
+  }
+
+  // ── Formatter ─────────────────────────────────────────────
+  function formatCSS(css) {
+    const indentVal = document.getElementById('selIndent').value;
+    const ind = indentVal === 'tab' ? '\t' : ' '.repeat(parseInt(indentVal));
+    const doSort = document.getElementById('chkSortProps').checked;
+    const doOneLine = document.getElementById('chkOnePerLine').checked;
+
+    // Property sort order (logical grouping)
+    const PROP_ORDER = ['content','position','top','right','bottom','left','inset','z-index','display','visibility','flex','flex-direction','flex-wrap','flex-flow','flex-grow','flex-shrink','flex-basis','align-items','align-self','align-content','justify-content','justify-items','justify-self','place-items','place-content','place-self','grid','grid-template','grid-template-columns','grid-template-rows','grid-template-areas','grid-auto-columns','grid-auto-rows','grid-auto-flow','grid-column','grid-row','grid-area','gap','row-gap','column-gap','float','clear','box-sizing','width','min-width','max-width','height','min-height','max-height','aspect-ratio','overflow','overflow-x','overflow-y','overflow-clip-margin','padding','padding-top','padding-right','padding-bottom','padding-left','padding-block','padding-inline','margin','margin-top','margin-right','margin-bottom','margin-left','margin-block','margin-inline','border','border-width','border-style','border-color','border-top','border-right','border-bottom','border-left','border-radius','border-top-left-radius','border-top-right-radius','border-bottom-right-radius','border-bottom-left-radius','outline','outline-width','outline-style','outline-color','outline-offset','list-style','table-layout','border-collapse','border-spacing','caption-side','empty-cells','font','font-family','font-size','font-weight','font-style','font-variant','font-stretch','line-height','letter-spacing','word-spacing','text-align','text-decoration','text-transform','text-indent','text-overflow','text-shadow','text-wrap','white-space','word-break','word-wrap','overflow-wrap','vertical-align','color','background','background-color','background-image','background-position','background-size','background-repeat','background-attachment','background-clip','background-origin','opacity','box-shadow','filter','backdrop-filter','clip-path','mask','transform','transform-origin','perspective','perspective-origin','will-change','transition','transition-property','transition-duration','transition-timing-function','transition-delay','animation','animation-name','animation-duration','animation-timing-function','animation-delay','animation-iteration-count','animation-direction','animation-fill-mode','animation-play-state','cursor','pointer-events','user-select','resize','appearance','accent-color','caret-color','scroll-behavior','scroll-margin','scroll-padding','scroll-snap-align','scroll-snap-type','touch-action','isolation','mix-blend-mode','object-fit','object-position','counter-reset','counter-increment','quotes','speak','all'];
+
+    function getPropPriority(prop) {
+      const p = prop.trim().toLowerCase().replace(/^-(?:webkit|moz|ms|o)-/, '');
+      const idx = PROP_ORDER.indexOf(p);
+      return idx === -1 ? 999 : idx;
+    }
+
+    function formatBlock(body, depth) {
+      const lines = body.split(';').map(l => l.trim()).filter(Boolean);
+      let props = lines.map(l => {
+        const ci = l.indexOf(':');
+        return ci === -1 ? { raw: l, prop: l, val: '' } : { raw: l, prop: l.slice(0, ci).trim(), val: l.slice(ci+1).trim() };
+      });
+      if (doSort) {
+        props.sort((a, b) => getPropPriority(a.prop) - getPropPriority(b.prop));
+      }
+      return props.map(p => ind.repeat(depth) + (p.val ? `${p.prop}: ${p.val}` : p.raw) + ';').join('\n');
+    }
+
+    // Tokenise: handle at-rules, rules, and nested structures
+    function fmt(css, depth) {
+      const out = [];
+      let i = 0;
+      const n = css.length;
+
+      function skipWs() { while (i < n && /\s/.test(css[i])) i++; }
+      function readUntil(ch) {
+        let s = ''; let d = 0;
+        while (i < n) {
+          if (css[i] === '{') d++;
+          if (css[i] === '}' && d === 0) { i++; break; }
+          if (css[i] === ch && d === 0) break;
+          if (css[i] === '}') d--;
+          s += css[i++];
+        }
+        return s;
+      }
+
+      while (i < n) {
+        skipWs();
+        if (i >= n) break;
+
+        // Comment
+        if (css[i] === '/' && css[i+1] === '*') {
+          const end = css.indexOf('*/', i+2);
+          if (end === -1) { i = n; break; }
+          const comment = css.slice(i, end+2);
+          out.push(ind.repeat(depth) + comment);
+          i = end + 2;
+          continue;
+        }
+
+        // Collect selector / at-rule up to { or ;
+        let raw = '';
+        let braceD = 0;
+        const start = i;
+        while (i < n) {
+          if (css[i] === '{') { braceD++; if (braceD === 1) { i++; break; } }
+          if (css[i] === ';' && braceD === 0) { i++; raw = css.slice(start, i-1).trim(); break; }
+          raw += css[i++];
+        }
+        if (braceD === 0) {
+          // standalone rule like @charset, @import
+          if (raw) out.push(ind.repeat(depth) + raw.trim() + ';');
+          continue;
+        }
+
+        const sel = raw.trim();
+        // Collect body up to matching }
+        let body = '';
+        let bd = 1;
+        while (i < n && bd > 0) {
+          if (css[i] === '{') bd++;
+          if (css[i] === '}') { bd--; if (bd === 0) { i++; break; } }
+          body += css[i++];
+        }
+
+        const isAtRule = sel.startsWith('@');
+        const hasNested = /\{/.test(body);
+
+        if (isAtRule && hasNested) {
+          // Nested at-rule like @media, @keyframes, @supports
+          out.push(ind.repeat(depth) + sel + ' {');
+          // For @keyframes, format stops directly
+          if (/^@keyframes|^@-/.test(sel)) {
+            const stops = [];
+            const stopRe = /([^{]+)\{([^}]*)\}/g;
+            let sm;
+            while ((sm = stopRe.exec(body)) !== null) {
+              stops.push(ind.repeat(depth+1) + sm[1].trim() + ' {');
+              const props2 = formatBlock(sm[2], depth+2);
+              if (props2) stops.push(props2);
+              stops.push(ind.repeat(depth+1) + '}');
+            }
+            out.push(...stops);
+          } else {
+            out.push(fmt(body, depth+1));
+          }
+          out.push(ind.repeat(depth) + '}');
+        } else {
+          // Regular rule
+          const props = formatBlock(body, depth+1);
+          if (doOneLine) {
+            out.push(ind.repeat(depth) + sel + ' {');
+            if (props) out.push(props);
+            out.push(ind.repeat(depth) + '}');
+          } else {
+            out.push(ind.repeat(depth) + sel + ' { ' + body.trim().replace(/\s*;\s*/g, '; ').trim() + ' }');
+          }
+        }
+        out.push('');
+      }
+      return out.join('\n');
+    }
+
+    // Normalise first: remove excess whitespace while preserving structure
+    const normalised = css
+      .replace(/\/\*[\s\S]*?\*\//g, m => m) // preserve comments
+      .replace(/\s+/g, ' ')
+      .replace(/\s*{\s*/g, ' { ')
+      .replace(/\s*}\s*/g, ' } ')
+      .replace(/\s*;\s*/g, '; ')
+      .trim();
+
+    return fmt(normalised, 0).replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  // ── Splitter ──────────────────────────────────────────────
+  function splitCSS(css) {
+    const by = document.getElementById('selSplitBy').value;
+    const files = [];
+
+    if (by === 'media') {
+      // Extract @media blocks
+      const mediaRe = /(@media[^{]+)\{([\s\S]*?(?:\{[^}]*\}[\s\S]*?)*)\}/g;
+      const base = [];
+      let m;
+      const seen = new Set();
+      const withMedia = [];
+      let remaining = css;
+
+      const mediaMatches = [];
+      while ((m = mediaRe.exec(css)) !== null) mediaMatches.push(m);
+
+      // Remove media blocks from base
+      let baseCss = css;
+      mediaMatches.forEach(match => {
+        baseCss = baseCss.replace(match[0], '');
+      });
+      baseCss = baseCss.replace(/\n{3,}/g, '\n\n').trim();
+      if (baseCss) files.push({ name: 'base.css', content: formatCSS(baseCss) });
+
+      const mediaMap = {};
+      mediaMatches.forEach(match => {
+        const query = match[1].trim().replace(/\s+/g, ' ');
+        const safeName = query.replace(/@media\s+/,'').replace(/[^a-z0-9]/gi,'-').replace(/-+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+        if (!mediaMap[safeName]) mediaMap[safeName] = { query, content: '' };
+        mediaMap[safeName].content += '\n' + match[0];
+      });
+
+      Object.entries(mediaMap).forEach(([name, {content}]) => {
+        files.push({ name: `media-${name}.css`, content: content.trim() });
+      });
+
+    } else if (by === 'selector') {
+      const ruleRe = /([^{]+)\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g;
+      const groups = {};
+      let m;
+      while ((m = ruleRe.exec(css)) !== null) {
+        const sel = m[0];
+        const key = extractPrefix(m[1].trim());
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(m[0]);
+      }
+      Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([key, rules]) => {
+        files.push({ name: key + '.css', content: rules.join('\n\n') });
+      });
+
+    } else { // size
+      const chunkKB = 50; // 50 KB chunks
+      const bytes = enc(css);
+      const chunks = Math.ceil(bytes / (chunkKB * 1024));
+      const perChunk = Math.ceil(css.length / chunks);
+      // Split at rule boundaries
+      const rules = [];
+      const ruleRe2 = /[^{}]+\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\s*@[^{;]+[{;][^}]*\}/g;
+      let m2;
+      while ((m2 = ruleRe2.exec(css)) !== null) rules.push(m2[0]);
+      let chunk = '', chunkIdx = 1;
+      rules.forEach(rule => {
+        if (enc(chunk + rule) > chunkKB * 1024 && chunk) {
+          files.push({ name: `chunk-${chunkIdx}.css`, content: chunk.trim() });
+          chunk = rule;
+          chunkIdx++;
+        } else {
+          chunk += '\n' + rule;
+        }
+      });
+      if (chunk.trim()) files.push({ name: `chunk-${chunkIdx}.css`, content: chunk.trim() });
+    }
+
+    return files;
+  }
+
+  function extractPrefix(sel) {
+    const s = sel.trim().replace(/\s+/g, ' ');
+    if (s.startsWith('@')) return 'at-rules';
+    if (s.startsWith(':root') || s.startsWith('*')) return 'base';
+    if (s.startsWith('.')) {
+      const m = s.match(/^\.([a-zA-Z][a-zA-Z0-9-]*)/);
+      if (m) return m[1].split('__')[0].split('--')[0];
+      return 'classes';
+    }
+    if (s.match(/^[a-zA-Z]/)) {
+      const tag = s.match(/^([a-zA-Z][a-zA-Z0-9-]*)/);
+      return tag ? tag[1] : 'elements';
+    }
+    if (s.startsWith('#')) return 'ids';
+    return 'base';
+  }
+
+  // ── UI ────────────────────────────────────────────────────
+  function setMode(mode) {
+    currentMode = mode;
+    ['minify','format','split'].forEach(m => {
+      document.getElementById('btn'+m.charAt(0).toUpperCase()+m.slice(1)).classList.toggle('active', m===mode);
+    });
+    document.getElementById('minifyOpts').style.display = mode==='minify' ? 'flex' : 'none';
+    document.getElementById('formatOpts').style.display = mode==='format' ? 'flex' : 'none';
+    document.getElementById('splitOpts').style.display  = mode==='split'  ? 'flex' : 'none';
+    const labels = {minify:'Minifié', format:'Formaté', split:'Aperçu'};
+    document.getElementById('outputLabel').textContent = labels[mode];
+    const btnLabels = {minify:'⚡ Minifier le CSS', format:'✦ Formater le CSS', split:'✂ Diviser le CSS'};
+    document.getElementById('processBtn').textContent = btnLabels[mode];
+    document.getElementById('splitSection').style.display = 'none';
+  }
+
+  function toggleOpt(input, labelId) {
+    document.getElementById(labelId).classList.toggle('checked', input.checked);
+  }
+
+  function process() {
+    const input = document.getElementById('inputCode').value.trim();
+    const sb = document.getElementById('statusBar');
+    const out = document.getElementById('outputCode');
+    if (!input) { sb.className='status-bar error'; sb.textContent='⚠ Rien à traiter — collez d’abord du CSS.'; return; }
+
+    sb.className = 'status-bar'; out.innerHTML = '<span class="output-placeholder">Traitement…</span>';
+    document.getElementById('statsPanel').style.display = 'none';
+    document.getElementById('splitSection').style.display = 'none';
+
+    try {
+      let result = '';
+      if (currentMode === 'minify') {
+        result = minifyCSS(input);
+        lastOutput = result;
+        out.textContent = result;
+        const origSz = enc(input);
+        const newSz  = enc(result);
+        const saving = Math.round((1 - newSz/origSz)*100);
+        sb.className = 'status-bar success';
+        sb.textContent = `✓ Minified — ${fmtSize(origSz)} → ${fmtSize(newSz)} (${saving}% smaller)`;
+        document.getElementById('statOutputLines').textContent = result.split('\n').length;
+        document.getElementById('statOutputSize').textContent  = fmtSize(newSz);
+        if (saving > 0) {
+          document.getElementById('statSavingsWrap').style.display = '';
+          document.getElementById('statSavingsBadge').textContent = `↓ ${saving}% saved`;
+        }
+        // stats panel
+        document.getElementById('statsPanel').style.display = '';
+        document.getElementById('scOrigSize').textContent = fmtSize(origSz);
+        document.getElementById('scNewSize').textContent  = fmtSize(newSz);
+        document.getElementById('scSaving').textContent   = saving + '%';
+        document.getElementById('scRules').textContent    = countRules(result);
+        document.getElementById('scSelectors').textContent= countSelectors(result);
+        document.getElementById('scDecls').textContent    = countDeclarations(result);
+
+      } else if (currentMode === 'format') {
+        result = formatCSS(input);
+        lastOutput = result;
+        out.textContent = result;
+        sb.className = 'status-bar success';
+        sb.textContent = '✓ Formatage réussi';
+        document.getElementById('statOutputLines').textContent = result.split('\n').length;
+        document.getElementById('statOutputSize').textContent  = fmtSize(enc(result));
+        document.getElementById('statSavingsWrap').style.display = 'none';
+
+      } else { // split
+        splitFiles = splitCSS(input);
+        if (!splitFiles.length) { sb.className='status-bar error'; sb.textContent='⚠ Impossible de diviser — vérifiez la syntaxe de votre CSS.'; return; }
+        result = splitFiles.map(f => `/* === ${f.name} === */\n${f.content}`).join('\n\n');
+        lastOutput = splitFiles[0]?.content || '';
+        out.textContent = result;
+        sb.className = 'status-bar success';
+        sb.textContent = `✓ Découpé en ${splitFiles.length} fichier${splitFiles.length!==1?'s':''}`;
+        document.getElementById('statOutputLines').textContent = result.split('\n').length;
+        document.getElementById('statOutputSize').textContent  = fmtSize(enc(result));
+        document.getElementById('statSavingsWrap').style.display = 'none';
+
+        // Render split file cards
+        const cont = document.getElementById('splitFiles');
+        cont.innerHTML = '';
+        splitFiles.forEach((f, i) => {
+          const div = document.createElement('div');
+          div.className = 'split-file';
+          const sz = fmtSize(enc(f.content));
+          const lines = f.content.split('\n').length;
+          div.innerHTML = `<div class="split-file-header"><span class="split-file-name">${f.name}</span><span class="split-file-meta">${sz} · ${lines} lignes</span><div class="split-file-actions"><button class="pane-btn" onclick="copySplit(${i})">Copier</button><button class="pane-btn accent" onclick="downloadSplit(${i})">Télécharger</button></div></div><div class="split-file-body">${escHtml(f.content.slice(0,800))}${f.content.length>800?'\n…':''}  </div>`;
+          cont.appendChild(div);
+        });
+        document.getElementById('splitSection').style.display = '';
+      }
+    } catch(e) {
+      out.innerHTML = '<span class="output-placeholder">Échec du traitement.</span>';
+      sb.className = 'status-bar error';
+      sb.textContent = '✗ ' + (e.message || 'Erreur');
+    }
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function updateInputStats() {
+    const val = document.getElementById('inputCode').value;
+    document.getElementById('statInputLines').textContent = val.split('\n').length;
+    document.getElementById('statInputSize').textContent  = fmtSize(enc(val));
+    document.getElementById('statInputRules').textContent = countRules(val);
+  }
+
+  function loadExample() {
+    document.getElementById('inputCode').value = `/* Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #0a0a0f;
+  color: #f0f0ff;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  background: rgba(10, 10, 15, 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #2a2a3d;
+}
+
+.header .logo {
+  font-size: 1.2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #7c6fff, #ff6fb0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+
+/* Card Component */
+.card {
+  background: #13131a;
+  border: 1px solid #2a2a3d;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  border-color: #7c6fff;
+  transform: translateY(-4px);
+  box-shadow: 0px 16px 48px rgba(124, 111, 255, 0.14);
+}
+
+.card__body {
+  padding: 22px 24px;
+}
+
+.card__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #f0f0ff;
+}
+
+.card__text {
+  font-size: 0.82rem;
+  color: #7070a0;
+  line-height: 1.65;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 13px 30px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #7c6fff, #ff6fb0);
+  color: #ffffff;
+  box-shadow: 0px 4px 20px rgba(124, 111, 255, 0.25);
+}
+
+.btn--primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.btn--secondary {
+  background: #1c1c28;
+  color: #f0f0ff;
+  border: 1px solid #2a2a3d;
+}
+
+.btn--secondary:hover {
+  border-color: #7c6fff;
+  color: #7c6fff;
+}
+
+/* Media queries */
+@media (max-width: 768px) {
+  .header {
+    padding: 14px 16px;
+  }
+  
+  .card__body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}`;
+    updateInputStats();
+  }
+
+  function clearInput() { document.getElementById('inputCode').value = ''; updateInputStats(); }
+  function clearAll() {
+    clearInput();
+    document.getElementById('outputCode').innerHTML = '<span class="output-placeholder">Le CSS traité s’affichera ici…</span>';
+    document.getElementById('statusBar').textContent = '';
+    document.getElementById('statsPanel').style.display = 'none';
+    document.getElementById('splitSection').style.display = 'none';
+    document.getElementById('statOutputLines').textContent = '—';
+    document.getElementById('statOutputSize').textContent  = '—';
+    document.getElementById('statSavingsWrap').style.display = 'none';
+    lastOutput = '';
+  }
+
+  function copyInput() { navigator.clipboard.writeText(document.getElementById('inputCode').value); }
+  function copyOutput() {
+    const txt = document.getElementById('outputCode').textContent;
+    if (!txt || txt.includes('Le CSS traité')) return;
+    navigator.clipboard.writeText(txt).then(() => {
+      const b = document.getElementById('copyOutputBtn');
+      b.textContent = '✓ Copié !';
+      setTimeout(() => b.textContent = 'Copier le CSS', 1400);
+    });
+  }
+  function downloadOutput() {
+    const txt = document.getElementById('outputCode').textContent;
+    if (!txt || txt.includes('Le CSS traité')) return;
+    const names = {minify:'styles.min.css', format:'styles.formatted.css', split:'styles-split-preview.css'};
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt],{type:'text/css'}));
+    a.download = names[currentMode] || 'styles.css';
+    a.click();
+  }
+
+  function copySplit(i) {
+    if (!splitFiles[i]) return;
+    navigator.clipboard.writeText(splitFiles[i].content);
+  }
+  function downloadSplit(i) {
+    if (!splitFiles[i]) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([splitFiles[i].content],{type:'text/css'}));
+    a.download = splitFiles[i].name;
+    a.click();
+  }
+  function downloadAllSplits() {
+    splitFiles.forEach((f, i) => { setTimeout(() => downloadSplit(i), i*100); });
+  }
+
+  function loadFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => { document.getElementById('inputCode').value = ev.target.result; updateInputStats(); };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  document.getElementById('inputCode').addEventListener('input', updateInputStats);
+  document.getElementById('inputCode').addEventListener('keydown', e => {
+    if ((e.ctrlKey||e.metaKey) && e.key==='Enter') { e.preventDefault(); process(); }
+  });
+  </script>
+
+  <script>
+  // ── Sidebar ──────────────────────────────────────────────────────────
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+    function applyTheme(t) { if (t === 'light') root.classList.add('light'); else root.classList.remove('light'); }
+    applyTheme(localStorage.getItem('csstools-theme'));
+    function onTheme() { var isLight = root.classList.toggle('light'); localStorage.setItem('csstools-theme', isLight ? 'light' : 'dark'); localStorage.setItem('theme', isLight ? 'light' : 'dark'); }
+    var tt = document.getElementById('themeToggle');
+    var ttm = document.getElementById('themeToggleMobile');
+    if (tt) tt.addEventListener('click', onTheme);
+    if (ttm) ttm.addEventListener('click', onTheme);
+    var isOpen = false;
+    function setSidebar(open) { isOpen = open; if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); } if (overlay) overlay.style.display = open ? 'block' : 'none'; body.classList.toggle('sb-open', open); }
+    window.sbToggle = function() { setSidebar(!isOpen); };
+    window.sbOpen   = function() { setSidebar(true); };
+    window.sbClose  = function() { setSidebar(false); };
+    if (overlay) overlay.addEventListener('click', sbClose);
+    var path = window.location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) { var dp = a.getAttribute('data-path').replace(/\/+$/, ''); if (path === dp || (dp !== '/' && path.startsWith(dp))) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); } });
+    if (sidebar) sidebar.addEventListener('click', function(e) { if (e.target.closest('.sb-link')) setSidebar(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) sbClose(); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

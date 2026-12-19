@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de dégradé CSS — Linéaire, radial et conique</title>
+    <meta name="description" content="Générez visuellement des dégradés CSS linéaires, radiaux et coniques. Ajoutez plusieurs points de couleur, réglez l’angle et la position : copiez instantanément le code du dégradé en background-image.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="gradient.html">
+  <link rel="alternate" hreflang="x-default" href="gradient.html">
+  <link rel="alternate" hreflang="en" href="gradient.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/gradient">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/gradient">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/gradient">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Générateur de dégradé CSS — Linéaire, radial et conique">
+    <meta property="og:description" content="Générez visuellement des dégradés CSS linéaires, radiaux et coniques. Ajoutez plusieurs points de couleur, réglez l’angle et la position : copiez instantanément le code du dégradé.">
+    <meta property="og:image" content="https://csstools.io/metaImageGradient.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csstools.io/gradient">
+    <meta property="og:site_name" content="CSSTools.io">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Générateur de dégradé CSS — Linéaire, radial et conique">
+    <meta name="twitter:description" content="Générez visuellement des dégradés CSS linéaires, radiaux et coniques. Ajoutez plusieurs points de couleur, réglez l’angle et la position : copiez instantanément le code du dégradé.">
+    <meta name="twitter:image" content="https://csstools.io/metaImageGradient.png">
+
+    <!-- Keywords (optional, low SEO value but kept as requested) -->
+    <meta name="keywords" content="css gradient generator, linear gradient css, css gradient tool, gradient maker online">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Performance -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link href="fonts.css" rel="stylesheet">
+
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CSSTools.io",
+      "url": "https://csstools.io/",
+      "description": "Online CSS tools for developers and designers."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CSS Gradient Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "CSS gradient generator. Create linear, radial and conic gradients visually and copy the CSS code instantly.",
+      "url": "https://csstools.io/gradient"
+    }
+    </script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #0a0a0f;
+        --surface: #13131a;
+        --surface2: #1c1c28;
+        --border: #2a2a3d;
+        --text: #f0f0ff;
+        --muted: #7070a0;
+        --accent: #7c6fff;
+        --accent2: #ff6fb0;
+        --font: "Syne", sans-serif;
+        --mono: "DM Mono", monospace;
+      }
+      
+    /* Light Theme */
+    :root.light {
+      --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2;
+      --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a;
+      --accent: #6c5ce7; --accent2: #e84393;
+    }
+    :root.light header { background: rgba(255,255,255,0.88); }
+
+    /* Theme Toggle */
+    .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; flex-shrink: 0; margin-left: 8px; }
+    .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root.light .theme-toggle .icon-sun { display: block; }
+    :root.light .theme-toggle .icon-moon { display: none; }
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Skip Link */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--accent);
+        color: #fff;
+        padding: 8px 16px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.8rem;
+        z-index: 1000;
+        border-radius: 0 0 8px 0;
+        transition: top 0.2s;
+      }
+      .skip-link:focus { top: 0; }
+
+      /* Visually Hidden */
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      header {
+        padding: 18px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        background: rgba(10, 10, 15, 0.85);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .logo {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-decoration: none;
+      }
+      .logo span {
+        font-weight: 400;
+        -webkit-text-fill-color: #7070a0;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+      }
+      .nav-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        transition: all 0.18s;
+        letter-spacing: 0.04em;
+        font-family: var(--font);
+      }
+      .nav-link:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+      .nav-link.active {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border-color: transparent;
+        color: #fff;
+      }
+      .badge {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        text-transform: uppercase;
+      }
+
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        overflow-y: auto;
+      }
+      .section-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+
+      .type-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 6px;
+      }
+      .type-tab {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-family: var(--font);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 8px 4px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.18s;
+        text-align: center;
+      }
+      .type-tab:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .type-tab.active {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border-color: transparent;
+        color: #fff;
+      }
+
+      .color-stops {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .color-stop {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        transition: border-color 0.15s;
+      }
+      .color-stop:hover {
+        border-color: var(--accent);
+      }
+      .color-swatch {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .color-swatch input[type="color"] {
+        position: absolute;
+        inset: -4px;
+        width: calc(100% + 8px);
+        height: calc(100% + 8px);
+        cursor: pointer;
+        border: none;
+        padding: 0;
+        background: none;
+        opacity: 0;
+      }
+      .swatch-fill {
+        position: absolute;
+        inset: 0;
+        border-radius: 6px;
+        pointer-events: none;
+      }
+      .stop-hex {
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        color: var(--text);
+        background: transparent;
+        border: none;
+        outline: none;
+        width: 80px;
+        letter-spacing: 0.05em;
+      }
+      .stop-pos {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-left: auto;
+      }
+      .stop-pos input {
+        width: 42px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        padding: 3px 6px;
+        text-align: center;
+        outline: none;
+      }
+      .remove-stop {
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        padding: 2px 4px;
+        border-radius: 4px;
+        transition: color 0.15s;
+        flex-shrink: 0;
+      }
+      .remove-stop:hover {
+        color: var(--accent2);
+      }
+      .add-stop-btn {
+        background: var(--surface2);
+        border: 1px dashed var(--border);
+        color: var(--muted);
+        font-family: var(--font);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 9px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.18s;
+        text-align: center;
+        letter-spacing: 0.04em;
+      }
+      .add-stop-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .control-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .control-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .control-name {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+        min-width: 56px;
+      }
+      .control-val {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--accent);
+        min-width: 36px;
+        text-align: right;
+      }
+
+      input[type="range"] {
+        flex: 1;
+        -webkit-appearance: none;
+        height: 4px;
+        border-radius: 4px;
+        background: var(--border);
+        outline: none;
+        cursor: pointer;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border: 2px solid #fff;
+        box-shadow: 0 2px 8px rgba(124, 111, 255, 0.4);
+        cursor: pointer;
+        transition: transform 0.1s;
+      }
+      input[type="range"]::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+      }
+
+      .presets-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+      }
+      .preset {
+        height: 44px;
+        border-radius: 8px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.18s;
+      }
+      .preset:hover {
+        transform: scale(1.05);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .preset.active {
+        border-color: #fff;
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+
+      .preview-panel {
+        display: flex;
+        flex-direction: column;
+      }
+      .preview-box {
+        flex: 1;
+        position: relative;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s ease;
+      }
+      .preview-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.25);
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+      }
+      .preview-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        padding: 28px 36px;
+        text-align: center;
+        max-width: 280px;
+      }
+      .preview-card h2 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+        color: #fff;
+      }
+      .preview-card p {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.5;
+      }
+
+      .code-section {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 20px 24px;
+      }
+      .code-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .code-tabs {
+        display: flex;
+        gap: 4px;
+      }
+      .code-tab {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-family: var(--font);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 5px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.15s;
+        text-transform: uppercase;
+      }
+      .code-tab.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .copy-btn {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: #fff;
+        font-family: var(--font);
+        font-size: 0.75rem;
+        font-weight: 700;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.18s;
+        letter-spacing: 0.04em;
+      }
+      .copy-btn:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+      }
+      .copy-btn.copied {
+        background: #22c55e;
+      }
+      .code-block {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: #a8b8ff;
+        line-height: 1.7;
+        overflow-x: auto;
+        white-space: pre;
+        letter-spacing: 0.02em;
+      }
+
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+      /* INFO + FOOTER */
+      .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 32px; }
+      .info-inner { max-width: 1100px; margin: 0 auto; }
+      .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+      .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+      .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; color: var(--text); }
+      .info-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+      .info-table th { text-align: left; padding: 8px 12px; background: var(--surface2); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .info-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); font-family: var(--mono); }
+      footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; }
+      .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+      .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+      .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+      .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+      .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+      .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+      .footer-links a:hover { opacity: 1; }
+      .tool-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+      .icon-gradient { background: linear-gradient(135deg, #7c6fff, #ff6fb0); }
+      .icon-shadow { background: linear-gradient(135deg, #1c1c28, #3a3a5c); border: 1px solid #3a3a5c; }
+      .icon-glass { background: linear-gradient(135deg, rgba(124,111,255,0.25), rgba(255,111,176,0.25)); border: 1px solid rgba(255,255,255,0.15); }
+      .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+      .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+      .footer-legal { display: flex; gap: 16px; }
+      .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+      .footer-legal a:hover { color: var(--text); }
+    
+    .last-updated-badge { text-align: center; padding: 8px; font-size: 0.68rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; transition: transform 0.2s; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 0 18px 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  
+    /* === Tool Page Mobile === */
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; min-height: auto; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px; max-height: none; overflow-y: visible; }
+      .preview-panel { min-height: 50vh; }
+      .preview-box { min-height: 250px; }
+      .code-section { padding: 16px; }
+      .code-block { font-size: 0.72rem; padding: 14px; }
+    }
+    @media (max-width: 768px) {
+      header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+      .logo { font-size: 1.05rem; }
+      nav { gap: 4px; flex-wrap: wrap; width: 100%; order: 3; }
+      .nav-link { font-size: 0.62rem; padding: 5px 9px; border-radius: 6px; }
+      .badge { display: none; }
+      .lang-select { font-size: 0.62rem; padding: 5px 6px; }
+      .theme-toggle { width: 32px; height: 32px; font-size: 0.9rem; }
+      .sidebar { padding: 16px; gap: 18px; }
+      .type-tabs { gap: 4px; }
+      .type-tab { font-size: 0.68rem; padding: 7px 4px; }
+      .presets-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .preset { height: 38px; }
+      .preview-box { min-height: 220px; padding: 16px; }
+      .preview-card { padding: 20px 24px; max-width: 240px; }
+      .preview-card h2 { font-size: 1.1rem; }
+      .preview-card p { font-size: 0.75rem; }
+      .code-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .code-tabs { flex-wrap: wrap; }
+      .copy-btn { width: 100%; text-align: center; justify-content: center; }
+      .info-section { padding: 36px 16px; }
+      .info-inner h2 { font-size: 1.15rem; }
+      .info-inner p { font-size: 0.82rem; }
+      .info-table { font-size: 0.7rem; display: block; overflow-x: auto; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .last-updated-badge { font-size: 0.62rem; }
+    }
+    @media (max-width: 480px) {
+      nav { gap: 3px; }
+      .nav-link { font-size: 0.58rem; padding: 4px 7px; }
+      .preview-box { min-height: 180px; }
+      .color-stop { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+      .stop-hex { width: 70px; font-size: 0.72rem; }
+    }
+
+  
+    /* Hamburger nav (responsive) */
+    .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+    .nav-hamburger:hover { border-color: var(--accent); }
+    .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    @media (max-width: 860px) {
+      header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; }
+      .nav-hamburger { display: flex; }
+      nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+      nav.mobile-open { max-height: 80vh; overflow-y: auto; }
+      nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+      nav .nav-link:last-of-type { border-bottom: none !important; }
+      nav .nav-link.active, nav .nav-link[aria-current=page] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; }
+      .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; }
+    }
+
+  
+  /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+</style>
+  
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the CSS Gradient Generator",
+  "description": "Step-by-step guide to generating CSS with the CSS Gradient Generator on CSSTools.io",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Choose gradient type",
+      "text": "Select Linear, Radial, or Conic gradient type depending on the effect you want to achieve."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Pick your colors",
+      "text": "Add color stops by clicking the gradient bar. Adjust each color's hue, saturation and position to create your desired gradient."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Set direction or angle",
+      "text": "For linear gradients drag the angle dial or type an exact degree. For radial gradients set the shape and position."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Copy the CSS",
+      "text": "Click Copy Code to get the complete background: linear-gradient() CSS ready to paste into your project."
+    }
+  ]
+}
+  </script>
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+  <body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="gradient.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/gradient" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/gradient" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/gradient" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    
+
+    <main id="main-content">
+      <aside class="sidebar" aria-label="Contrôles du dégradé">
+        <div>
+          <h1 class="section-label" style="font-size: 0.8rem; color: var(--text); margin-top: 0;">Générateur de dégradé CSS</h1>
+          <div class="type-tabs" role="tablist">
+            <button class="type-tab active" onclick="setType('linear')" role="tab" aria-selected="true">Linear</button>
+            <button class="type-tab" onclick="setType('radial')" role="tab" aria-selected="false">Radial</button>
+            <button class="type-tab" onclick="setType('conic')" role="tab" aria-selected="false">Conic</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Points de couleur</div>
+          <div class="color-stops" id="colorStops"></div>
+          <button class="add-stop-btn" onclick="addStop()" style="margin-top: 10px">+ Ajouter un point de couleur</button>
+        </div>
+        <div id="angleControl">
+          <div class="section-label">Direction</div>
+          <div class="control-group">
+            <div class="control-row">
+              <span class="control-name">Angle</span>
+              <input type="range" min="0" max="360" value="135" id="angleSlider" oninput="updateAngle(this.value)">
+              <span class="control-val" id="angleVal">135°</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Préréglages</div>
+          <div class="presets-grid" id="presetsGrid"></div>
+        </div>
+      </aside>
+
+      <div class="preview-panel">
+        <div class="preview-box" id="previewBox">
+          <div class="preview-card">
+            <h2>Votre dégradé</h2>
+            <p>Ajustez les contrôles pour créer votre dégradé parfait.</p>
+          </div>
+          <div class="preview-label">Aperçu en direct</div>
+        </div>
+        <div class="code-section">
+          <div class="code-header">
+            <div class="code-tabs">
+              <button class="code-tab active" onclick="setCodeTab('css')">CSS</button>
+              <button class="code-tab" onclick="setCodeTab('tailwind')">Tailwind</button>
+              <button class="code-tab" onclick="setCodeTab('scss')">SCSS</button>
+            </div>
+            <span style="display:inline-flex;gap:8px;align-items:center;"><button class="copy-btn" id="copyBtn" onclick="copyCode()">Copier le code</button> <a href="../html-viewer/html-viewer.html" class="copy-btn" id="viewerBtn" onclick="return openInViewer(event)" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);text-decoration:none;display:inline-flex;align-items:center;" title="Ouvrir ce CSS dans une page de test en direct">&#9654; Tester dans le visualiseur HTML</a></span>
+          </div>
+          <div class="code-block" id="codeBlock"></div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      let gradientType = "linear", angle = 135, codeTab = "css";
+      let stops = [
+        { color: "#7c6fff", pos: 0 },
+        { color: "#ff6fb0", pos: 100 },
+      ];
+      const presets = [
+        [{ color: "#7c6fff", pos: 0 }, { color: "#ff6fb0", pos: 100 }],
+        [{ color: "#0ff0fc", pos: 0 }, { color: "#0070f3", pos: 100 }],
+        [{ color: "#f9d423", pos: 0 }, { color: "#ff4e50", pos: 100 }],
+        [{ color: "#a8edea", pos: 0 }, { color: "#fed6e3", pos: 100 }],
+        [{ color: "#12c2e9", pos: 0 }, { color: "#c471ed", pos: 50 }, { color: "#f64f59", pos: 100 }],
+        [{ color: "#43e97b", pos: 0 }, { color: "#38f9d7", pos: 100 }],
+        [{ color: "#fa709a", pos: 0 }, { color: "#fee140", pos: 100 }],
+        [{ color: "#30cfd0", pos: 0 }, { color: "#667eea", pos: 100 }],
+        [{ color: "#fddb92", pos: 0 }, { color: "#d1fdff", pos: 100 }],
+      ];
+      function buildGradientString() {
+        const sorted = [...stops].sort((a, b) => a.pos - b.pos);
+        const colorStr = sorted.map((s) => `${s.color} ${s.pos}%`).join(", ");
+        if (gradientType === "linear") return `linear-gradient(${angle}deg, ${colorStr})`;
+        if (gradientType === "radial") return `radial-gradient(circle, ${colorStr})`;
+        if (gradientType === "conic") return `conic-gradient(from ${angle}deg, ${colorStr})`;
+      }
+      function updatePreview() {
+        document.getElementById("previewBox").style.background = buildGradientString();
+        updateCode();
+      }
+      function updateCode() {
+        const g = buildGradientString();
+        let code = "";
+        if (codeTab === "css") code = `.element {\n  background: ${g};\n}`;
+        else if (codeTab === "tailwind") {
+          const sorted = [...stops].sort((a, b) => a.pos - b.pos);
+          const dirMap = {0:'bg-gradient-to-t',45:'bg-gradient-to-tr',90:'bg-gradient-to-r',135:'bg-gradient-to-br',180:'bg-gradient-to-b',225:'bg-gradient-to-bl',270:'bg-gradient-to-l',315:'bg-gradient-to-tl'};
+          if (gradientType === 'linear' && sorted.length === 2 && dirMap[angle]) {
+            code = `<div class="${dirMap[angle]} from-[${sorted[0].color}] to-[${sorted[1].color}]"></div>`;
+          } else if (gradientType === 'linear' && sorted.length === 3 && dirMap[angle]) {
+            code = `<div class="${dirMap[angle]} from-[${sorted[0].color}] via-[${sorted[1].color}] to-[${sorted[2].color}]"></div>`;
+          } else {
+            code = `<!-- Tailwind classes (simple gradients) -->\n<div class="bg-gradient-to-r from-[${sorted[0].color}] to-[${sorted[sorted.length-1].color}]"></div>\n\n/* For this exact gradient, use arbitrary value or tailwind.config.js: */\n// tailwind.config.js\nmodule.exports = {\n  theme: {\n    extend: {\n      backgroundImage: {\n        'custom-gradient': '${g}',\n      }\n    }\n  }\n}\n// Then use: <div class="bg-custom-gradient"></div>`;
+          }
+        }
+        else if (codeTab === "scss") code = `$gradient: ${g};\n\n.element {\n  background: $gradient;\n}`;
+        document.getElementById("codeBlock").textContent = code;
+      }
+      function renderStops() {
+        const container = document.getElementById("colorStops");
+        container.innerHTML = "";
+        stops.forEach((stop, i) => {
+          const row = document.createElement("div");
+          row.className = "color-stop";
+          row.innerHTML = `
+            <div class="color-swatch"><div class="swatch-fill" id="fill${i}" style="background:${stop.color}"></div><input type="color" value="${stop.color}" oninput="updateStopColor(${i}, this.value)"></div>
+            <input class="stop-hex" type="text" value="${stop.color}" maxlength="7" oninput="updateStopHex(${i}, this.value)">
+            <div class="stop-pos"><input type="number" min="0" max="100" value="${stop.pos}" oninput="updateStopPos(${i}, this.value)">%</div>
+            ${stops.length > 2 ? `<button class="remove-stop" onclick="removeStop(${i})">✕</button>` : ""}
+          `;
+          container.appendChild(row);
+        });
+      }
+      function renderPresets() {
+        const grid = document.getElementById("presetsGrid");
+        grid.innerHTML = "";
+        presets.forEach((preset, i) => {
+          const sorted = [...preset].sort((a, b) => a.pos - b.pos);
+          const g = `linear-gradient(135deg, ${sorted.map((s) => `${s.color} ${s.pos}%`).join(", ")})`;
+          const el = document.createElement("div");
+          el.className = "preset";
+          el.style.background = g;
+          el.title = `Preset ${i + 1}`;
+          el.onclick = () => loadPreset(i, el);
+          grid.appendChild(el);
+        });
+      }
+      function loadPreset(i, el) {
+        document.querySelectorAll(".preset").forEach((p) => p.classList.remove("active"));
+        el.classList.add("active");
+        stops = presets[i].map((s) => ({ ...s }));
+        renderStops();
+        updatePreview();
+      }
+      function updateStopColor(i, val) {
+        stops[i].color = val;
+        document.getElementById(`fill${i}`).style.background = val;
+        document.querySelectorAll(".stop-hex")[i].value = val;
+        updatePreview();
+      }
+      function updateStopHex(i, val) {
+        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+          stops[i].color = val;
+          document.getElementById(`fill${i}`).style.background = val;
+          updatePreview();
+        }
+      }
+      function updateStopPos(i, val) {
+        stops[i].pos = Math.min(100, Math.max(0, parseInt(val) || 0));
+        updatePreview();
+      }
+      function addStop() {
+        stops.push({ color: "#ffffff", pos: 50 });
+        renderStops();
+        updatePreview();
+      }
+      function removeStop(i) {
+        stops.splice(i, 1);
+        renderStops();
+        updatePreview();
+      }
+      function setType(type) {
+        gradientType = type;
+        document.querySelectorAll(".type-tab").forEach((t, i) => {
+          t.classList.toggle("active", ["linear", "radial", "conic"][i] === type);
+          t.setAttribute("aria-selected", ["linear", "radial", "conic"][i] === type);
+        });
+        document.getElementById("angleControl").style.opacity = type === "radial" ? "0.4" : "1";
+        updatePreview();
+      }
+      function updateAngle(val) {
+        angle = val;
+        document.getElementById("angleVal").textContent = val + "°";
+        updatePreview();
+      }
+      function setCodeTab(tab) {
+        codeTab = tab;
+        document.querySelectorAll(".code-tab").forEach((t, i) => t.classList.toggle("active", ["css", "tailwind", "scss"][i] === tab));
+        updateCode();
+      }
+      function copyCode() {
+        navigator.clipboard.writeText(document.getElementById("codeBlock").textContent).then(() => {
+          const btn = document.getElementById("copyBtn");
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Copy Code";
+            btn.classList.remove("copied");
+          }, 2000);
+        });
+      }
+      // Load gradient from URL params: ?colors=7c6fff,ff6fb0&angle=135&type=linear
+      (function loadFromURL() {
+        const params = new URLSearchParams(window.location.search);
+        const colorsParam = params.get('colors');
+        const angleParam = params.get('angle');
+        const typeParam = params.get('type');
+        if (colorsParam) {
+          const colors = colorsParam.split(',').map(c => c.startsWith('#') ? c : '#' + c);
+          if (colors.length >= 2) {
+            stops = colors.map((color, i) => ({
+              color: color,
+              pos: Math.round(i * 100 / (colors.length - 1))
+            }));
+          }
+        }
+        if (angleParam) {
+          angle = parseInt(angleParam) || 135;
+          document.getElementById('angleSlider').value = angle;
+          document.getElementById('angleVal').textContent = angle + '°';
+        }
+        if (typeParam && ['linear', 'radial', 'conic'].includes(typeParam)) {
+          setType(typeParam);
+        }
+      })();
+      renderStops();
+      renderPresets();
+      updatePreview();
+    </script>
+
+    <!-- TRANS_INFO_START -->
+  <div class="info-section">
+      <div class="info-inner">
+        <h2>Dégradés CSS : le guide complet</h2>
+        <p>Un dégradé CSS est une transition progressive entre deux couleurs ou plus, entièrement rendue par le navigateur — aucun fichier image nécessaire. Les dégradés s’adaptent parfaitement à toutes les résolutions, se chargent instantanément et peuvent être animés. On les utilise pour les arrière-plans de page, les fonds de boutons, les en-têtes de cartes, les effets de texte, les barres de progression et les séparateurs décoratifs.</p>
+        <p>Utilisez le générateur ci-dessus pour créer visuellement des dégradés linéaires, radiaux ou coniques, ajouter autant de points de couleur que nécessaire et copier instantanément le CSS ou la sortie Tailwind.</p>
+
+        <h3>Comment utiliser ce générateur de dégradés</h3>
+        <ol class="howto-list">
+          <li><strong>Choisissez le type de dégradé</strong> — Linear, Radial ou Conic. Linear s'écoule dans une direction ; radial rayonne depuis un point ; conic balaie autour d'un centre.</li>
+          <li><strong>Ajoutez des points de couleur</strong> — Cliquez sur « + Ajouter un point de couleur » pour superposer des couleurs. Faites glisser le curseur pour positionner chaque point le long du dégradé.</li>
+          <li><strong>Ajustez la direction ou l'angle</strong> — Définissez des degrés pour linear et conic, ou une position pour radial. Cliquez sur un préréglage pour charger un dégradé prêt à l'emploi.</li>
+          <li><strong>Copiez le code</strong> — Basculez entre les onglets CSS, Tailwind et SCSS et collez dans votre projet.</li>
+        </ol>
+
+        <h3>Dégradés linéaires</h3>
+        <p>Les dégradés linéaires font passer les couleurs le long d'une ligne droite selon un angle donné. <code>0deg</code> va du bas vers le haut, <code>90deg</code> de la gauche vers la droite, <code>135deg</code> en diagonale.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Two colors */
+background: linear-gradient(135deg, #7c6fff, #ff6fb0);
+
+/* Three color stops */
+background: linear-gradient(135deg, #7c6fff 0%, #ff6fb0 50%, #f7c948 100%);
+
+/* With custom stop positions */
+background: linear-gradient(to right, #0f0c29, #302b63 40%, #24243e);
+
+/* Repeating stripe pattern */
+background: repeating-linear-gradient(
+  45deg, #7c6fff 0px, #7c6fff 10px, transparent 10px, transparent 20px
+);</pre>
+
+        <h3>Dégradés radiaux</h3>
+        <p>Les dégradés radiaux rayonnent vers l'extérieur à partir d'un point central, en cercle ou en ellipse. Idéaux pour les effets de projecteur, les boutons lumineux et les superpositions en vignette.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Basic radial */
+background: radial-gradient(circle, #7c6fff, #0a0a0f);
+
+/* Positioned spotlight */
+background: radial-gradient(circle at 30% 40%, #ff6fb0, transparent 60%);
+
+/* Elliptical gradient */
+background: radial-gradient(ellipse at center, #7c6fff 0%, #0a0a0f 70%);</pre>
+
+        <h3>Dégradés coniques</h3>
+        <p>Les dégradés coniques font tourner les couleurs autour d’un point central, comme une roue chromatique ou un graphique en secteurs. Pris en charge par tous les navigateurs modernes.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Color wheel */
+background: conic-gradient(red, yellow, green, blue, red);
+
+/* Pie chart segments */
+background: conic-gradient(#7c6fff 0% 40%, #ff6fb0 40% 70%, #f7c948 70% 100%);
+
+/* Starting from a different angle */
+background: conic-gradient(from 45deg, #7c6fff, #ff6fb0, #7c6fff);</pre>
+
+        <h3>Texte dégradé</h3>
+        <p>Appliquez un dégradé à du texte avec <code>background-clip: text</code> et une couleur de texte transparente. Fonctionne dans tous les navigateurs modernes.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">.gradient-text {
+  background: linear-gradient(135deg, #7c6fff, #ff6fb0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}</pre>
+
+        <h3>Bordures dégradées</h3>
+        <p>CSS n’a pas de propriété native de bordure dégradée, mais vous pouvez l’obtenir avec <code>background-clip</code> :</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">.gradient-border {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(135deg, #7c6fff, #ff6fb0) border-box;
+}</pre>
+        <p>Envie de créer visuellement des bordures dégradées avec coins arrondis, couleurs multipoints et sortie prête à copier-coller ? Utilisez notre <a href="../gradient-border/gradient-border.html">Générateur de bordure dégradée CSS →</a></p>
+
+        <h3>Animer les dégradés</h3>
+        <p>Les dégradés CSS ne peuvent pas être animés directement par transition, mais vous pouvez simuler une animation avec <code>background-position</code> sur un dégradé surdimensionné, ou avec l’API <code>@property</code> pour animer les points de couleur dans les navigateurs modernes.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Animated gradient via background-position */
+.animated-gradient {
+  background: linear-gradient(135deg, #7c6fff, #ff6fb0, #f7c948, #7c6fff);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}</pre>
+
+        <h3>Dégradés maillés en CSS</h3>
+        <p>Les dégradés maillés (mesh gradients) créent des mélanges de couleurs riches à plusieurs points, comme les outils de dégradé maillé de Figma et d'Illustrator. CSS n'a pas encore de propriété native <code>mesh-gradient</code>, mais on peut les simuler en superposant plusieurs arrière-plans <code>radial-gradient</code> avec des positions et des modes de fusion différents.</p>
+        <pre>.mesh-gradient {
+  background:
+    radial-gradient(at 20% 30%, #7c6fff 0%, transparent 50%),
+    radial-gradient(at 80% 20%, #ff6fb0 0%, transparent 50%),
+    radial-gradient(at 50% 80%, #06b6d4 0%, transparent 50%),
+    radial-gradient(at 30% 70%, #22c55e 0%, transparent 50%);
+  background-color: #0a0a0f;
+}</pre>
+        <p>Pour les dégradés mesh animés, l’API CSS <code>@property</code> permet d’enregistrer des propriétés personnalisées qui peuvent être animées. Cette technique permet des transitions de couleur fluides que les transitions CSS ne savent normalement pas gérer :</p>
+        <pre>@property --color-a {
+  syntax: '&lt;color&gt;';
+  initial-value: #7c6fff;
+  inherits: false;
+}
+@property --color-b {
+  syntax: '&lt;color&gt;';
+  initial-value: #ff6fb0;
+  inherits: false;
+}
+
+.animated-mesh {
+  background:
+    radial-gradient(at 20% 30%, var(--color-a) 0%, transparent 50%),
+    radial-gradient(at 80% 70%, var(--color-b) 0%, transparent 50%);
+  animation: mesh-shift 6s ease-in-out infinite alternate;
+}
+@keyframes mesh-shift {
+  to {
+    --color-a: #06b6d4;
+    --color-b: #22c55e;
+  }
+}</pre>
+        <p><code>@property</code> est pris en charge par Chrome 85+, Edge 85+ et Safari 15.4+. Firefox le prend en charge depuis Firefox 128+. Sur les navigateurs plus anciens, le dégradé s'affiche mais l'animation des couleurs ne se lance pas — une amélioration progressive sans risque.</p>
+
+        <h3>Compatibilité des navigateurs</h3>
+        <table class="info-table" style="width:100%;border-collapse:collapse;font-size:0.82rem;margin:8px 0 16px;">
+          <tr style="background:var(--surface2)"><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Type</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Chrome</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Firefox</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Safari</th></tr>
+          <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">linear-gradient</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">26+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">16+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">6.1+</td></tr>
+          <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">radial-gradient</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">26+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">16+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">6.1+</td></tr>
+          <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">conic-gradient</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">69+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">83+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">12.1+</td></tr>
+        </table>
+
+        <h3>Foire aux questions</h3>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Comment créer une bordure dégradée en CSS ?</summary><div class="faq-body"><p>CSS n’a pas de propriété native de bordure dégradée. L’astuce fiable est un double arrière-plan avec <code>background-clip</code> : <code>border: 2px solid transparent; background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #7c6fff, #ff6fb0) border-box;</code>. Vous voulez un outil qui génère cela pour vous, avec des coins arrondis ? Consultez notre <a href="https://csstools.io/blog/css-gradient-border">guide de la bordure dégradée</a>.</p></div></details>
+          <details class="faq-item"><summary>Linéaire, radial ou conique : quel dégradé choisir ?</summary><div class="faq-body"><p>Utilisez <strong>linear-gradient</strong> pour les arrière-plans, boutons, en-têtes — partout où les couleurs s'écoulent dans une direction. Utilisez <strong>radial-gradient</strong> pour les effets de projecteur, de soleil ou de vignette rayonnant depuis un point. Utilisez <strong>conic-gradient</strong> pour les diagrammes circulaires, les roues chromatiques, les indicateurs de chargement ou tout balayage autour d'un centre.</p></div></details>
+          <details class="faq-item"><summary>Pourquoi y a-t-il des bandes visibles dans mon dégradé ?</summary><div class="faq-body"><p>Le banding (paliers de couleur visibles) apparaît quand le dégradé s’étend sur une longue distance avec trop peu de points de couleur, ou sur des écrans 8 bits avec des couleurs voisines très proches. Ajoutez des points de couleur intermédiaires pour adoucir la transition, ou ajoutez un léger bruit de grain en superposition. Les dégradés diagonaux provoquent moins de banding que les dégradés strictement horizontaux ou verticaux.</p></div></details>
+          <details class="faq-item"><summary>Comment animer un dégradé CSS ?</summary><div class="faq-body"><p>Les dégradés eux-mêmes ne peuvent pas faire l’objet d’une transition directe. Deux approches : animer <code>background-position</code> sur un dégradé surdimensionné (taille 300% 300%) pour un effet de flux ; ou utiliser l’API moderne <code>@property</code> pour animer des propriétés personnalisées enregistrées et obtenir une vraie animation des points de couleur. La section « Animer les dégradés » ci-dessus contient du code fonctionnel.</p></div></details>
+          <details class="faq-item"><summary>Comment créer du texte dégradé en CSS ?</summary><div class="faq-body"><p>Appliquez le dégradé en <code>background</code>, puis ajoutez <code>background-clip: text</code> et <code>-webkit-text-fill-color: transparent</code>. Fonctionne dans tous les navigateurs modernes. La section Texte dégradé ci-dessus contient du code à copier-coller.</p></div></details>
+          <details class="faq-item"><summary>Les dégradés CSS sont-ils meilleurs que les images d’arrière-plan ?</summary><div class="faq-body"><p>Pour des transitions de couleurs unies, presque toujours oui. Les dégradés CSS s’adaptent à toute résolution sans perte de qualité, se chargent instantanément sans requête HTTP supplémentaire et peuvent être thématisés avec des propriétés personnalisées. N’utilisez des images que si vous avez besoin de textures photographiques ou d’illustrations peintes à la main.</p></div></details>
+        </div>
+
+        <p>Envie d'approfondir les techniques de dégradé, notamment les dégradés en maillage et les animations avancées ? Lisez notre <a href="https://csstools.io/blog/mastering-css-gradients">guide complet des dégradés CSS →</a></p>
+      </div>
+    </div>
+      <p><strong>Référence CSS :</strong> consultez toutes les valeurs de <a href="https://csstools.io/reference/background-size"><code>background-size</code></a> dans notre référence CSS interactive.</p>
+  <!-- TRANS_INFO_END -->
+    
+    <div class="last-updated-badge">
+      Outil mis à jour le : <time datetime="2026-05-09">mai 2026</time>
+    </div>
+  <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="f-logo">CSSTools.io</div>
+          <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p>
+        </div>
+        <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="gradient.html"><span class="tool-icon" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon" aria-hidden="true">▥</span><span>Bordure dégradée</span></a></li>
+          <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon" aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+          <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon" aria-hidden="true">◑</span><span>Drop Shadow</span></a></li>
+          <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon" aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+          <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon" aria-hidden="true">T</span><span>Text Shadow</span></a></li>
+          <li><a href="../css-filter/css-filter.html"><span class="tool-icon" aria-hidden="true">◐</span><span>Filtres CSS</span></a></li>
+          <li><a href="../clip-path/clip-path.html"><span class="tool-icon" aria-hidden="true">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon" aria-hidden="true">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/about"><span aria-hidden="true">ℹ</span> À propos</a></li>
+          <li><a href="https://csstools.io/contact"><span aria-hidden="true">✉</span> Contact</a></li>
+          <li><a href="https://csstools.io/terms"><span aria-hidden="true">📄</span> Conditions d'utilisation</a></li>
+          <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+          <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+        <div class="footer-legal">
+          <a href="https://csstools.io/about">À propos</a> <a href="https://csstools.io/contact">Contact</a> <a href="https://csstools.io/terms">Conditions d'utilisation</a> <a href="https://csstools.io/privacy">Politique de confidentialité</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://csstools.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Gradient Generator", "item": "https://csstools.io/gradient" }
+      ]
+    }
+    </script>
+  
+  
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"How do I make a CSS gradient border?","acceptedAnswer":{"@type":"Answer","text":"CSS has no native gradient-border property. The reliable trick is a double-background with background-clip: border: 2px solid transparent; background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #7c6fff, #ff6fb0) border-box."}},
+    {"@type":"Question","name":"Linear vs radial vs conic — which gradient should I use?","acceptedAnswer":{"@type":"Answer","text":"Use linear-gradient for backgrounds, buttons, headers — anything where colors flow in a direction. Use radial-gradient for spotlight, sun-like or vignette effects. Use conic-gradient for pie charts, color wheels, loading spinners, or any sweep around a center."}},
+    {"@type":"Question","name":"Why is there banding in my gradient?","acceptedAnswer":{"@type":"Answer","text":"Banding happens when the gradient spans a long distance with too few color stops, or on 8-bit displays with similar adjacent colors. Add intermediate color stops to smooth the transition, or add subtle film-grain noise as an overlay."}},
+    {"@type":"Question","name":"How do I animate a CSS gradient?","acceptedAnswer":{"@type":"Answer","text":"Gradients can't transition directly. Animate background-position on an oversized gradient (size 300% 300%) for a flowing effect, or use the modern @property API to animate registered custom properties for true color-stop animation."}},
+    {"@type":"Question","name":"How do I create gradient text in CSS?","acceptedAnswer":{"@type":"Answer","text":"Apply the gradient as background, then add background-clip: text and -webkit-text-fill-color: transparent. Works in every modern browser."}},
+    {"@type":"Question","name":"Are CSS gradients better than image backgrounds?","acceptedAnswer":{"@type":"Answer","text":"For solid color transitions, almost always yes. CSS gradients scale to any resolution without quality loss, load instantly with no extra HTTP request, and can be themed with custom properties."}}
+  ]}
+  </script>
+
+  <script>
+  </script>
+
+  <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+
+  <script>
+  /* ── Test in HTML Viewer ───────────────────────────────────── */
+  (function(){
+    var TOOL = "CSS Gradient Generator";
+    function b64u(s){var b=new TextEncoder().encode(s),bin='';for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    function page(base, css, html, bodyCss){
+      return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + TOOL + ' test</title>\n  <style>\n'
+        + '    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; ' + bodyCss + ' }\n'
+        + '    /* Demo styles: change or remove these */\n' + base.replace(/^/gm,'    ') + '\n\n'
+        + '    /* Your CSS from the ' + TOOL + ' */\n' + css.trim().replace(/^/gm,'    ') + '\n  </style>\n</head>\n<body>\n'
+        + html.replace(/^/gm,'  ') + '\n</body>\n</html>';
+    }
+    function build(){ return page('.element {\n  width: min(90vw, 480px);\n  height: 260px;\n  border-radius: 16px;\n}', document.getElementById('codeBlock').textContent, '<div class="element"></div>', 'background: #f4f4f8;'); }
+    window.openInViewer = function(e){
+      if(e) e.preventDefault();
+      var url = '/html-viewer#code=' + b64u(build()) + '&from=' + encodeURIComponent(TOOL);
+      window.open(url, '_blank', 'noopener');
+      return false;
+    };
+  })();
+  </script>
+</body>
+</html>

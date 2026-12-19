@@ -1,0 +1,1696 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de box-shadow CSS et exemples — ombres internes (inset)</title>
+    <meta name="description" content="Générateur de box-shadow CSS avec exemples : ombres internes, ombres sur un seul côté, bordures en ombre et lueurs. Réglez le décalage, le flou et l’étalement, puis copiez le CSS.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="box-shadow.html">
+  <link rel="alternate" hreflang="x-default" href="box-shadow.html">
+  <link rel="alternate" hreflang="en" href="box-shadow.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/box-shadow">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/box-shadow">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/box-shadow">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Générateur de box-shadow CSS et exemples — ombres internes (inset)">
+    <meta property="og:description" content="Générateur de box-shadow CSS avec exemples : ombres internes, ombres sur un seul côté, bordures en ombre et lueurs. Réglez le décalage, le flou et l’étalement, puis copiez le CSS.">
+    <meta property="og:image" content="https://csstools.io/OgImage.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csstools.io/box-shadow">
+    <meta property="og:site_name" content="CSSTools.io">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Générateur de box-shadow CSS et exemples — ombres internes (inset)">
+    <meta name="twitter:description" content="Générateur de box-shadow CSS avec exemples : ombres internes, ombres sur un seul côté, bordures en ombre et lueurs. Réglez le décalage, le flou et l’étalement, puis copiez le CSS.">
+    <meta name="twitter:image" content="https://csstools.io/OgImage.png">
+
+    <!-- Performance -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link href="fonts.css" rel="stylesheet">
+
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CSSTools.io",
+      "url": "https://csstools.io/",
+      "description": "Online CSS tools for developers and designers."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CSS Box Shadow Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Online CSS box shadow generator. Build single or multi-layer shadows visually and copy the CSS code instantly.",
+      "url": "https://csstools.io/box-shadow"
+    }
+    </script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #0a0a0f;
+        --surface: #13131a;
+        --surface2: #1c1c28;
+        --border: #2a2a3d;
+        --text: #f0f0ff;
+        --muted: #7070a0;
+        --accent: #7c6fff;
+        --accent2: #ff6fb0;
+        --font: "Syne", sans-serif;
+        --mono: "DM Mono", monospace;
+      }
+      
+    /* Light Theme */
+    :root.light {
+      --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2;
+      --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a;
+      --accent: #6c5ce7; --accent2: #e84393;
+    }
+    :root.light header { background: rgba(255,255,255,0.88); }
+
+    /* Theme Toggle */
+    .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; flex-shrink: 0; margin-left: 8px; }
+    .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root.light .theme-toggle .icon-sun { display: block; }
+    :root.light .theme-toggle .icon-moon { display: none; }
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Skip Link */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--accent);
+        color: #fff;
+        padding: 8px 16px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.8rem;
+        z-index: 1000;
+        border-radius: 0 0 8px 0;
+        transition: top 0.2s;
+      }
+      .skip-link:focus { top: 0; }
+
+      /* Visually Hidden */
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      header {
+        padding: 18px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        background: rgba(10, 10, 15, 0.85);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .logo {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-decoration: none;
+      }
+      .logo span {
+        font-weight: 400;
+        -webkit-text-fill-color: #7070a0;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+      }
+      .nav-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        transition: all 0.18s;
+        letter-spacing: 0.04em;
+        font-family: var(--font);
+      }
+      .nav-link:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+      .nav-link.active {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border-color: transparent;
+        color: #fff;
+      }
+      .badge {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        text-transform: uppercase;
+      }
+
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        overflow-y: auto;
+      }
+      .section-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .control-group {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .control-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .control-name {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--muted);
+        min-width: 70px;
+      }
+      .control-val {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--accent);
+        min-width: 38px;
+        text-align: right;
+      }
+      input[type="range"] {
+        flex: 1;
+        -webkit-appearance: none;
+        height: 4px;
+        border-radius: 4px;
+        background: var(--border);
+        outline: none;
+        cursor: pointer;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border: 2px solid #fff;
+        box-shadow: 0 2px 8px rgba(124, 111, 255, 0.4);
+        cursor: pointer;
+        transition: transform 0.1s;
+      }
+      input[type="range"]::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+      }
+      .color-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .color-swatch {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .color-swatch input[type="color"] {
+        position: absolute;
+        inset: -4px;
+        width: calc(100% + 8px);
+        height: calc(100% + 8px);
+        opacity: 0;
+        cursor: pointer;
+        border: none;
+      }
+      .swatch-fill {
+        position: absolute;
+        inset: 0;
+        border-radius: 6px;
+        pointer-events: none;
+      }
+      .color-hex {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--text);
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 10px;
+        outline: none;
+        width: 100%;
+      }
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .toggle-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .toggle {
+        position: relative;
+        width: 40px;
+        height: 22px;
+      }
+      .toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .toggle-slider {
+        position: absolute;
+        inset: 0;
+        background: var(--border);
+        border-radius: 22px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .toggle-slider::before {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        left: 3px;
+        top: 3px;
+        background: white;
+        border-radius: 50%;
+        transition: 0.2s;
+      }
+      .toggle input:checked + .toggle-slider {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+      }
+      .toggle input:checked + .toggle-slider::before {
+        transform: translateX(18px);
+      }
+      .shadow-layers {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .shadow-layer {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: border-color 0.15s;
+      }
+      .shadow-layer:hover,
+      .shadow-layer.active {
+        border-color: var(--accent);
+      }
+      .layer-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .layer-name {
+        font-size: 0.75rem;
+        font-weight: 600;
+        flex: 1;
+      }
+      .layer-remove {
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.9rem;
+        padding: 2px 4px;
+        border-radius: 4px;
+      }
+      .layer-remove:hover {
+        color: var(--accent2);
+      }
+
+      /* ── Visual Presets ── */
+      .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 4px; }
+      .preset-card { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; padding: 0; transition: border-color .15s, transform .12s; overflow: hidden; display: flex; flex-direction: column; }
+      .preset-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+      .preset-preview { height: 50px; display: flex; align-items: center; justify-content: center; background: #1a1a2e; }
+      .preset-preview-box { width: 34px; height: 22px; border-radius: 6px; background: #fff; }
+      .preset-name { font-size: 0.62rem; font-weight: 700; color: var(--muted); text-align: center; padding: 5px 4px; letter-spacing: 0.04em; font-family: var(--font); }
+      .preset-card:hover .preset-name { color: var(--accent); }
+      .add-layer-btn {
+        background: var(--surface2);
+        border: 1px dashed var(--border);
+        color: var(--muted);
+        font-family: var(--font);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 9px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.18s;
+        text-align: center;
+      }
+      .add-layer-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .preview-panel {
+        display: flex;
+        flex-direction: column;
+      }
+      .preview-box {
+        flex: 1;
+        min-height: 360px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        transition: background 0.3s;
+        background: #1a1a2e;
+      }
+      .preview-bg-btns {
+        position: absolute;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        z-index: 10;
+      }
+      .bg-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        transition: transform 0.15s;
+      }
+      .bg-btn:hover {
+        transform: scale(1.15);
+        border-color: white;
+      }
+      .preview-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.2);
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      #shadowCard {
+        width: 180px;
+        height: 110px;
+        border-radius: 16px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: box-shadow 0.2s, background 0.2s;
+      }
+      #shadowCard span {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #555;
+      }
+      .code-section {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 18px 24px;
+      }
+      .code-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .copy-btn {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: #fff;
+        font-family: var(--font);
+        font-size: 0.75rem;
+        font-weight: 700;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+      .copy-btn:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+      }
+      .copy-btn.copied {
+        background: #22c55e;
+      }
+      .code-block {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        color: #a8b8ff;
+        line-height: 1.7;
+        overflow-x: auto;
+        white-space: pre;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 4px;
+      }
+
+      /* INFO + FOOTER */
+      .info-section {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 56px 32px;
+      }
+      .info-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .info-inner h2 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+      .info-inner p {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 760px;
+        margin-bottom: 14px;
+      }
+      .info-inner h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 28px 0 10px;
+        color: var(--text);
+      }
+      .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0 28px;
+        font-size: 0.8rem;
+      }
+      .info-table th {
+        text-align: left;
+        padding: 8px 12px;
+        background: var(--surface2);
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .info-table td {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--mono);
+      }
+      footer {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 48px 32px 24px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 40px;
+        max-width: 1100px;
+        margin: 0 auto 36px;
+      }
+      .f-logo {
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+      .footer-brand p {
+        font-size: 0.78rem;
+        color: var(--muted);
+        line-height: 1.6;
+        max-width: 240px;
+      }
+      .footer-col h4 {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        list-style: none;
+      }
+      .footer-links a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        opacity: 0.7;
+        transition: opacity 0.15s;
+      }
+      .footer-links a:hover {
+        opacity: 1;
+      }
+      .tool-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .icon-gradient {
+        background: linear-gradient(135deg, #7c6fff, #ff6fb0);
+      }
+      .icon-shadow {
+        background: linear-gradient(135deg, #1c1c28, #3a3a5c);
+        border: 1px solid #3a3a5c;
+      }
+      .icon-glass {
+        background: linear-gradient(
+          135deg,
+          rgba(124, 111, 255, 0.25),
+          rgba(255, 111, 176, 0.25)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1100px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .footer-bottom span {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      .footer-legal {
+        display: flex;
+        gap: 16px;
+      }
+      .footer-legal a {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .footer-legal a:hover {
+        color: var(--text);
+      }
+    
+    .last-updated-badge { text-align: center; padding: 8px; font-size: 0.68rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; transition: transform 0.2s; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 0 18px 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  
+    /* === Tool Page Mobile === */
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; min-height: auto; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px; max-height: none; overflow-y: visible; }
+      .preview-panel { min-height: 50vh; }
+      .preview-box { min-height: 250px; }
+      .code-section { padding: 16px; }
+      .code-block { font-size: 0.72rem; padding: 14px; }
+    }
+    @media (max-width: 768px) {
+      header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+      .logo { font-size: 1.05rem; }
+      nav { gap: 4px; flex-wrap: wrap; width: 100%; order: 3; }
+      .nav-link { font-size: 0.62rem; padding: 5px 9px; border-radius: 6px; }
+      .badge { display: none; }
+      .lang-select { font-size: 0.62rem; padding: 5px 6px; }
+      .theme-toggle { width: 32px; height: 32px; font-size: 0.9rem; }
+      .sidebar { padding: 16px; gap: 18px; }
+      .type-tabs { gap: 4px; }
+      .type-tab { font-size: 0.68rem; padding: 7px 4px; }
+      .presets-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .preset { height: 38px; }
+      .preview-box { min-height: 220px; padding: 16px; }
+      .preview-card { padding: 20px 24px; max-width: 240px; }
+      .preview-card h2 { font-size: 1.1rem; }
+      .preview-card p { font-size: 0.75rem; }
+      .code-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .code-tabs { flex-wrap: wrap; }
+      .copy-btn { width: 100%; text-align: center; justify-content: center; }
+      .info-section { padding: 36px 16px; }
+      .info-inner h2 { font-size: 1.15rem; }
+      .info-inner p { font-size: 0.82rem; }
+      .info-table { font-size: 0.7rem; display: block; overflow-x: auto; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .last-updated-badge { font-size: 0.62rem; }
+    }
+    @media (max-width: 480px) {
+      nav { gap: 3px; }
+      .nav-link { font-size: 0.58rem; padding: 4px 7px; }
+      .preview-box { min-height: 180px; }
+      .color-stop { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+      .stop-hex { width: 70px; font-size: 0.72rem; }
+    }
+
+  
+    /* Hamburger nav (responsive) */
+    .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+    .nav-hamburger:hover { border-color: var(--accent); }
+    .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    @media (max-width: 860px) {
+      header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; }
+      .nav-hamburger { display: flex; }
+      nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+      nav.mobile-open { max-height: 80vh; overflow-y: auto; }
+      nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+      nav .nav-link:last-of-type { border-bottom: none !important; }
+      nav .nav-link.active, nav .nav-link[aria-current=page] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; }
+      .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; }
+    }
+
+  
+  /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+</style>
+    <meta name="keywords" content="css box shadow generator, box shadow css, shadow generator online, css shadow tool, multiple box shadows, inset shadow css">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the CSS Box Shadow Generator",
+  "description": "Step-by-step guide to generating CSS with the CSS Box Shadow Generator on CSSTools.io",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Set offset and blur",
+      "text": "Use the X and Y sliders to control shadow direction. Increase Blur for a softer shadow and Spread to make the shadow larger than the element."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Choose shadow color and opacity",
+      "text": "Pick a shadow color using the color picker and adjust opacity for subtle or dramatic shadows."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Add multiple layers",
+      "text": "Click Add Layer to stack multiple shadows for depth effects, glow effects or neumorphism designs."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Copy the CSS",
+      "text": "Click Copy Code to copy the box-shadow CSS, or Share to send the exact configuration to a colleague."
+    }
+  ]
+}
+  </script>
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+  <style>.info-inner ul:not([class]){padding-left:1.4em;max-width:760px;margin:0 0 16px}.info-inner ul:not([class]) li{font-size:0.86rem;color:var(--muted);line-height:1.8;margin-bottom:6px}.info-inner ul:not([class]) li strong{color:var(--text);font-family:inherit;font-weight:700}.info-inner ul:not([class]) code{font-size:0.9em}</style>
+</head>
+  <body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="box-shadow.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/box-shadow" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/box-shadow" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/box-shadow" class="lang-opt">ZH</a>
+  </div>
+    <div class="sb-body">
+      <div class="sb-section-label">Outils</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">⌒</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊡</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">↕</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+      <a href="https://csstools.io/privacy" class="sb-link" data-path="/privacy"><span class="sb-icon">🔒</span><span>Confidentialité</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    
+
+    <main id="main-content">
+      <aside class="sidebar" aria-label="Contrôles du Box Shadow">
+        <h1 class="section-label" style="font-size: 0.8rem; color: var(--text); margin-top: 0;">Générateur de box-shadow CSS</h1>
+        <div>
+          <div class="section-label">Couches d'ombre</div>
+          <div class="shadow-layers" id="shadowLayers"></div>
+          <button class="add-layer-btn" onclick="addLayer()" style="margin-top: 8px">+ Ajouter une couche</button>
+        </div>
+        <div>
+          <div class="section-label">Réglages des calques</div>
+          <div class="control-group">
+            <div class="control-row">
+              <span class="control-name">Décalage X</span> <input type="range" min="-60" max="60" value="0" id="shadowX" oninput="updateShadow()"> <span class="control-val" id="shadowXVal">0px</span>
+            </div>
+            <div class="control-row">
+              <span class="control-name">Décalage Y</span> <input type="range" min="-60" max="60" value="10" id="shadowY" oninput="updateShadow()"> <span class="control-val" id="shadowYVal">10px</span>
+            </div>
+            <div class="control-row">
+              <span class="control-name">Flou</span> <input type="range" min="0" max="100" value="30" id="shadowBlur" oninput="updateShadow()"> <span class="control-val" id="shadowBlurVal">30px</span>
+            </div>
+            <div class="control-row">
+              <span class="control-name">Étalement</span> <input type="range" min="-30" max="30" value="0" id="shadowSpread" oninput="updateShadow()"> <span class="control-val" id="shadowSpreadVal">0px</span>
+            </div>
+            <div class="control-row">
+              <span class="control-name">Opacité</span> <input type="range" min="0" max="100" value="30" id="shadowOpacity" oninput="updateShadow()"> <span class="control-val" id="shadowOpacityVal">30%</span>
+            </div>
+            <div>
+              <div class="section-label" style="margin-bottom: 8px">Couleur de l'ombre</div>
+              <div class="color-row">
+                <div class="color-swatch">
+                  <div class="swatch-fill" id="shadowColorFill" style="background: #000000"></div>
+                  <input type="color" value="#000000" id="shadowColorPicker" oninput="onShadowColorPick(this.value)">
+                </div>
+                <input class="color-hex" type="text" id="shadowColorHex" value="#000000" maxlength="7" oninput="onShadowColorHex(this.value)">
+              </div>
+            </div>
+            <div class="toggle-row">
+              <span class="toggle-label">Ombre intérieure</span>
+              <label class="toggle">
+                <input type="checkbox" id="shadowInset" onchange="updateShadow()">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Couleur de la carte</div>
+          <div class="color-row">
+            <div class="color-swatch">
+              <div class="swatch-fill" id="cardColorFill" style="background: #ffffff"></div>
+              <input type="color" value="#ffffff" id="cardColorPicker" oninput="onCardColor(this.value)">
+            </div>
+            <input class="color-hex" type="text" id="cardColorHex" value="#ffffff" maxlength="7" oninput="onCardColorHex(this.value)">
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Préréglages</div>
+          <div class="presets-grid" id="presetsGrid"></div>
+        </div>
+      </aside>
+      <div class="preview-panel">
+        <div class="preview-box" id="previewBox">
+          <div class="preview-bg-btns">
+            <div class="bg-btn" style="background: #1a1a2e" onclick="setBg('#1a1a2e')"></div>
+            <div class="bg-btn" style="background: #f0f0f5" onclick="setBg('#f0f0f5')"></div>
+            <div class="bg-btn" style="background: #ffffff" onclick="setBg('#ffffff')"></div>
+            <div class="bg-btn" style="background: #111827" onclick="setBg('#111827')"></div>
+          </div>
+          <div id="shadowCard"><span>Aperçu</span></div>
+          <div class="preview-label">Aperçu du Box Shadow</div>
+        </div>
+        <div class="code-section">
+          <div class="code-header">
+            <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);">CSS généré</div>
+            <div style="display:flex;gap:8px;">
+              <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copier le code</button> <a href="../html-viewer/html-viewer.html" class="copy-btn" id="viewerBtn" onclick="return openInViewer(event)" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);text-decoration:none;display:inline-flex;align-items:center;" title="Ouvrir ce CSS dans une page de test en direct">&#9654; Tester dans le visualiseur HTML</a>
+              <button class="copy-btn" id="shareBtn" onclick="shareURL()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);">&#128279; Partager</button>
+            </div>
+          </div>
+          <div class="code-block" id="codeBlock"></div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      let layers = [
+        { x: 0, y: 10, blur: 30, spread: 0, opacity: 30, color: "#000000", inset: false },
+      ];
+      let activeLayer = 0, cardColor = "#ffffff";
+      function hexToRgb(hex) {
+        return {
+          r: parseInt(hex.slice(1, 3), 16),
+          g: parseInt(hex.slice(3, 5), 16),
+          b: parseInt(hex.slice(5, 7), 16),
+        };
+      }
+      function renderLayers() {
+        const c = document.getElementById("shadowLayers");
+        c.innerHTML = "";
+        layers.forEach((l, i) => {
+          const div = document.createElement("div");
+          div.className = "shadow-layer" + (i === activeLayer ? " active" : "");
+          div.innerHTML = `<div class="layer-dot" style="background:${l.color};opacity:${l.opacity / 100 + 0.3}"></div><span class="layer-name">Layer ${i + 1}${l.inset ? " (inset)" : ""}</span>${layers.length > 1 ? `<button class="layer-remove" onclick="removeLayer(event,${i})">✕</button>` : ""}`;
+          div.onclick = () => selectLayer(i);
+          c.appendChild(div);
+        });
+      }
+      function selectLayer(i) {
+        activeLayer = i;
+        const l = layers[i];
+        document.getElementById("shadowX").value = l.x;
+        document.getElementById("shadowY").value = l.y;
+        document.getElementById("shadowBlur").value = l.blur;
+        document.getElementById("shadowSpread").value = l.spread;
+        document.getElementById("shadowOpacity").value = l.opacity;
+        document.getElementById("shadowInset").checked = l.inset;
+        document.getElementById("shadowXVal").textContent = l.x + "px";
+        document.getElementById("shadowYVal").textContent = l.y + "px";
+        document.getElementById("shadowBlurVal").textContent = l.blur + "px";
+        document.getElementById("shadowSpreadVal").textContent = l.spread + "px";
+        document.getElementById("shadowOpacityVal").textContent = l.opacity + "%";
+        document.getElementById("shadowColorPicker").value = l.color;
+        document.getElementById("shadowColorHex").value = l.color;
+        document.getElementById("shadowColorFill").style.background = l.color;
+        renderLayers();
+      }
+      function addLayer() {
+        layers.push({ x: 0, y: 20, blur: 40, spread: -5, opacity: 20, color: "#000000", inset: false });
+        activeLayer = layers.length - 1;
+        selectLayer(activeLayer);
+        updateShadow();
+      }
+      function removeLayer(e, i) {
+        e.stopPropagation();
+        layers.splice(i, 1);
+        activeLayer = Math.min(activeLayer, layers.length - 1);
+        selectLayer(activeLayer);
+        updateShadow();
+      }
+      function updateShadow() {
+        const l = layers[activeLayer];
+        l.x = parseInt(document.getElementById("shadowX").value);
+        l.y = parseInt(document.getElementById("shadowY").value);
+        l.blur = parseInt(document.getElementById("shadowBlur").value);
+        l.spread = parseInt(document.getElementById("shadowSpread").value);
+        l.opacity = parseInt(document.getElementById("shadowOpacity").value);
+        l.inset = document.getElementById("shadowInset").checked;
+        document.getElementById("shadowXVal").textContent = l.x + "px";
+        document.getElementById("shadowYVal").textContent = l.y + "px";
+        document.getElementById("shadowBlurVal").textContent = l.blur + "px";
+        document.getElementById("shadowSpreadVal").textContent = l.spread + "px";
+        document.getElementById("shadowOpacityVal").textContent = l.opacity + "%";
+        renderLayers();
+        const shadowStr = layers.map((lay) => {
+          const rgb = hexToRgb(lay.color);
+          return `${lay.inset ? "inset " : ""}${lay.x}px ${lay.y}px ${lay.blur}px ${lay.spread}px rgba(${rgb.r},${rgb.g},${rgb.b},${(lay.opacity / 100).toFixed(2)})`;
+        }).join(",\n         ");
+        document.getElementById("shadowCard").style.boxShadow = shadowStr.replace(/\n\s+/g, ", ");
+        document.getElementById("shadowCard").style.background = cardColor;
+        document.getElementById("codeBlock").textContent = `.element {\n  box-shadow: ${shadowStr};\n}`;
+        if (typeof syncURL === 'function') syncURL();
+      }
+      function onShadowColorPick(val) {
+        layers[activeLayer].color = val;
+        document.getElementById("shadowColorFill").style.background = val;
+        document.getElementById("shadowColorHex").value = val;
+        updateShadow();
+      }
+      function onShadowColorHex(val) {
+        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+          layers[activeLayer].color = val;
+          document.getElementById("shadowColorFill").style.background = val;
+          document.getElementById("shadowColorPicker").value = val;
+          updateShadow();
+        }
+      }
+      function onCardColor(val) {
+        cardColor = val;
+        document.getElementById("cardColorFill").style.background = val;
+        document.getElementById("cardColorHex").value = val;
+        updateShadow();
+      }
+      function onCardColorHex(val) {
+        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+          cardColor = val;
+          document.getElementById("cardColorFill").style.background = val;
+          document.getElementById("cardColorPicker").value = val;
+          updateShadow();
+        }
+      }
+      function setBg(bg) {
+        document.getElementById("previewBox").style.background = bg;
+      }
+      function copyCode() {
+        navigator.clipboard.writeText(document.getElementById("codeBlock").textContent).then(() => {
+          const btn = document.getElementById("copyBtn");
+          btn.textContent = "Copié !";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Copier le code";
+            btn.classList.remove("copied");
+          }, 2000);
+        });
+      }
+
+      // ── Box Shadow Presets ────────────────────────────────
+      const BOX_PRESETS = [
+        { name: 'Légère élévation',   layers: [{x:0,y:2,blur:8,spread:0,opacity:12,color:'#000000',inset:false}] },
+        { name: 'Flottement doux',    layers: [{x:0,y:8,blur:24,spread:-4,opacity:16,color:'#000000',inset:false}] },
+        { name: 'Ombre profonde',   layers: [{x:0,y:14,blur:40,spread:-6,opacity:30,color:'#000000',inset:false}] },
+        { name: 'Superposé',       layers: [{x:0,y:2,blur:4,spread:0,opacity:8,color:'#000000',inset:false},{x:0,y:10,blur:20,spread:-2,opacity:15,color:'#000000',inset:false},{x:0,y:30,blur:50,spread:-10,opacity:12,color:'#000000',inset:false}] },
+        { name: 'Lueur violette',   layers: [{x:0,y:0,blur:20,spread:4,opacity:60,color:'#7c6fff',inset:false}] },
+        { name: 'Lueur rose',     layers: [{x:0,y:0,blur:20,spread:4,opacity:60,color:'#ff6fb0',inset:false}] },
+        { name: 'Décalage net',   layers: [{x:6,y:6,blur:0,spread:0,opacity:100,color:'#7c6fff',inset:false}] },
+        { name: 'Pile rétro',   layers: [{x:4,y:4,blur:0,spread:0,opacity:100,color:'#7c6fff',inset:false},{x:8,y:8,blur:0,spread:0,opacity:60,color:'#ff6fb0',inset:false}] },
+        { name: 'Pression interne',   layers: [{x:0,y:3,blur:6,spread:-1,opacity:30,color:'#000000',inset:true},{x:0,y:-1,blur:3,spread:0,opacity:20,color:'#000000',inset:true}] },
+        { name: 'Neumorphisme',      layers: [{x:6,y:6,blur:12,spread:0,opacity:20,color:'#000000',inset:false},{x:-6,y:-6,blur:12,spread:0,opacity:100,color:'#ffffff',inset:false}] },
+      ];
+      function bsPreviewShadow(lyrs) {
+        return lyrs.map(l=>{const r=parseInt(l.color.slice(1,3),16),g=parseInt(l.color.slice(3,5),16),b=parseInt(l.color.slice(5,7),16);return `${l.inset?'inset ':''}${l.x}px ${l.y}px ${l.blur}px ${l.spread}px rgba(${r},${g},${b},${(l.opacity/100).toFixed(2)})`;}).join(', ');
+      }
+      function applyBoxPreset(idx) {
+        layers = JSON.parse(JSON.stringify(BOX_PRESETS[idx].layers));
+        activeLayer = 0; selectLayer(0); updateShadow();
+      }
+      function renderBoxPresets() {
+        const grid = document.getElementById('presetsGrid');
+        grid.innerHTML = BOX_PRESETS.map((p,i)=>`<button class="preset-card" onclick="applyBoxPreset(${i})" title="${p.name}"><div class="preset-preview"><div class="preset-preview-box" style="box-shadow:${bsPreviewShadow(p.layers)}"></div></div><div class="preset-name">${p.name}</div></button>`).join('');
+      }
+      renderBoxPresets();
+      // ── Stateful URL ─────────────────────────────────────
+      function syncURL() {
+        const layerStr = layers.map(l =>
+          [l.x, l.y, l.blur, l.spread, l.opacity, l.color.replace('#',''), l.inset?1:0].join(',')
+        ).join('|');
+        const params = new URLSearchParams({ layers: layerStr, card: cardColor.replace('#','') });
+        history.replaceState(null, '', '?' + params.toString());
+      }
+      function shareURL() {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          const btn = document.getElementById('shareBtn');
+          const prev = btn.textContent;
+          btn.textContent = 'Lien copié !';
+          btn.classList.add('copied');
+          setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 2000);
+        });
+      }
+      (function loadFromURL() {
+        const p = new URLSearchParams(window.location.search);
+        if (!p.has('layers')) return;
+        const parsed = p.get('layers').split('|').map(s => {
+          const parts = s.split(',');
+          if (parts.length < 7) return null;
+          return { x: +parts[0], y: +parts[1], blur: +parts[2], spread: +parts[3],
+                   opacity: +parts[4], color: '#' + parts[5], inset: parts[6] === '1' };
+        }).filter(Boolean);
+        if (parsed.length) {
+          layers = parsed;
+          activeLayer = 0;
+        }
+        if (p.has('card')) {
+          cardColor = '#' + p.get('card');
+          document.getElementById('cardColorPicker').value = cardColor;
+          document.getElementById('cardColorHex').value    = cardColor;
+          document.getElementById('cardColorFill').style.background = cardColor;
+        }
+        selectLayer(0);
+        updateShadow();
+      })();
+      // ─────────────────────────────────────────────────────
+      renderLayers();
+      selectLayer(0);
+      updateShadow();
+
+    </script>
+
+    <!-- TRANS_INFO_START -->
+  <div class="info-section">
+      <div class="info-inner">
+        <h2>CSS Box Shadow : le guide complet</h2>
+        <p>La propriété CSS <code>box-shadow</code> ajoute un ou plusieurs effets d'ombre autour de la boîte d'un élément. Les ombres sont essentielles pour créer de la profondeur, de l'élévation et une séparation visuelle dans l'interface moderne : boutons, cartes, fenêtres modales, menus déroulants et infobulles en dépendent tous. Contrairement aux ombres en image, les box-shadow CSS restent nettes à toutes les résolutions, se chargent instantanément et peuvent être animées.</p>
+        <p>Utilisez le générateur ci-dessus pour construire visuellement des ombres simples ou multicouches, puis copiez le CSS directement dans votre projet.</p>
+
+        <h3>Comment utiliser ce générateur de box-shadow</h3>
+        <ol class="howto-list">
+          <li><strong>Ajoutez autant de couches d'ombre que nécessaire</strong> — Cliquez sur « + Ajouter une couche » pour empiler des ombres et obtenir de la profondeur réaliste, du neumorphism ou des effets de lueur.</li>
+          <li><strong>Réglez chaque couche</strong> — Utilisez les curseurs de décalage X/Y, de flou, d’étalement, d’opacité et de couleur. Activez Inset pour les ombres internes.</li>
+          <li><strong>Copiez le CSS</strong> — Cliquez sur Copier le code pour obtenir tout le CSS multicouche, avec toutes vos ombres combinées en une seule déclaration.</li>
+        </ol>
+
+        <h3>Syntaxe de box-shadow</h3>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">box-shadow: offset-x offset-y blur spread color;
+box-shadow: inset offset-x offset-y blur spread color;
+
+/* Multiple layers (comma-separated) */
+box-shadow:
+  0 2px 4px rgba(0,0,0,0.1),
+  0 8px 24px rgba(0,0,0,0.15);</pre>
+
+        <h3>Comprendre chaque valeur</h3>
+        <p><strong>offset-x</strong> — Position horizontale de l’ombre. Une valeur positive va vers la droite, négative vers la gauche.</p>
+        <p><strong>offset-y</strong> — Position verticale de l’ombre. Une valeur positive va vers le bas, négative vers le haut.</p>
+        <p><strong>blur-radius</strong> — Douceur du bord de l’ombre. 0 = net. Plus la valeur est élevée, plus l’ombre est diffuse.</p>
+        <p><strong>spread-radius</strong> — Agrandit ou réduit la taille de l’ombre. Positif = plus grande que l’élément. Négatif = plus petite.</p>
+        <p><strong>color</strong> — La couleur de l’ombre. Utilisez <code>rgba()</code> pour contrôler l’opacité.</p>
+
+        <h3>Recettes d’ombres courantes</h3>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Subtle card lift */
+box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.08);
+
+/* Elevated modal */
+box-shadow: 0 8px 32px rgba(0,0,0,0.24), 0 2px 8px rgba(0,0,0,0.12);
+
+/* Soft bottom shadow only */
+box-shadow: 0 4px 16px -4px rgba(0,0,0,0.2);
+
+/* Coloured glow */
+box-shadow: 0 0 0 1px #7c6fff, 0 0 20px rgba(124,111,255,0.4);
+
+/* Pressed button (inset) */
+box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 2px rgba(0,0,0,0.2);
+
+/* No shadow (reset) */
+box-shadow: none;</pre>
+
+        <h3>Ombre intérieure en CSS (box-shadow inset)</h3>
+        <p>Le mot-clé <code>inset</code> déplace l'ombre à l'intérieur des limites de l'élément. C'est utile pour les états enfoncés des boutons, les effets de lueur interne et les éléments d'interface qui doivent paraître en creux dans la surface.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Input field focus ring using inset */
+.input:focus {
+  box-shadow:
+    inset 0 1px 3px rgba(0,0,0,0.15),
+    0 0 0 3px rgba(124,111,255,0.25);
+}
+
+/* Inner glow */
+.glow-card {
+  box-shadow: inset 0 0 30px rgba(124,111,255,0.2);
+}</pre>
+
+        <p>Une <strong>ombre interne</strong> est simplement un <code>box-shadow</code> avec le mot-clé <code>inset</code>. Pour placer l’ombre interne sur un seul côté, décalez-la vers ce côté et utilisez un étalement négatif égal au flou, afin qu’elle n’apparaisse pas sur les autres bords :</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Inner shadow on all sides */
+box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+
+/* Inner shadow on the top only */
+box-shadow: inset 0 8px 8px -8px rgba(0,0,0,0.5);
+
+/* Inner shadow on the bottom only */
+box-shadow: inset 0 -8px 8px -8px rgba(0,0,0,0.5);
+
+/* Inner shadow on the left and right */
+box-shadow:
+  inset 8px 0 8px -8px rgba(0,0,0,0.5),
+  inset -8px 0 8px -8px rgba(0,0,0,0.5);
+
+/* Inner and outer shadow together */
+box-shadow:
+  inset 0 2px 4px rgba(0,0,0,0.2),
+  0 4px 12px rgba(0,0,0,0.15);</pre>
+        <p>Astuce : activez <strong>Inset</strong> pour une couche dans le générateur ci-dessus afin de prévisualiser n'importe quelle ombre interne avant de la copier.</p>
+
+        <h3>Ombres multicouches pour plus de réalisme</h3>
+        <p>Les objets du monde réel projettent des ombres complexes composées de plusieurs éléments : une ombre nette proche et une ombre douce et diffuse plus éloignée. Superposer deux ombres proches imite cela et donne une profondeur bien plus réaliste qu'une seule couche.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Layered realistic shadow (low elevation) */
+.card {
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.07),
+    0 2px 4px rgba(0,0,0,0.07),
+    0 4px 8px rgba(0,0,0,0.07);
+}
+
+/* High elevation — modal/dialog */
+.modal {
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.08),
+    0 8px 16px rgba(0,0,0,0.1),
+    0 24px 48px rgba(0,0,0,0.12);
+}</pre>
+
+        <h3>Animer box-shadow</h3>
+        <p>box-shadow peut être animé en transition, mais c'est coûteux car cela déclenche une repeinture à chaque image. Pour des effets de survol animés, une astuce de performance consiste à pré-rendre l'ombre avec <code>opacity: 0</code> sur un pseudo-élément et à l'afficher en fondu, plutôt que d'animer box-shadow directement.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Simple transition (OK for occasional use) */
+.card {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: box-shadow 0.25s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}</pre>
+
+        <h3>Box Shadow d’un seul côté (bas, haut, gauche ou droite)</h3>
+        <p>Une ombre normale s’affiche de tous les côtés atteints par le flou. Pour l’afficher d’un seul côté, poussez-la avec le décalage et ramenez-la avec un <strong>étalement négatif</strong> à peu près égal au flou. L’étalement négatif réduit l’ombre pour qu’elle ne dépasse pas des trois autres bords.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Bottom only */
+box-shadow: 0 8px 6px -6px rgba(0,0,0,0.35);
+
+/* Top only */
+box-shadow: 0 -8px 6px -6px rgba(0,0,0,0.35);
+
+/* Right only */
+box-shadow: 8px 0 6px -6px rgba(0,0,0,0.35);
+
+/* Left only */
+box-shadow: -8px 0 6px -6px rgba(0,0,0,0.35);
+
+/* Top and bottom only (two layers) */
+box-shadow:
+  0 8px 6px -6px rgba(0,0,0,0.35),
+  0 -8px 6px -6px rgba(0,0,0,0.35);</pre>
+        <p>Augmentez le décalage pour allonger l'ombre, et gardez un étalement d'environ moins la valeur du flou pour que les côtés restent nets. C'est la méthode habituelle pour ajouter une ombre sous un en-tête ou une barre de navigation collants.</p>
+
+        <h3>Utiliser box-shadow comme bordure ou contour</h3>
+        <p>Une ombre sans décalage, sans flou et avec un étalement positif dessine un anneau plein autour de l’élément. Contrairement à une vraie bordure, elle n’occupe aucune place : l’ajouter ou l’animer ne décale jamais la mise en page.</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* 2px ring outside the element */
+box-shadow: 0 0 0 2px #7c6fff;
+
+/* 2px ring inside the element */
+box-shadow: inset 0 0 0 2px #7c6fff;
+
+/* Two rings: white gap, then colour */
+box-shadow: 0 0 0 2px #fff, 0 0 0 4px #7c6fff;
+
+/* Bottom "border" only */
+box-shadow: inset 0 -2px 0 #7c6fff;</pre>
+        <ul>
+          <li><strong>border</strong> fait partie du modèle de boîte, peut différer selon les côtés et modifie la taille de l’élément, sauf si vous utilisez <code>box-sizing: border-box</code>.</li>
+          <li><strong>box-shadow</strong> n’affecte pas la mise en page, suit <code>border-radius</code>, peut empiler plusieurs anneaux et s’anime en douceur au survol.</li>
+          <li><strong>outline</strong> n’affecte pas non plus la mise en page et c’est ce qu’utilisent les navigateurs pour le focus clavier. Si vous le remplacez par un anneau en box-shadow, conservez un style de focus visible pour l’accessibilité.</li>
+        </ul>
+
+        <h3>Pourquoi mon box-shadow ne fonctionne-t-il pas ?</h3>
+        <ul>
+          <li><strong>Un parent a <code>overflow: hidden</code>.</strong> L'ombre est dessinée à l'extérieur de l'élément et se retrouve coupée. Ajoutez du padding au parent, ou déplacez l'ombre sur le parent.</li>
+          <li><strong>Un élément voisin la recouvre.</strong> Les éléments placés plus loin dans la page se dessinent par-dessus les précédents. Ajoutez <code>position: relative</code> et un <code>z-index</code> à l'élément portant l'ombre.</li>
+          <li><strong>L’ombre est invisible sur l’arrière-plan.</strong> Une ombre noire de faible opacité disparaît sur les arrière-plans sombres. Utilisez une ombre plus foncée, ou une lueur claire à la place.</li>
+          <li><strong>Une faute de frappe invalide toute la règle.</strong> Chaque longueur autre que <code>0</code> nécessite une unité (<code>4px</code>, pas <code>4</code>), et les ombres multiples doivent être séparées par des virgules.</li>
+          <li><strong>Les coins arrondis ne correspondent pas.</strong> L’ombre suit le <code>border-radius</code> de l’élément sur lequel elle est appliquée. Si l’arrondi est sur un élément enfant, une image par exemple, ajoutez le même rayon à l’élément qui porte l’ombre.</li>
+          <li><strong>C'est un élément en ligne.</strong> Sur un <code>&lt;span&gt;</code> ou un <code>&lt;a&gt;</code>, l'ombre enveloppe chaque ligne séparément. Utilisez <code>display: inline-block</code> ou <code>block</code>.</li>
+          <li><strong>C'est dans un e-mail.</strong> De nombreux clients de messagerie, dont Outlook pour ordinateur, ignorent box-shadow. Utilisez plutôt une bordure ou une image.</li>
+        </ul>
+
+        <h3>Box-shadow dégradée</h3>
+        <p><code>box-shadow</code> n'accepte qu'une seule couleur par couche : ce ne peut donc pas être un dégradé. Pour obtenir une lueur colorée en dégradé, placez un dégradé flouté derrière l'élément avec un pseudo-élément :</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">.card {
+  position: relative;
+  isolation: isolate;        /* keeps the glow behind this card only */
+  border-radius: 16px;
+  background: #fff;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #7c6fff, #ff6fb0);
+  filter: blur(20px);
+  transform: translateY(8px);
+}</pre>
+
+        <h3>Box Shadow dans Tailwind CSS et React Native</h3>
+        <p><strong>Tailwind CSS</strong> inclut des utilitaires <code>shadow-*</code> prêts à l’emploi, et <code>shadow-none</code> supprime une ombre. Les tailles exactes de l’échelle diffèrent selon les versions de Tailwind ; consultez donc la documentation de celle que vous utilisez. Toute ombre créée avec ce générateur fonctionne comme valeur arbitraire, avec des underscores à la place des espaces :</p>
+        <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">&lt;div class="shadow-[0_8px_24px_rgba(0,0,0,0.12)]"&gt;...&lt;/div&gt;</pre>
+        <p><strong>React Native</strong> n’utilise traditionnellement pas la propriété CSS box-shadow. Sur iOS, vous définissez <code>shadowColor</code>, <code>shadowOffset</code>, <code>shadowOpacity</code> et <code>shadowRadius</code> ; sur Android, vous définissez <code>elevation</code>. Les versions récentes de React Native acceptent aussi un style <code>boxShadow</code> ; vérifiez donc ce que prend en charge votre version.</p>
+
+        <h3>Compatibilité des navigateurs</h3>
+        <p>box-shadow est pris en charge partout depuis 2011 — il s'utilise sans aucun risque, sans préfixe ni repli. Il respecte <code>border-radius</code>, mais ne suit PAS les formes de <code>clip-path</code> (utilisez <code>filter: drop-shadow()</code> pour cela).</p>
+        <table class="info-table" style="width:100%;border-collapse:collapse;font-size:0.82rem;margin:8px 0 16px;">
+          <tr style="background:var(--surface2)"><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Fonctionnalité</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Chrome</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Firefox</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Safari</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Edge</th></tr>
+          <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">box-shadow</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">10+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">4+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">5.1+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">12+</td></tr>
+          <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">ombres inset</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">10+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">4+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">5.1+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">12+</td></tr>
+          <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">multi-couches</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">10+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">4+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">5.1+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">12+</td></tr>
+          <tr><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Animation de box-shadow</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">26+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">16+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">7+</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">12+</td></tr>
+        </table>
+
+        <h3>Foire aux questions</h3>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Comment créer une ombre de neumorphisme en CSS ?</summary><div class="faq-body"><p>Empilez deux ombres de directions opposées, l'une sombre en bas à droite et l'autre claire en haut à gauche, sur un arrière-plan identique à celui de l'élément. Exemple : <code>box-shadow: 8px 8px 16px #b8b9be, -8px -8px 16px #ffffff</code>. L'élément doit avoir la même couleur d'arrière-plan que son parent pour obtenir un aspect doux et encastré.</p></div></details>
+          <details class="faq-item"><summary>Quelle est la différence entre box-shadow inset et outset ?</summary><div class="faq-body"><p>Les ombres par défaut (outset) se projettent vers l’extérieur depuis le bord de l’élément. Ajouter le mot-clé <code>inset</code> retourne l’ombre vers l’intérieur, ce qui donne l’impression que l’élément est enfoncé ou en creux. Les ombres inset sont utiles pour les anneaux de focus des champs de saisie, les états enfoncés de boutons et les panneaux d’interface en creux.</p></div></details>
+          <details class="faq-item"><summary>Comment créer une drop shadow douce ?</summary><div class="faq-body"><p>Utilisez un petit décalage Y, un grand rayon de flou et une faible opacité : <code>box-shadow: 0 8px 24px rgba(0,0,0,0.08)</code>. L'essentiel est un flou important avec une faible opacité. Superposez une seconde ombre plus serrée pour plus de profondeur : <code>box-shadow: 0 8px 24px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.06)</code>.</p></div></details>
+          <details class="faq-item"><summary>Puis-je animer box-shadow ?</summary><div class="faq-body"><p>Oui, mais c'est coûteux — animer box-shadow force une repeinture à chaque image. Pour de bonnes performances, animez l'<code>opacity</code> d'un pseudo-élément portant l'ombre, ou utilisez <code>transform: scale()</code> pour simuler les changements d'élévation. La section sur l'animation de box-shadow ci-dessus présente le schéma optimisé.</p></div></details>
+          <details class="faq-item"><summary>box-shadow ou filter: drop-shadow — lequel utiliser ?</summary><div class="faq-body"><p>Utilisez <strong>box-shadow</strong> pour les éléments d'interface rectangulaires (cartes, boutons, panneaux) — c'est plus rapide et cela respecte border-radius. Utilisez <strong>filter: drop-shadow()</strong> pour les formes irrégulières — il suit les zones transparentes des PNG et les bords de clip-path, ce que box-shadow ne sait pas faire. Pour la plupart des interfaces, box-shadow est le bon choix.</p></div></details>
+          <details class="faq-item"><summary>Comment ajouter plusieurs ombres à un même élément ?</summary><div class="faq-body"><p>Séparez-les par des virgules dans une seule déclaration <code>box-shadow</code>. Chaque ombre est dessinée de haut en bas : la première ombre listée apparaît au-dessus. Superposer 2 à 4 ombres produit une profondeur réaliste : une ombre intérieure serrée pour le bord, plus une ombre extérieure plus large pour l’élévation ambiante.</p></div></details>
+          <details class="faq-item"><summary>Comment ajouter une box-shadow uniquement en bas ?</summary><div class="faq-body"><p>Décalez l'ombre vers le bas et utilisez un étalement négatif d'environ la taille du flou, pour qu'elle ne dépasse pas sur les autres côtés : <code>box-shadow: 0 8px 6px -6px rgba(0,0,0,0.35)</code>.</p></div></details>
+          <details class="faq-item"><summary>Puis-je utiliser box-shadow à la place d’une bordure ?</summary><div class="faq-body"><p>Oui. <code>box-shadow: 0 0 0 2px #7c6fff</code> dessine un anneau de 2px qui n'occupe aucune place et ne décale donc jamais la mise en page. Ajoutez <code>inset</code> pour le dessiner à l'intérieur de l'élément.</p></div></details>
+          <details class="faq-item"><summary>Pourquoi mon box-shadow ne s'affiche-t-il pas ?</summary><div class="faq-body"><p>Les causes les plus courantes sont un parent avec <code>overflow: hidden</code> qui la découpe, un élément voisin peint par-dessus, une ombre trop pâle pour l'arrière-plan, ou une unité manquante, comme <code>4</code> au lieu de <code>4px</code>.</p></div></details>
+          <details class="faq-item"><summary>Comment supprimer une box-shadow ?</summary><div class="faq-body"><p>Définissez <code>box-shadow: none</code>. Avec Tailwind CSS, utilisez la classe <code>shadow-none</code>.</p></div></details>
+          <details class="faq-item"><summary>Une box-shadow peut-elle être un dégradé ?</summary><div class="faq-body"><p>Pas directement, car chaque couche d'ombre n'accepte qu'une seule couleur. Placez plutôt derrière l'élément un dégradé flouté, avec un pseudo-élément <code>::after</code>.</p></div></details>
+        </div>
+
+        <p>Besoin d'une ombre qui suit la forme réelle d'un élément plutôt que sa boîte englobante ? Utilisez plutôt notre <a href="../css-filter/css-filter.html">générateur de filtres CSS</a> avec <code>drop-shadow()</code>.</p>
+
+        <h3>Modèles d'ombres prêts à l'emploi</h3>
+        <p>Des ombres à copier-coller pour les composants d’interface les plus courants. Collez-les directement dans votre projet : toutes utilisent <code>rgba()</code> pour fonctionner aussi bien sur fond clair que sombre.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 24px;">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:8px;">Carte : légère élévation</div>
+            <pre style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:#a8b8ff;overflow-x:auto;margin:0;">box-shadow:
+  0 1px 3px rgba(0,0,0,.08),
+  0 4px 12px rgba(0,0,0,.06);</pre>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:8px;">Modale / boîte de dialogue</div>
+            <pre style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:#a8b8ff;overflow-x:auto;margin:0;">box-shadow:
+  0 8px 32px rgba(0,0,0,.22),
+  0 2px 8px rgba(0,0,0,.12);</pre>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:8px;">Bouton — état de survol</div>
+            <pre style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:#a8b8ff;overflow-x:auto;margin:0;">box-shadow:
+  0 4px 14px rgba(124,111,255,.4),
+  0 1px 4px rgba(0,0,0,.12);</pre>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:8px;">Anneau de focus</div>
+            <pre style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:#a8b8ff;overflow-x:auto;margin:0;">box-shadow:
+  0 0 0 3px rgba(124,111,255,.3),
+  0 1px 3px rgba(0,0,0,.1);</pre>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:8px;">Menu déroulant / Infobulle</div>
+            <pre style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:#a8b8ff;overflow-x:auto;margin:0;">box-shadow:
+  0 2px 6px rgba(0,0,0,.1),
+  0 8px 24px rgba(0,0,0,.08);</pre>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:8px;">Lueur néon (interface sombre)</div>
+            <pre style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:#a8b8ff;overflow-x:auto;margin:0;">box-shadow:
+  0 0 0 1px #7c6fff,
+  0 0 20px rgba(124,111,255,.5);</pre>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:8px;">Champ de saisie — en creux</div>
+            <pre style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:#a8b8ff;overflow-x:auto;margin:0;">box-shadow:
+  inset 0 1px 3px rgba(0,0,0,.15),
+  inset 0 1px 1px rgba(0,0,0,.1);</pre>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:8px;">Réaliste en couches (3 niveaux)</div>
+            <pre style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:#a8b8ff;overflow-x:auto;margin:0;">box-shadow:
+  0 1px 2px rgba(0,0,0,.07),
+  0 4px 8px rgba(0,0,0,.07),
+  0 12px 24px rgba(0,0,0,.07);</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  <!-- TRANS_INFO_END -->
+    
+    <div class="last-updated-badge">
+      Outil mis à jour le : <time datetime="2026-05-09">mai 2026</time>
+    </div>
+  <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="f-logo">CSSTools.io</div>
+          <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p>
+        </div>
+        <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../gradient/gradient.html"><span class="tool-icon" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon" aria-hidden="true">▥</span><span>Bordure dégradée</span></a></li>
+          <li><a href="box-shadow.html"><span class="tool-icon" aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+          <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon" aria-hidden="true">◑</span><span>Drop Shadow</span></a></li>
+          <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon" aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+          <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon" aria-hidden="true">T</span><span>Text Shadow</span></a></li>
+          <li><a href="../css-filter/css-filter.html"><span class="tool-icon" aria-hidden="true">◐</span><span>Filtres CSS</span></a></li>
+          <li><a href="../clip-path/clip-path.html"><span class="tool-icon" aria-hidden="true">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon" aria-hidden="true">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/about"><span aria-hidden="true">ℹ</span> À propos</a></li>
+          <li><a href="https://csstools.io/contact"><span aria-hidden="true">✉</span> Contact</a></li>
+          <li><a href="https://csstools.io/terms"><span aria-hidden="true">📄</span> Conditions d'utilisation</a></li>
+          <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+          <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+        <div class="footer-legal">
+          <a href="https://csstools.io/about">À propos</a> <a href="https://csstools.io/contact">Contact</a> <a href="https://csstools.io/terms">Conditions d'utilisation</a> <a href="https://csstools.io/privacy">Politique de confidentialité</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://csstools.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Box Shadow Generator", "item": "https://csstools.io/box-shadow" }
+      ]
+    }
+    </script>
+  
+  
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"How do I create a neumorphism shadow in CSS?","acceptedAnswer":{"@type":"Answer","text":"Stack two shadows with opposite directions — one dark below-right, one light above-left, both on a background that matches the element. Example: box-shadow: 8px 8px 16px #b8b9be, -8px -8px 16px #ffffff. The element should share the same background color as its parent for the soft, embedded look."}},
+      {"@type":"Question","name":"What's the difference between inset and outset box-shadow?","acceptedAnswer":{"@type":"Answer","text":"Default (outset) shadows project outward from the element's edge. Adding the inset keyword flips the shadow inward, making the element appear pressed in or recessed. Inset shadows are useful for input field focus rings, pressed button states and recessed UI panels."}},
+      {"@type":"Question","name":"How do I make a soft drop shadow?","acceptedAnswer":{"@type":"Answer","text":"Use a small Y offset, a large blur radius, and low opacity: box-shadow: 0 8px 24px rgba(0,0,0,0.08). The key is high blur with low opacity. Stack a second tighter shadow for added depth."}},
+      {"@type":"Question","name":"Can I animate box-shadow?","acceptedAnswer":{"@type":"Answer","text":"Yes, but it's expensive — animating box-shadow forces a repaint every frame. For smooth performance, animate the opacity of a pseudo-element with the shadow on it, or use transform: scale() to fake elevation changes."}},
+      {"@type":"Question","name":"box-shadow vs filter: drop-shadow — which should I use?","acceptedAnswer":{"@type":"Answer","text":"Use box-shadow for rectangular UI elements (cards, buttons, panels) — it's faster and respects border-radius. Use filter: drop-shadow() for irregular shapes — it follows transparent areas in PNGs and clip-path edges, which box-shadow can't do."}},
+      {"@type":"Question","name":"How do I add multiple shadows to one element?","acceptedAnswer":{"@type":"Answer","text":"Comma-separate them in a single box-shadow declaration. Each shadow renders top-down — the first shadow listed appears on top. Layering 2-4 shadows produces realistic depth."}},
+      {"@type":"Question","name":"How do I add a box shadow to the bottom only?","acceptedAnswer":{"@type":"Answer","text":"Offset the shadow downwards and use a negative spread about the size of the blur, so it can’t show on the other sides: box-shadow: 0 8px 6px -6px rgba(0,0,0,0.35)."}},
+      {"@type":"Question","name":"Can I use box-shadow instead of a border?","acceptedAnswer":{"@type":"Answer","text":"Yes. box-shadow: 0 0 0 2px #7c6fff draws a 2px ring that takes up no space, so it never shifts the layout. Add inset to draw it inside the element instead."}},
+      {"@type":"Question","name":"Why is my box-shadow not showing?","acceptedAnswer":{"@type":"Answer","text":"The most common causes are a parent with overflow: hidden clipping it, a neighbouring element painted on top, a shadow too faint for the background, or a missing unit such as 4 instead of 4px."}},
+      {"@type":"Question","name":"How do I remove a box shadow?","acceptedAnswer":{"@type":"Answer","text":"Set box-shadow: none. In Tailwind CSS, use the shadow-none class."}},
+      {"@type":"Question","name":"Can a box-shadow be a gradient?","acceptedAnswer":{"@type":"Answer","text":"Not directly, because each shadow layer takes one colour. Place a blurred gradient behind the element with a ::after pseudo-element instead."}}
+    ]
+  }
+  </script>
+
+  <script>
+  </script>
+
+  <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+
+  <script>
+  /* ── Test in HTML Viewer ───────────────────────────────────── */
+  (function(){
+    var TOOL = "Box Shadow Generator";
+    function b64u(s){var b=new TextEncoder().encode(s),bin='';for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    function page(base, css, html, bodyCss){
+      return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + TOOL + ' test</title>\n  <style>\n'
+        + '    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; ' + bodyCss + ' }\n'
+        + '    /* Demo styles: change or remove these */\n' + base.replace(/^/gm,'    ') + '\n\n'
+        + '    /* Your CSS from the ' + TOOL + ' */\n' + css.trim().replace(/^/gm,'    ') + '\n  </style>\n</head>\n<body>\n'
+        + html.replace(/^/gm,'  ') + '\n</body>\n</html>';
+    }
+    function build(){ return page('.element {\n  width: 220px;\n  height: 140px;\n  background: #ffffff;\n  border-radius: 12px;\n  display: grid;\n  place-items: center;\n  color: #333;\n}', document.getElementById('codeBlock').textContent, '<div class="element">Your element</div>', 'background: #f4f4f8;'); }
+    window.openInViewer = function(e){
+      if(e) e.preventDefault();
+      var url = '/html-viewer#code=' + b64u(build()) + '&from=' + encodeURIComponent(TOOL);
+      window.open(url, '_blank', 'noopener');
+      return false;
+    };
+  })();
+  </script>
+</body>
+</html>

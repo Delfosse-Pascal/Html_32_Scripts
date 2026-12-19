@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de border-radius CSS — Fantaisie et asymétrique</title>
+    <meta name="description" content="Créez visuellement des formes avec border-radius CSS, des simples coins arrondis aux formes organiques totalement asymétriques. Génère instantanément les valeurs abrégées et par coin.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="border-radius.html">
+  <link rel="alternate" hreflang="x-default" href="border-radius.html">
+  <link rel="alternate" hreflang="en" href="border-radius.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/border-radius">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/border-radius">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/border-radius">
+                                                    <meta property="og:title" content="Générateur de border-radius CSS — Fantaisie et asymétrique">
+    <meta property="og:description" content="Créez visuellement des formes avec border-radius CSS, des simples coins arrondis aux formes organiques totalement asymétriques. Copiez instantanément les valeurs abrégées.">
+    <meta property="og:image" content="https://csstools.io/OgImage.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csstools.io/border-radius">
+    <meta property="og:site_name" content="CSSTools.io">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Générateur de border-radius CSS — Fantaisie et asymétrique">
+    <meta name="twitter:description" content="Créez visuellement des formes avec border-radius CSS, des simples coins arrondis aux formes organiques totalement asymétriques. Copiez instantanément les valeurs abrégées.">
+    <meta name="twitter:image" content="https://csstools.io/OgImage.png">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link href="fonts.css" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CSSTools.io",
+      "url": "https://csstools.io/",
+      "description": "Online CSS tools for developers and designers."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CSS Border Radius Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Online CSS border radius generator. Visually control all four corners independently and copy the CSS instantly.",
+      "url": "https://csstools.io/border-radius"
+    }
+    </script>
+    <meta name="keywords" content="css border radius generator, border radius tool, rounded corners css, css border-radius, elliptical border radius, pill shape css">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28;
+        --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0;
+        --accent: #7c6fff; --accent2: #ff6fb0;
+        --font: "Syne", sans-serif; --mono: "DM Mono", monospace;
+      }
+      :root.light {
+        --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2;
+        --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a;
+        --accent: #6c5ce7; --accent2: #e84393;
+      }
+      :root.light header { background: rgba(255,255,255,0.88); }
+      .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; flex-shrink: 0; margin-left: 8px; }
+      .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+      .theme-toggle .icon-sun { display: none; }
+      .theme-toggle .icon-moon { display: block; }
+      :root.light .theme-toggle .icon-sun { display: block; }
+      :root.light .theme-toggle .icon-moon { display: none; }
+      body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; }
+      .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; transition: top 0.2s; }
+      .skip-link:focus { top: 0; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+      .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      nav { display: flex; gap: 6px; }
+      .nav-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.18s; letter-spacing: 0.04em; font-family: var(--font); }
+      .nav-link:hover { color: var(--text); border-color: var(--accent); }
+      .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+      .badge { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+      main { flex: 1; display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
+      .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; }
+      .section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+      .control-group { display: flex; flex-direction: column; gap: 14px; }
+      .control-row { display: flex; align-items: center; gap: 10px; }
+      .control-name { font-size: 0.72rem; font-weight: 600; color: var(--muted); min-width: 80px; }
+      .control-val { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); min-width: 42px; text-align: right; }
+      input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 4px; background: var(--border); outline: none; cursor: pointer; }
+      input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 2px solid #fff; box-shadow: 0 2px 8px rgba(124,111,255,0.4); cursor: pointer; transition: transform 0.1s; }
+      input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+      .toggle-row { display: flex; align-items: center; justify-content: space-between; }
+      .toggle-label { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+      .toggle { position: relative; width: 40px; height: 22px; }
+      .toggle input { opacity: 0; width: 0; height: 0; }
+      .toggle-slider { position: absolute; inset: 0; background: var(--border); border-radius: 22px; cursor: pointer; transition: 0.2s; }
+      .toggle-slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: 0.2s; }
+      .toggle input:checked + .toggle-slider { background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+      .toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+
+      /* Type tabs */
+      .type-tabs { display: flex; gap: 6px; margin-bottom: 4px; }
+      .type-tab { flex: 1; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 8px 6px; border-radius: 8px; cursor: pointer; transition: all 0.18s; text-align: center; letter-spacing: 0.03em; }
+      .type-tab:hover { color: var(--text); border-color: var(--accent); }
+      .type-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+
+      /* Presets */
+      .presets-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .preset { height: 44px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; background: var(--surface2); transition: all 0.18s; display: flex; align-items: center; justify-content: center; }
+      .preset:hover { border-color: var(--accent); transform: scale(1.04); }
+      .preset.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(124,111,255,0.3); }
+      .preset-inner { background: linear-gradient(135deg, var(--accent), var(--accent2)); width: 28px; height: 20px; }
+
+      /* Corner diagram */
+      .corner-diagram { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .corner-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; cursor: pointer; transition: all 0.15s; text-align: left; }
+      .corner-btn:hover { border-color: var(--accent); }
+      .corner-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface2)); }
+      .corner-btn-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+      .corner-btn-val { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); font-weight: 500; }
+
+      /* Preview */
+      .preview-panel { display: flex; flex-direction: column; }
+      .preview-box { flex: 1; min-height: 360px; display: flex; align-items: center; justify-content: center; position: relative; background: #1a1a2e; }
+      .preview-bg-btns { position: absolute; top: 16px; right: 16px; display: flex; gap: 6px; }
+      .bg-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; transition: transform 0.15s; }
+      .bg-btn:hover { transform: scale(1.15); border-color: white; }
+      .preview-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.2); position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+      #previewShape { width: 180px; height: 120px; background: linear-gradient(135deg, var(--accent), var(--accent2)); transition: border-radius 0.2s; }
+
+      /* Corner handle overlays */
+      .corner-handles { position: absolute; pointer-events: none; }
+
+      .code-section { background: var(--surface); border-top: 1px solid var(--border); padding: 18px 24px; }
+      .code-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .copy-btn { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-family: var(--font); font-size: 0.75rem; font-weight: 700; border: none; padding: 8px 18px; border-radius: 8px; cursor: pointer; transition: all 0.18s; }
+      .copy-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+      .copy-btn.copied { background: #22c55e; }
+      .code-block { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-family: var(--mono); font-size: 0.76rem; color: #a8b8ff; line-height: 1.7; overflow-x: auto; white-space: pre; }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+      /* Info + footer */
+      .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 32px; }
+      .info-inner { max-width: 1100px; margin: 0 auto; }
+      .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+      .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+      .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; color: var(--text); }
+      footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; }
+      .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+      .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+      .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+      .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+      .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+      .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+      .footer-links a:hover { opacity: 1; }
+      .tool-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+      .icon-gradient { background: linear-gradient(135deg, #7c6fff, #ff6fb0); }
+      .icon-shadow { background: linear-gradient(135deg, #1c1c28, #3a3a5c); border: 1px solid #3a3a5c; }
+      .icon-glass { background: linear-gradient(135deg, rgba(124,111,255,0.25), rgba(255,111,176,0.25)); border: 1px solid rgba(255,255,255,0.15); }
+      .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+      .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+      .footer-legal { display: flex; gap: 16px; }
+      .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+      .footer-legal a:hover { color: var(--text); }
+      .last-updated-badge { text-align: center; padding: 8px; font-size: 0.68rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; border-top: 1px solid var(--border); }
+      .last-updated-badge time { color: var(--accent); font-weight: 600; }
+      .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+      .howto-list li { margin-bottom: 6px; }
+      .howto-list strong { color: var(--text); }
+      .faq-list { max-width: 760px; margin: 8px 0 24px; }
+      .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+      .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; }
+      .faq-item[open] summary::after { content: '−'; }
+      .faq-item summary:hover { color: var(--accent); }
+      .faq-body { padding: 0 18px 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+      .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+      .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+      /* Mobile */
+      @media (max-width: 900px) {
+        main { grid-template-columns: 1fr; min-height: auto; }
+        .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px; max-height: none; overflow-y: visible; }
+        .preview-panel { min-height: 50vh; }
+        .preview-box { min-height: 250px; }
+        .code-section { padding: 16px; }
+        .code-block { font-size: 0.72rem; padding: 14px; }
+      }
+      @media (max-width: 768px) {
+        header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.05rem; }
+        nav { gap: 4px; flex-wrap: wrap; width: 100%; order: 3; }
+        .nav-link { font-size: 0.62rem; padding: 5px 9px; border-radius: 6px; }
+        .badge { display: none; }
+        .theme-toggle { width: 32px; height: 32px; font-size: 0.9rem; }
+        .sidebar { padding: 16px; gap: 18px; }
+        .type-tabs { gap: 4px; }
+        .type-tab { font-size: 0.68rem; padding: 7px 4px; }
+        .presets-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .preset { height: 38px; }
+        .preview-box { min-height: 220px; }
+        .code-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+        .copy-btn { width: 100%; text-align: center; justify-content: center; }
+        .info-section { padding: 36px 16px; }
+        .info-inner h2 { font-size: 1.15rem; }
+        .info-inner p { font-size: 0.82rem; }
+        .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+        .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .last-updated-badge { font-size: 0.62rem; }
+      }
+      @media (max-width: 480px) {
+        nav { gap: 3px; }
+        .nav-link { font-size: 0.58rem; padding: 4px 7px; }
+        .preview-box { min-height: 180px; }
+        .corner-diagram { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      }
+
+      /* Hamburger nav */
+      .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+      .nav-hamburger:hover { border-color: var(--accent); }
+      .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+      .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+      .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+      @media (max-width: 860px) {
+        header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; }
+        .nav-hamburger { display: flex; }
+        nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+        nav.mobile-open { max-height: 80vh; overflow-y: auto; }
+        nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+        nav .nav-link:last-of-type { border-bottom: none !important; }
+        nav .nav-link.active, nav .nav-link[aria-current=page] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; }
+        .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; }
+      }
+
+      /* Sidebar nav */
+      :root { --sb-w: 240px; }
+      #navSidebar { position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important; height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important; background: var(--surface) !important; border-right: 1px solid var(--border) !important; border-bottom: none !important; padding: 0 !important; display: flex !important; flex-direction: column !important; z-index: 200; transform: translateX(calc(-1 * var(--sb-w))); transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important; }
+      body.sb-open #navSidebar { transform: translateX(0); }
+      #sbTab { position: fixed; top: 16px; right: 16px; z-index: 201; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; width: 44px; height: 44px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; transition: background .15s, border-color .15s, box-shadow .15s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+      #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+      #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+      body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+      body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+      .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+      .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+      .sb-body::-webkit-scrollbar { width: 3px; }
+      .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+      .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+      .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+      .sb-link:hover { color: var(--text); background: var(--surface2); }
+      .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+      .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+      .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+      .sb-link:hover .sb-icon { background: var(--border); }
+      .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+      .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+      .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+      .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+      .sb-theme-btn .icon-sun { display: none; }
+      .sb-theme-btn .icon-moon { display: inline; }
+      :root.light .sb-theme-btn .icon-sun { display: inline; }
+      :root.light .sb-theme-btn .icon-moon { display: none; }
+      #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+      #sbOverlay.visible { display: block; }
+      #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+      :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+      .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      .sbtb-right { display: flex; gap: 8px; align-items: center; }
+      .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+      .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+      body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+      body.sb-open { padding-left: var(--sb-w); }
+      @media (max-width: 768px) {
+        body, body.sb-open { padding-left: 0 !important; }
+        #sbTopBar { display: flex; }
+        #sbTab { display: none; }
+        #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+        body.sb-open #navSidebar { transform: translateX(0) !important; }
+      }
+    </style>
+  
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+  <body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="border-radius.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/border-radius" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/border-radius" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/border-radius" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation">
+    <span class="hb"></span><span class="hb"></span><span class="hb"></span>
+  </button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <aside class="sidebar" aria-label="Contrôles du border radius">
+      <h1 class="section-label" style="font-size: 0.8rem; color: var(--text); margin-top: 0;">Générateur de border-radius CSS</h1>
+
+      <!-- Presets -->
+      <div>
+        <div class="section-label">Préréglages</div>
+        <div class="presets-grid" id="presetsGrid"></div>
+      </div>
+
+      <!-- Mode -->
+      <div>
+        <div class="section-label">Mode</div>
+        <div class="type-tabs">
+          <button class="type-tab active" id="tabUniform" onclick="setMode('uniform')">Uniform</button>
+          <button class="type-tab" id="tabIndividual" onclick="setMode('individual')">Individual</button>
+          <button class="type-tab" id="tabElliptical" onclick="setMode('elliptical')">Elliptical</button>
+        </div>
+      </div>
+
+      <!-- Uniform mode -->
+      <div id="uniformControls">
+        <div class="section-label">Tous les coins</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">Rayon</span> <input type="range" min="0" max="100" value="16" id="uniRadius" oninput="onUniform()"> <span class="control-val" id="uniRadiusVal">16px</span>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Utiliser des % (relatif)</span>
+            <label class="toggle">
+              <input type="checkbox" id="uniPercent" onchange="onUniform()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Individual corners -->
+      <div id="individualControls" style="display:none">
+        <div class="section-label">Coins</div>
+        <div class="corner-diagram" id="cornerDiagram">
+          <button class="corner-btn active" onclick="selectCorner('tl')" id="btn-tl">
+            <div class="corner-btn-label">En haut à gauche</div>
+            <div class="corner-btn-val" id="val-tl">16px</div>
+          </button>
+          <button class="corner-btn" onclick="selectCorner('tr')" id="btn-tr">
+            <div class="corner-btn-label">En haut à droite</div>
+            <div class="corner-btn-val" id="val-tr">16px</div>
+          </button>
+          <button class="corner-btn" onclick="selectCorner('bl')" id="btn-bl">
+            <div class="corner-btn-label">En bas à gauche</div>
+            <div class="corner-btn-val" id="val-bl">16px</div>
+          </button>
+          <button class="corner-btn" onclick="selectCorner('br')" id="btn-br">
+            <div class="corner-btn-label">En bas à droite</div>
+            <div class="corner-btn-val" id="val-br">16px</div>
+          </button>
+        </div>
+        <div class="control-group" style="margin-top:14px">
+          <div class="control-row">
+            <span class="control-name" id="activeCornerLabel">Haut gauche</span> <input type="range" min="0" max="100" value="16" id="cornerSlider" oninput="onCornerSlider()"> <span class="control-val" id="cornerSliderVal">16px</span>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Utiliser des % (relatif)</span>
+            <label class="toggle">
+              <input type="checkbox" id="indPercent" onchange="onCornerSlider()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elliptical -->
+      <div id="ellipticalControls" style="display:none">
+        <div class="section-label">Rayon elliptique</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">Horizontal</span>
+            <input type="range" min="0" max="100" value="50" id="ellH" oninput="onElliptical()">
+            <span class="control-val" id="ellHVal">50%</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">Vertical</span>
+            <input type="range" min="0" max="100" value="50" id="ellV" oninput="onElliptical()">
+            <span class="control-val" id="ellVVal">50%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview shape -->
+      <div>
+        <div class="section-label">Forme de l'aperçu</div>
+        <div class="type-tabs">
+          <button class="type-tab active" onclick="setShape('rect')">Rectangle</button>
+          <button class="type-tab" onclick="setShape('wide')">Wide</button>
+          <button class="type-tab" onclick="setShape('square')">Square</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="preview-panel">
+      <div class="preview-box" id="previewBox">
+        <div class="preview-bg-btns">
+          <div class="bg-btn" style="background:#1a1a2e" onclick="setBg('#1a1a2e')"></div>
+          <div class="bg-btn" style="background:#f0f0f5" onclick="setBg('#f0f0f5')"></div>
+          <div class="bg-btn" style="background:#ffffff" onclick="setBg('#ffffff')"></div>
+          <div class="bg-btn" style="background:#111827" onclick="setBg('#111827')"></div>
+        </div>
+        <div id="previewShape"></div>
+        <div class="preview-label">Aperçu du Border Radius</div>
+      </div>
+      <div class="code-section">
+        <div class="code-header">
+          <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);">CSS généré</div>
+          <span style="display:inline-flex;gap:8px;align-items:center;"><button class="copy-btn" id="copyBtn" onclick="copyCode()">Copier le code</button> <a href="../html-viewer/html-viewer.html" class="copy-btn" id="viewerBtn" onclick="return openInViewer(event)" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);text-decoration:none;display:inline-flex;align-items:center;" title="Ouvrir ce CSS dans une page de test en direct">&#9654; Tester dans le visualiseur HTML</a></span>
+        </div>
+        <div class="code-block" id="codeBlock"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var mode = 'uniform';
+    var shape = 'rect';
+    var activeCorner = 'tl';
+    var corners = { tl: 16, tr: 16, bl: 16, br: 16 };
+    var cornerLabels = { tl: 'Haut gauche', tr: 'Haut droit', bl: 'Bas gauche', br: 'Bas droit' };
+    var shapeMap = { rect: { w: '180px', h: '120px' }, wide: { w: '240px', h: '80px' }, square: { w: '120px', h: '120px' } };
+
+    var presets = [
+      { label: 'Aucun',    vals: [0, 0, 0, 0],       radii: '0px' },
+      { label: 'Léger',  vals: [4, 4, 4, 4],        radii: '4px' },
+      { label: 'Par défaut', vals: [8, 8, 8, 8],        radii: '8px' },
+      { label: 'Carte',    vals: [16, 16, 16, 16],    radii: '16px' },
+      { label: 'Grand',   vals: [24, 24, 24, 24],    radii: '24px' },
+      { label: 'Pilule',    vals: [999, 999, 999, 999],radii: '999px' },
+      { label: 'Onglet',     vals: [12, 12, 0, 0],      radii: '12px 12px 0 0' },
+      { label: 'Blob',    vals: [60, 30, 70, 20],    radii: '60% 30% 70% 20%', percent: true },
+    ];
+
+    function buildPresets() {
+      var grid = document.getElementById('presetsGrid');
+      grid.innerHTML = '';
+      presets.forEach(function(p, i) {
+        var el = document.createElement('div');
+        el.className = 'preset';
+        var inner = document.createElement('div');
+        inner.className = 'preset-inner';
+        var r = p.percent ? p.radii : p.radii;
+        inner.style.borderRadius = r;
+        el.appendChild(inner);
+        el.title = p.label;
+        el.onclick = function() { applyPreset(i); };
+        grid.appendChild(el);
+      });
+    }
+
+    function applyPreset(i) {
+      var p = presets[i];
+      document.querySelectorAll('.preset').forEach(function(el, j) { el.classList.toggle('active', j === i); });
+      if (p.percent) {
+        setMode('individual');
+        document.getElementById('indPercent').checked = true;
+        corners.tl = p.vals[0]; corners.tr = p.vals[1]; corners.bl = p.vals[2]; corners.br = p.vals[3];
+        updateCornerDisplay();
+        updatePreview();
+      } else {
+        var v = p.vals[0];
+        setMode('uniform');
+        document.getElementById('uniRadius').value = Math.min(v, 100);
+        document.getElementById('uniPercent').checked = false;
+        onUniform();
+      }
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById('uniformControls').style.display = m === 'uniform' ? '' : 'none';
+      document.getElementById('individualControls').style.display = m === 'individual' ? '' : 'none';
+      document.getElementById('ellipticalControls').style.display = m === 'elliptical' ? '' : 'none';
+      document.getElementById('tabUniform').classList.toggle('active', m === 'uniform');
+      document.getElementById('tabIndividual').classList.toggle('active', m === 'individual');
+      document.getElementById('tabElliptical').classList.toggle('active', m === 'elliptical');
+      updatePreview();
+    }
+
+    function setShape(s) {
+      shape = s;
+      document.querySelectorAll('.type-tabs')[1].querySelectorAll('.type-tab').forEach(function(t, i) {
+        t.classList.toggle('active', ['rect','wide','square'][i] === s);
+      });
+      var dims = shapeMap[s];
+      var el = document.getElementById('previewShape');
+      el.style.width = dims.w;
+      el.style.height = dims.h;
+    }
+
+    function onUniform() {
+      var v = parseInt(document.getElementById('uniRadius').value);
+      var pct = document.getElementById('uniPercent').checked;
+      var unit = pct ? '%' : 'px';
+      document.getElementById('uniRadiusVal').textContent = v + unit;
+      corners.tl = corners.tr = corners.bl = corners.br = v;
+      updatePreview();
+    }
+
+    function selectCorner(c) {
+      activeCorner = c;
+      document.querySelectorAll('.corner-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById('btn-' + c).classList.add('active');
+      document.getElementById('activeCornerLabel').textContent = cornerLabels[c];
+      document.getElementById('cornerSlider').value = corners[c];
+      var pct = document.getElementById('indPercent').checked;
+      document.getElementById('cornerSliderVal').textContent = corners[c] + (pct ? '%' : 'px');
+    }
+
+    function onCornerSlider() {
+      var v = parseInt(document.getElementById('cornerSlider').value);
+      var pct = document.getElementById('indPercent').checked;
+      var unit = pct ? '%' : 'px';
+      corners[activeCorner] = v;
+      document.getElementById('cornerSliderVal').textContent = v + unit;
+      updateCornerDisplay();
+      updatePreview();
+    }
+
+    function updateCornerDisplay() {
+      var pct = document.getElementById('indPercent') ? document.getElementById('indPercent').checked : false;
+      var unit = pct ? '%' : 'px';
+      ['tl','tr','bl','br'].forEach(function(c) {
+        document.getElementById('val-' + c).textContent = corners[c] + unit;
+      });
+    }
+
+    function onElliptical() {
+      var h = document.getElementById('ellH').value;
+      var v = document.getElementById('ellV').value;
+      document.getElementById('ellHVal').textContent = h + '%';
+      document.getElementById('ellVVal').textContent = v + '%';
+      updatePreview();
+    }
+
+    function getRadiusValue() {
+      if (mode === 'uniform') {
+        var v = document.getElementById('uniRadius').value;
+        var pct = document.getElementById('uniPercent').checked;
+        return v + (pct ? '%' : 'px');
+      } else if (mode === 'individual') {
+        var pct2 = document.getElementById('indPercent').checked;
+        var unit2 = pct2 ? '%' : 'px';
+        var tl = corners.tl + unit2;
+        var tr = corners.tr + unit2;
+        var br = corners.br + unit2;
+        var bl = corners.bl + unit2;
+        if (tl === tr && tr === br && br === bl) return tl;
+        if (tl === tr && bl === br) return tl + ' ' + bl;
+        return tl + ' ' + tr + ' ' + br + ' ' + bl;
+      } else {
+        var h = document.getElementById('ellH').value;
+        var v = document.getElementById('ellV').value;
+        return h + '% / ' + v + '%';
+      }
+    }
+
+    function updatePreview() {
+      var r = getRadiusValue();
+      document.getElementById('previewShape').style.borderRadius = r;
+      document.getElementById('codeBlock').textContent = '.element {\n  border-radius: ' + r + ';\n}';
+    }
+
+    function setBg(bg) { document.getElementById('previewBox').style.background = bg; }
+
+    function copyCode() {
+      navigator.clipboard.writeText(document.getElementById('codeBlock').textContent).then(function() {
+        var btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copié !';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+
+    buildPresets();
+    setShape('rect');
+    updatePreview();
+  </script>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Générateur de border-radius CSS</h2>
+      <p>La propriété <code>border-radius</code> arrondit les coins de la boîte de bordure d'un élément HTML. C'est l'une des propriétés CSS les plus utilisées, des coins discrets de 4px sur une carte aux boutons en forme de pilule et aux formes organiques de type blob. Ce générateur vous permet de contrôler visuellement les quatre coins, de passer des px aux % et de créer des formes elliptiques grâce à la syntaxe avancée avec <code>/</code>. Copiez instantanément le résultat sous forme de CSS propre, prêt pour la production.</p>
+      <p>Que vous construisiez un design system, stylisiez un bouton ou créiez une forme d'interface originale, cet outil supprime les approximations et vous montre le résultat en temps réel sur différentes formes d'éléments et couleurs d'arrière-plan.</p>
+
+      <h3>Comment utiliser ce générateur de border-radius</h3>
+      <ol class="howto-list">
+        <li><strong>Choisissez un préréglage</strong> — cliquez sur une vignette de la rangée Préréglages pour charger instantanément des valeurs courantes : carte (16px), pilule (999px), coins d'onglet ou forme de blob organique.</li>
+        <li><strong>Choisissez un mode</strong> — Uniforme applique le même rayon aux quatre coins. Individuel vous permet de contrôler chaque coin avec son propre curseur. Elliptique utilise la syntaxe <code>/</code> pour les formes ovales.</li>
+        <li><strong>Basculez entre px et %</strong> — px donne un coin fixe, indépendant de la taille de l’élément. % est relatif aux dimensions de l’élément et s’adapte à l’écran.</li>
+        <li><strong>Changez la forme d’aperçu</strong> — testez votre rayon sur un rectangle, une bannière large ou un carré pour voir le rendu selon différents rapports d’aspect.</li>
+        <li><strong>Changez l'arrière-plan</strong> — utilisez les pastilles de couleur en haut à droite de l'aperçu pour tester sur des fonds clairs, sombres et blancs.</li>
+        <li><strong>Copiez le CSS</strong> — cliquez sur Copier le code pour obtenir la déclaration CSS abrégée, prête à coller dans votre feuille de style.</li>
+      </ol>
+
+      <h3>Syntaxe de border-radius</h3>
+      <p>La propriété raccourcie suit le même ordre horaire que <code>margin</code> et <code>padding</code> : haut gauche, haut droit, bas droit, bas gauche. Le navigateur condense automatiquement la valeur lorsque des coins sont identiques ; vous avez donc rarement besoin d'écrire les quatre.</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* One value — all four corners equal */
+border-radius: 16px;
+
+/* Two values — top-left+bottom-right / top-right+bottom-left */
+border-radius: 16px 8px;
+
+/* Three values — top-left / top-right+bottom-left / bottom-right */
+border-radius: 16px 8px 4px;
+
+/* Four values — TL TR BR BL (clockwise from top-left) */
+border-radius: 8px 16px 24px 4px;</pre>
+
+      <h3>Propriétés détaillées</h3>
+      <p>Chaque coin peut être réglé individuellement avec les propriétés détaillées. Elles sont utiles pour modifier un seul coin dans un composant sans toucher aux autres, ou pour créer des design tokens.</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">border-top-left-radius: 16px;
+border-top-right-radius: 16px;
+border-bottom-right-radius: 0;
+border-bottom-left-radius: 0;
+/* Same as: border-radius: 16px 16px 0 0; (tab shape) */</pre>
+
+      <h3>Coins elliptiques avec la syntaxe /</h3>
+      <p>Une barre oblique sépare les rayons horizontaux des rayons verticaux, ce qui permet à chaque coin d’être une ellipse plutôt qu’un cercle. Les valeurs avant la barre définissent le rayon horizontal de chaque coin ; celles après, le rayon vertical. Cela ouvre une gamme de formes organiques bien plus large.</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Perfect circle on a square element */
+border-radius: 50%;
+
+/* Ellipse — flatter horizontally */
+border-radius: 50% / 25%;
+
+/* Organic blob — all different */
+border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+
+/* Pill / capsule — fully rounded ends */
+border-radius: 999px;</pre>
+
+      <h3>Recettes de design courantes</h3>
+      <p>Ce sont les motifs de border-radius les plus utilisés dans les design systems d'interface. Copiez-les et adaptez-les directement.</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Card — modern SaaS style */
+.card { border-radius: 16px; }
+
+/* Button — subtle rounding */
+.btn { border-radius: 8px; }
+
+/* Pill button */
+.btn-pill { border-radius: 999px; }
+
+/* Avatar / profile image circle */
+.avatar { border-radius: 50%; }
+
+/* Tab — rounded top only */
+.tab { border-radius: 10px 10px 0 0; }
+
+/* Badge / chip */
+.badge { border-radius: 6px; }
+
+/* Input field */
+.input { border-radius: 8px; }
+
+/* Modal dialog */
+.modal { border-radius: 20px; }</pre>
+
+      <h3>Animer border-radius</h3>
+      <p>border-radius est entièrement animable via les transitions et animations CSS. Son animation est relativement peu coûteuse car elle ne déclenche qu'une repeinture, pas un recalcul de la mise en page. Il convient donc aux effets de survol et aux formes qui se transforment.</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Hover morph from card to circle */
+.shape {
+  width: 120px;
+  height: 120px;
+  border-radius: 16px;
+  transition: border-radius 0.4s ease;
+}
+.shape:hover {
+  border-radius: 50%;
+}
+
+/* Pulsing blob animation */
+@keyframes blob {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50%       { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+.blob {
+  animation: blob 6s ease-in-out infinite;
+}</pre>
+
+      <h3>Compatibilité des navigateurs</h3>
+      <p>border-radius est pris en charge partout depuis 2011. Aucun préfixe fournisseur ni repli n'est nécessaire dans un projet moderne. La syntaxe elliptique avec <code>/</code>, les propriétés détaillées et les valeurs en pourcentage sont toutes aussi bien prises en charge.</p>
+      <table class="info-table">
+        <thead><tr><th>Fonctionnalité</th><th>Chrome</th><th>Firefox</th><th>Safari</th><th>Edge</th></tr></thead>
+        <tbody>
+          <tr><td>border-radius (basique)</td><td>4+</td><td>4+</td><td>5+</td><td>12+</td></tr>
+          <tr><td>Elliptique / syntaxe</td><td>4+</td><td>4+</td><td>5+</td><td>12+</td></tr>
+          <tr><td>Propriétés détaillées</td><td>4+</td><td>4+</td><td>5+</td><td>12+</td></tr>
+          <tr><td>valeurs en %</td><td>4+</td><td>4+</td><td>5+</td><td>12+</td></tr>
+          <tr><td>Transition CSS</td><td>26+</td><td>16+</td><td>7+</td><td>12+</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Foire aux questions</h3>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Quelle est la différence entre px et % pour border-radius ?</summary><div class="faq-body"><p>px donne une taille de coin fixe quelle que soit la dimension de l'élément — un rayon de 16px reste toujours 16px, quelle que soit la taille de l'élément. % est relatif à la largeur et à la hauteur de l'élément — 50 % sur un élément carré produit toujours un cercle parfait, et le rayon s'adapte automatiquement au redimensionnement. Utilisez px pour les composants d'interface de taille fixe comme les boutons et les cartes ; utilisez % pour les formes qui doivent rester circulaires ou elliptiques à toute taille.</p></div></details>
+        <details class="faq-item"><summary>Comment créer un cercle parfait en CSS ?</summary><div class="faq-body"><p>Définissez <code>border-radius: 50%</code> sur un élément de largeur et de hauteur égales. La valeur 50 % correspond exactement à la moitié de la largeur et de la hauteur de l'élément, ce qui produit un cercle. Exemple : <code>width: 80px; height: 80px; border-radius: 50%;</code>. Si l'élément n'est pas carré, la même valeur produit une ellipse.</p></div></details>
+        <details class="faq-item"><summary>Comment arrondir seulement deux coins ?</summary><div class="faq-body"><p>Utilisez la notation abrégée à quatre valeurs et mettez les autres coins à 0. Pour n'arrondir que les deux coins du haut (forme d'onglet) : <code>border-radius: 12px 12px 0 0</code>. Pour n'arrondir que le côté gauche (panneaux latéraux) : <code>border-radius: 12px 0 0 12px</code>. Vous pouvez aussi utiliser les propriétés détaillées individuellement : <code>border-top-left-radius</code>, <code>border-top-right-radius</code>, <code>border-bottom-right-radius</code>, <code>border-bottom-left-radius</code>.</p></div></details>
+        <details class="faq-item"><summary>Qu'est-ce que la forme pilule ou capsule en CSS ?</summary><div class="faq-body"><p>Utilisez une très grande valeur en px comme 999px ou 9999px. Les navigateurs plafonnent le rayon des coins à la moitié de la plus petite dimension de l'élément ; une valeur excessive produit donc toujours des extrémités totalement arrondies, quelle que soit la taille de l'élément. C'est plus robuste que <code>50%</code> sur des éléments non carrés, où 50 % produit une ellipse plutôt qu'une forme de pilule.</p></div></details>
+        <details class="faq-item"><summary>border-radius découpe-t-il les éléments enfants ?</summary><div class="faq-body"><p>Pas automatiquement. border-radius découpe l'arrière-plan et la bordure de l'élément, mais les éléments enfants peuvent déborder des coins arrondis. Pour forcer les enfants à respecter la forme arrondie, ajoutez <code>overflow: hidden</code> au conteneur parent. C'est particulièrement important pour les images à l'intérieur de cartes arrondies.</p></div></details>
+        <details class="faq-item"><summary>Comment créer une forme de blob organique avec CSS ?</summary><div class="faq-body"><p>Utilisez la syntaxe elliptique avec / et des valeurs différentes pour chaque coin. Un blob classique : <code>border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%</code>. Combinez-la avec une animation CSS <code>@keyframes</code> qui transforme progressivement différentes valeurs de blob pour un effet animé fluide — voir la section sur l'animation de border-radius ci-dessus.</p></div></details>
+        <details class="faq-item"><summary>Puis-je utiliser border-radius avec border-image ?</summary><div class="faq-body"><p>Non — <code>border-image</code> remplace le rendu standard de la bordure, ce qui annule <code>border-radius</code>. Si vous avez besoin à la fois d'une bordure dégradée et de coins arrondis, utilisez plutôt la technique de l'<code>outline</code> ou du dégradé d'arrière-plan. Notre <a href="../gradient-border/gradient-border.html">générateur de bordure dégradée</a> applique correctement ce schéma.</p></div></details>
+        <details class="faq-item"><summary>border-radius est-il affecté par box-sizing ?</summary><div class="faq-body"><p>Non. border-radius s'applique au bord extérieur de la boîte de bordure de l'élément, que vous utilisiez <code>box-sizing: content-box</code> ou <code>box-sizing: border-box</code>. Le rayon est toujours calculé à partir du bord de la bordure.</p></div></details>
+      </div>
+
+      <h3>Outils CSS associés</h3>
+      <p>border-radius fonctionne en étroite association avec d'autres propriétés CSS. Ces outils de CSSTools.io vous aident à construire l'effet complet :</p>
+      <ul class="howto-list">
+        <li><a href="../box-shadow/box-shadow.html" style="color:var(--accent)">Générateur de box-shadow</a> — Ajoutez de la profondeur et de l'élévation aux cartes et composants arrondis.</li>
+        <li><a href="../gradient-border/gradient-border.html" style="color:var(--accent)">Générateur de bordures dégradées</a> — Créez des bordures dégradées colorées qui épousent correctement les coins arrondis.</li>
+        <li><a href="../button-generator/button-generator.html" style="color:var(--accent)">Générateur de boutons</a> — Concevez des boutons complets associant border-radius, couleur et effets de survol.</li>
+        <li><a href="../glassmorphism/glassmorphism.html" style="color:var(--accent)">Générateur de glassmorphism</a> — Les cartes en verre dépoli vont toujours bien avec des coins arrondis.</li>
+        <li><a href="../clip-path/clip-path.html" style="color:var(--accent)">Générateur de clip-path</a> — Pour les formes irrégulières que border-radius ne permet pas d'obtenir.</li>
+      </ul>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-05-29">mai 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">CSSTools.io</div>
+        <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../gradient/gradient.html"><span class="tool-icon" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon" aria-hidden="true">▥</span><span>Bordure dégradée</span></a></li>
+          <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon" aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+          <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon" aria-hidden="true">◑</span><span>Drop Shadow</span></a></li>
+          <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon" aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+          <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon" aria-hidden="true">T</span><span>Text Shadow</span></a></li>
+          <li><a href="../css-filter/css-filter.html"><span class="tool-icon" aria-hidden="true">◐</span><span>Filtres CSS</span></a></li>
+          <li><a href="../clip-path/clip-path.html"><span class="tool-icon" aria-hidden="true">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon" aria-hidden="true">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+          <li><a href="border-radius.html"><span class="tool-icon" aria-hidden="true">▢</span><span>Border Radius</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/about"><span aria-hidden="true">ℹ</span> À propos</a></li>
+          <li><a href="https://csstools.io/contact"><span aria-hidden="true">✉</span> Contact</a></li>
+          <li><a href="https://csstools.io/terms"><span aria-hidden="true">📄</span> Conditions d'utilisation</a></li>
+          <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+          <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+      <div class="footer-legal">
+        <a href="https://csstools.io/about">À propos</a> <a href="https://csstools.io/contact">Contact</a> <a href="https://csstools.io/terms">Conditions d'utilisation</a> <a href="https://csstools.io/privacy">Politique de confidentialité</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+      </div>
+    
+      <div class="related-posts" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <h3 style="font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:1rem;">Guides associés</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="https://csstools.io/blog/css-border-radius-guide" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ Guide complet de border-radius en CSS</a> <a href="https://csstools.io/blog/css-button-design" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ Techniques de design de boutons CSS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://csstools.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Border Radius Generator", "item": "https://csstools.io/border-radius" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"What is the difference between px and % for border-radius?","acceptedAnswer":{"@type":"Answer","text":"px gives a fixed corner size regardless of element dimensions. % is relative to the element's width and height — 50% on a square element always produces a perfect circle and scales automatically as the element resizes."}},
+      {"@type":"Question","name":"How do I make a perfect circle with CSS?","acceptedAnswer":{"@type":"Answer","text":"Set border-radius: 50% on an element with equal width and height. Example: width: 80px; height: 80px; border-radius: 50%;"}},
+      {"@type":"Question","name":"How do I round only two corners?","acceptedAnswer":{"@type":"Answer","text":"Use the four-value shorthand and set the other corners to 0. For tab shape: border-radius: 12px 12px 0 0. For left panel: border-radius: 12px 0 0 12px."}},
+      {"@type":"Question","name":"What is the pill or capsule shape in CSS?","acceptedAnswer":{"@type":"Answer","text":"Use a very large px value such as 999px. Browsers cap the radius at half the element's shortest dimension so an excessively large value always produces fully rounded ends."}},
+      {"@type":"Question","name":"Does border-radius clip child elements?","acceptedAnswer":{"@type":"Answer","text":"Not automatically. Add overflow: hidden to the parent container to force children to respect the rounded corners."}},
+      {"@type":"Question","name":"How do I create an organic blob shape with CSS?","acceptedAnswer":{"@type":"Answer","text":"Use the elliptical / syntax with different values for each corner. Example: border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%. Combine with a CSS animation for a fluid morphing effect."}},
+      {"@type":"Question","name":"Can I use border-radius with border-image?","acceptedAnswer":{"@type":"Answer","text":"No — border-image overrides standard border rendering which overrides border-radius. Use the background gradient technique for gradient borders with rounded corners instead."}},
+      {"@type":"Question","name":"Is border-radius affected by box-sizing?","acceptedAnswer":{"@type":"Answer","text":"No. border-radius always applies to the outer edge of the border box regardless of box-sizing value."}}
+    ]
+  }
+  </script>
+
+  <script>
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen = function() { set(true); };
+    window.sbClose = function() { set(false); };
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+
+  <script>
+  /* ── Test in HTML Viewer ───────────────────────────────────── */
+  (function(){
+    var TOOL = "Border Radius Generator";
+    function b64u(s){var b=new TextEncoder().encode(s),bin='';for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    function page(base, css, html, bodyCss){
+      return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + TOOL + ' test</title>\n  <style>\n'
+        + '    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; ' + bodyCss + ' }\n'
+        + '    /* Demo styles: change or remove these */\n' + base.replace(/^/gm,'    ') + '\n\n'
+        + '    /* Your CSS from the ' + TOOL + ' */\n' + css.trim().replace(/^/gm,'    ') + '\n  </style>\n</head>\n<body>\n'
+        + html.replace(/^/gm,'  ') + '\n</body>\n</html>';
+    }
+    function build(){ return page('.element {\n  width: 220px;\n  height: 220px;\n  background: linear-gradient(135deg, #7c6fff, #ff6fb0);\n}', document.getElementById('codeBlock').textContent, '<div class="element"></div>', 'background: #f4f4f8;'); }
+    window.openInViewer = function(e){
+      if(e) e.preventDefault();
+      var url = '/html-viewer#code=' + b64u(build()) + '&from=' + encodeURIComponent(TOOL);
+      window.open(url, '_blank', 'noopener');
+      return false;
+    };
+  })();
+  </script>
+</body>
+</html>

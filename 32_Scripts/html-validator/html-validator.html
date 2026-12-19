@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validateur HTML : vérifiez et corrigez les erreurs HTML en ligne</title>
+  <meta name="description" content="Validateur HTML gratuit qui explique chaque problème : balises non fermées avec numéros de ligne, attributs alt et lang manquants, problèmes d’accessibilité. S’exécute en privé dans votre navigateur.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="html validator, validate html online, html checker, html linter, html accessibility checker">
+  <link rel="canonical" href="html-validator.html">
+  <meta property="og:title" content="Validateur HTML : vérifiez et corrigez les erreurs HTML en ligne"><meta property="og:description" content="Validateur HTML gratuit qui explique chaque problème : balises non fermées avec numéros de ligne, attributs alt et lang manquants, problèmes d’accessibilité. S’exécute en privé dans votre navigateur."><meta property="og:image" content="https://csstools.io/MetaImage.png"><meta property="og:type" content="website"><meta property="og:url" content="https://csstools.io/html-validator"><meta property="og:site_name" content="CSSTools.io">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Validateur HTML : vérifiez et corrigez les erreurs HTML en ligne"><meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link href="fonts.css" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JavaScript Minifier & Formatter","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://csstools.io/html-validator"}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c28;--border:#2a2a3d;--text:#f0f0ff;--muted:#7070a0;--accent:#7c6fff;--accent2:#ff6fb0;--success:#00d4aa;--error:#ff5c5c;--font:'Syne',sans-serif;--mono:'DM Mono',monospace}
+    :root.light{--bg:#f5f5f8;--surface:#ffffff;--surface2:#eeeef2;--border:#d8d8e4;--text:#1a1a2e;--muted:#6a6a8a;--accent:#6c5ce7;--accent2:#e84393}
+    :root.light header{background:rgba(255,255,255,0.88)}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    .skip-link{position:absolute;top:-40px;left:16px;background:var(--accent);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:.8rem;font-weight:600;text-decoration:none;z-index:999;transition:top .2s}.skip-link:focus{top:0}
+    header{padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(10,10,15,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+    .logo{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;flex-shrink:0}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}:root.light .theme-toggle .icon-sun{display:block}:root.light .theme-toggle .icon-moon{display:none}
+    .page-wrap{max-width:1200px;margin:0 auto;width:100%;padding:0 32px}
+    .breadcrumb{padding:16px 0 0}.breadcrumb ol{display:flex;gap:6px;align-items:center;list-style:none;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+    .breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}.breadcrumb a:hover{color:var(--accent)}
+    .breadcrumb li:not(:last-child)::after{content:'/';margin-left:6px;opacity:.4}
+    .page-heading{padding:20px 0 0}.page-heading h1{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
+    .page-heading h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .page-heading p{font-size:.88rem;color:var(--muted);max-width:620px;line-height:1.7}
+    .controls-bar{padding:18px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .direction-toggle{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-shrink:0}
+    .direction-btn{padding:8px 18px;font-family:var(--font);font-size:.78rem;font-weight:700;color:var(--muted);background:transparent;border:none;cursor:pointer;transition:all .18s;letter-spacing:.04em}
+    .direction-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+    .direction-btn:not(.active):hover{color:var(--text);background:var(--surface2)}
+    .opt-label{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);transition:all .18s;user-select:none;white-space:nowrap}
+    .opt-label:hover{border-color:var(--accent);color:var(--text)}.opt-label input{display:none}
+    .opt-label.checked{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+    .opt-check{width:14px;height:14px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .opt-check::after{content:'✓';font-size:9px;display:none}.opt-label.checked .opt-check::after{display:block}
+    .editor-area{padding:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .editor-pane{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+    .pane-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:6px}
+    .pane-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+    .lang-badge{background:linear-gradient(135deg,#f97316,#ef4444);color:#fff;font-size:.62rem;padding:2px 8px;border-radius:999px;letter-spacing:.06em}
+    .pane-actions{display:flex;gap:5px;flex-wrap:wrap}
+    .pane-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.65rem;font-weight:700;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all .18s;letter-spacing:.04em}
+    .pane-btn:hover{border-color:var(--accent);color:var(--text)}
+    .pane-btn.accent{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}.pane-btn.accent:hover{opacity:.88}
+    textarea.code-input{flex:1;min-height:380px;background:var(--bg);color:var(--text);border:none;outline:none;padding:14px 16px;font-family:var(--mono);font-size:.82rem;line-height:1.7;resize:vertical;tab-size:2}
+    textarea.code-input::placeholder{color:var(--muted);opacity:.6}
+    .code-output{flex:1;min-height:380px;background:var(--bg);color:var(--text);padding:14px 16px;font-family:var(--mono);font-size:.82rem;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-all}
+    .output-placeholder{color:var(--muted);opacity:.5;font-style:italic;white-space:normal;word-break:normal}
+    .status-bar{padding:8px 14px;font-size:.72rem;font-weight:600;border-top:1px solid var(--border);display:none}
+    .status-bar.error{display:block;background:color-mix(in srgb,var(--error) 12%,transparent);color:var(--error);border-top-color:color-mix(in srgb,var(--error) 30%,transparent)}
+    .status-bar.success{display:block;background:color-mix(in srgb,var(--success) 10%,transparent);color:var(--success);border-top-color:color-mix(in srgb,var(--success) 25%,transparent)}
+    .stats-bar{padding:6px 14px;background:var(--surface2);border-top:1px solid var(--border);display:flex;gap:14px;font-size:.65rem;color:var(--muted);font-weight:600}
+    .stats-bar .stat-val{color:var(--text)}
+    .convert-row{padding:14px 0 0;display:flex;justify-content:center;gap:12px}
+    .convert-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;font-family:var(--font);font-size:.88rem;font-weight:700;padding:12px 36px;border-radius:10px;cursor:pointer;letter-spacing:.04em;transition:opacity .18s,transform .18s;display:flex;align-items:center;gap:8px}
+    .convert-btn:hover{opacity:.88;transform:translateY(-1px)}
+    .clear-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.88rem;font-weight:700;padding:12px 24px;border-radius:10px;cursor:pointer;transition:all .18s}
+    .clear-btn:hover{border-color:var(--accent);color:var(--text)}
+    .savings-badge{display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--success) 12%,transparent);color:var(--success);border:1px solid color-mix(in srgb,var(--success) 30%,transparent);padding:3px 8px;border-radius:999px;font-size:.65rem;font-weight:700}
+    .info-section{background:var(--surface);border-top:1px solid var(--border);padding:56px 32px;margin-top:32px}
+    .info-inner{max-width:1100px;margin:0 auto}
+    .info-inner h2{font-size:1.4rem;font-weight:800;margin-bottom:16px}
+    .info-inner h3{font-size:1rem;font-weight:700;margin:28px 0 10px;color:var(--text)}
+    .info-inner p{font-size:.88rem;color:var(--muted);line-height:1.8;max-width:760px;margin-bottom:14px}
+    .info-inner code{font-family:var(--mono);background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.85em;color:var(--accent)}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+    .feature-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+    .feature-card h4{font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--text)}
+    .feature-card p{font-size:.78rem;color:var(--muted);line-height:1.6;margin:0}
+    .faq-list{max-width:760px;margin:8px 0 24px}
+    .faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--surface2);overflow:hidden}
+    .faq-item summary{cursor:pointer;padding:14px 18px;font-size:.92rem;font-weight:700;color:var(--text);list-style:none;position:relative;padding-right:44px}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:var(--accent);font-weight:400}
+    .faq-item[open] summary::after{content:'−'}.faq-item summary:hover{color:var(--accent)}
+    .faq-body{padding:14px 18px 16px;border-top:1px solid var(--border)}
+    .faq-body p{margin:0 0 8px;font-size:.86rem;color:var(--muted);line-height:1.7}.faq-body p:last-child{margin-bottom:0}
+    .faq-body code{font-family:var(--mono);background:var(--bg);padding:2px 6px;border-radius:4px;font-size:.85em;color:var(--accent)}
+    .last-updated-badge{text-align:center;padding:8px;font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.03em;border-top:1px solid var(--border)}
+    .last-updated-badge time{color:var(--accent);font-weight:600}
+    footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 32px 24px}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;max-width:1100px;margin:0 auto 36px}
+    .f-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;margin-bottom:10px}
+    .footer-brand p{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:240px}
+    .footer-col h4{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+    .footer-links{display:flex;flex-direction:column;gap:10px;list-style:none}
+    .footer-links a{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-size:.8rem;font-weight:600;opacity:.7;transition:opacity .15s}.footer-links a:hover{opacity:1}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:10px}
+    .footer-bottom span{font-size:.72rem;color:var(--muted)}.footer-legal{display:flex;gap:16px}
+    .footer-legal a{font-size:.72rem;color:var(--muted);text-decoration:none;transition:color .15s}.footer-legal a:hover{color:var(--text)}
+    @media(max-width:820px){.editor-area{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.page-wrap{padding:0 20px}.info-section{padding:40px 20px}footer{padding:40px 20px 20px}}
+    @media(max-width:540px){.controls-bar{flex-direction:column;align-items:flex-start}.convert-row{flex-direction:column;align-items:stretch}.convert-btn,.clear-btn{justify-content:center}.footer-grid{grid-template-columns:1fr}}
+    :root{--sb-w:240px}
+    #navSidebar{position:fixed!important;top:0!important;left:0!important;right:auto!important;height:100vh!important;width:var(--sb-w)!important;max-height:100vh!important;background:var(--surface)!important;border-right:1px solid var(--border)!important;border-bottom:none!important;padding:0!important;display:flex!important;flex-direction:column!important;z-index:200;transform:translateX(calc(-1 * var(--sb-w)));transition:transform 0.28s cubic-bezier(.4,0,.2,1)!important;overflow:hidden!important}
+    body.sb-open #navSidebar{transform:translateX(0)}
+    #sbTab{position:fixed;top:16px;right:16px;z-index:201;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);cursor:pointer;width:44px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:background .15s,border-color .15s,box-shadow .15s;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+    #sbTab:hover{background:var(--surface);border-color:var(--accent);box-shadow:0 2px 12px rgba(124,111,255,0.3)}
+    #sbTab .hb{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s,width .25s}
+    body.sb-open #sbTab .hb:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    body.sb-open #sbTab .hb:nth-child(2){opacity:0;width:0}
+    body.sb-open #sbTab .hb:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .sb-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--border);min-height:58px;flex-shrink:0}
+    .sb-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;white-space:nowrap}
+    .sb-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    .sb-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 0}
+    .sb-body::-webkit-scrollbar{width:3px}.sb-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+    .sb-section-label{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 16px 4px;white-space:nowrap}
+    .sb-link{display:flex;align-items:center;gap:10px;padding:8px 16px;text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:600;font-family:var(--font);transition:all .15s;white-space:nowrap;position:relative;border-left:2px solid transparent}
+    .sb-link:hover{color:var(--text);background:var(--surface2)}
+    .sb-link.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-left-color:var(--accent)}
+    .sb-icon{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;border-radius:5px;background:var(--surface2);transition:background .15s}
+    .sb-link.active .sb-icon{background:color-mix(in srgb,var(--accent) 20%,transparent)}.sb-link:hover .sb-icon{background:var(--border)}
+    .sb-footer{border-top:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+    .sb-footer-label{font-size:.68rem;color:var(--muted);font-weight:600}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:28px;height:28px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;flex-shrink:0}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}.theme-toggle .icon-moon{display:inline}
+    :root.light .theme-toggle .icon-sun{display:inline}:root.light .theme-toggle .icon-moon{display:none}
+    #sbOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:199;backdrop-filter:blur(1px)}
+    #topBar{display:none;position:sticky;top:0;z-index:210;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 16px;height:52px;align-items:center;justify-content:space-between}
+    :root.light #topBar{background:rgba(255,255,255,.92)}
+    .topbar-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .topbar-logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    .topbar-right{display:flex;gap:8px;align-items:center}
+    .sb-open-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;transition:all .2s;padding:0}
+    .sb-open-btn:hover{border-color:var(--accent)}.sb-open-btn span{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+    body{transition:padding-left 0.28s cubic-bezier(.4,0,.2,1)}body.sb-open{padding-left:var(--sb-w)}
+    .lang-switcher{padding:8px 16px}.lang-opt{font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--muted);border:1px solid transparent;transition:all 0.15s;font-family:var(--font)}
+    .lang-opt:hover{border-color:var(--border);color:var(--text)}.lang-opt.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    @media(max-width:768px){body,body.sb-open{padding-left:0!important}#topBar{display:flex}#sbTab{display:none}#navSidebar{width:var(--sb-w)!important;transform:translateX(calc(-1 * var(--sb-w)))!important}body.sb-open #navSidebar{transform:translateX(0)!important}}
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+    <div class="lang-switcher" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;"><a href="html-validator.html" class="lang-opt active">EN</a></div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la barre latérale de navigation">
+    <span class="hb"></span><span class="hb"></span><span class="hb"></span>
+  </button>
+  <div id="topBar">
+    <a href="https://csstools.io/" class="topbar-logo">CSS<span>Tools</span>.io</a>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div class="page-wrap" id="main-content">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="https://csstools.io/">Accueil</a></li><li><span aria-current="page">Validateur HTML</span></li></ol></nav>
+    <div class="page-heading">
+      <h1>Validateur <span>HTML</span></h1>
+      <p>Validez du HTML en ligne. Détectez les attributs manquants, les balises non fermées, les éléments obsolètes et les problèmes d'accessibilité. Gratuit, instantané, directement dans votre navigateur.</p>
+    </div>
+
+    <div class="controls-bar" style="gap:8px">
+      <span style="font-size:.78rem;font-weight:600;color:var(--muted)">Collez du code HTML et cliquez sur Valider — les erreurs et avertissements s'affichent dans le panneau de sortie.</span>
+    </div>
+
+    <div class="editor-area">
+      <div class="editor-pane">
+        <div class="pane-header">
+          <span class="pane-title"><span class="lang-badge">HTML</span>Entrée</span>
+          <div class="pane-actions">
+            <button class="pane-btn" onclick="loadExample()">Exemple</button>
+            <button class="pane-btn" onclick="clearInput()">Effacer</button>
+            <button class="pane-btn" onclick="copyInput()">Copier</button>
+            <label class="pane-btn" style="cursor:pointer">Importer<input type="file" accept=".html,.htm" style="display:none" onchange="loadFile(event)"></label>
+          </div>
+        </div>
+        <textarea class="code-input" id="inputCode" placeholder="Paste your HTML here…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        <div class="stats-bar">
+          <span>Lignes : <span class="stat-val" id="statInputLines">0</span></span> <span>Taille : <span class="stat-val" id="statInputSize">0 B</span></span> <span style="color:var(--muted);font-size:.6rem">Ctrl+Entrée pour traiter</span>
+        </div>
+      </div>
+      <div class="editor-pane">
+        <div class="pane-header">
+          <span class="pane-title"><span class="lang-badge">HTML</span><span id="outputLabel">Minifié</span></span>
+          <div class="pane-actions">
+            <button class="pane-btn accent" onclick="copyOutput()" id="copyOutputBtn">Copier les résultats</button>
+            <button class="pane-btn" onclick="downloadOutput()">Télécharger</button>
+          </div>
+        </div>
+        <div class="code-output" id="outputCode"><span class="output-placeholder">Les résultats de la validation s'afficheront ici…</span></div>
+        <div class="status-bar" id="statusBar"></div>
+        <div class="stats-bar">
+          <span>Problèmes : <span class="stat-val" id="statOutputLines">—</span></span> <span>Erreurs : <span class="stat-val" id="statOutputSize">—</span></span> <span>Avertissements : <span class="stat-val" id="statSavingsWrap">—</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="convert-row">
+      <button class="clear-btn" onclick="clearAll()">Tout effacer</button>
+      <button class="convert-btn" id="processBtn" onclick="process()">✓ Valider le HTML</button>
+    </div>
+  </div>
+
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>Validateur HTML : guide complet</h2>
+      <p>La validation HTML vérifie votre balisage par rapport aux standards du web, aux recommandations d’accessibilité et aux règles de compatibilité des navigateurs. Repérer les problèmes tôt (attributs alt manquants, balises non fermées, éléments obsolètes) évite des bugs subtils, difficiles à diagnostiquer en production.</p>
+      <h2 style="margin-top:48px">Foire aux questions</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Que vérifie la validation HTML ?</summary><div class="faq-body"><p>Ce validateur vérifie : les déclarations DOCTYPE manquantes, l'absence des balises <code>&lt;meta charset&gt;</code> et viewport, l'absence de <code>&lt;title&gt;</code>, les balises non fermées, les images sans attribut alt, les éléments obsolètes et les problèmes d'accessibilité courants. Il ne valide pas par rapport à la spécification HTML complète du W3C : pour cela, utilisez le service officiel de validation W3C Markup Validation Service.</p></div></details>
+        <details class="faq-item"><summary>Mon HTML s'affiche correctement dans le navigateur mais échoue à la validation. Pourquoi ?</summary><div class="faq-body"><p>Les navigateurs sont extrêmement tolérants et corrigent silencieusement la plupart des erreurs HTML grâce à des algorithmes de récupération d’erreurs. Réussir un test de rendu dans un navigateur ne signifie pas que votre HTML est valide. Un HTML invalide peut provoquer des comportements incohérents d’un navigateur à l’autre, gêner les lecteurs d’écran et produire des résultats inattendus avec les sélecteurs CSS.</p></div></details>
+        <details class="faq-item"><summary>Que sont les éléments HTML obsolètes ?</summary><div class="faq-body"><p>Des éléments comme <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, <code>&lt;marquee&gt;</code> et <code>&lt;frameset&gt;</code> ont été retirés de la spécification HTML. Même si les navigateurs les prennent encore en charge pour des raisons historiques, il faut les remplacer par leurs équivalents CSS : <code>font-family</code>/<code>color</code>, <code>text-align: center</code>, les animations CSS et <code>&lt;iframe&gt;</code> respectivement.</p></div></details>
+        <details class="faq-item"><summary>Mon HTML est-il envoyé à un serveur ?</summary><div class="faq-body"><p>Non. Toute la validation s'exécute entièrement dans votre navigateur avec JavaScript. Votre HTML ne quitte jamais votre machine, ce qui est important pour les modèles contenant des URL internes, des points d'accès d'API ou des données sensibles.</p></div></details>
+      </div></div>
+    
+  </section>
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-07-21">juillet 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../css-minifier/css-minifier.html"><span>⚡</span><span>Minificateur CSS</span></a></li>
+        <li><a href="../js-minifier/js-minifier.html"><span>JS</span><span>Minificateur JS</span></a></li>
+        <li><a href="../json-minifier/json-minifier.html"><span>{}</span><span>Minificateur JSON</span></a></li>
+        <li><a href="../html-minifier/html-minifier.html"><span>&lt;/&gt;</span><span>Minificateur HTML</span></a></li>
+        <li><a href="../html-viewer/html-viewer.html"><span>▶</span><span>Visualiseur HTML</span></a></li>
+        <li><a href="https://csstools.io/reference"><span>§</span><span>Référence CSS</span></a></li>
+        <li><a href="html-validator.html"><span>✔</span><span>Validateur HTML</span></a></li>
+        <li><a href="../js-validator/js-validator.html"><span>✦</span><span>Validateur JS</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection"><span>🎨</span> Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog"><span>📝</span> Blog</a></li>
+        <li><a href="https://csstools.io/privacy"><span>🔒</span> Politique de confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml"><span>🗺</span> Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CSSTools.io — Outils CSS pour développeurs</span><div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a></div></div>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},{"@type":"ListItem","position":2,"name":"JavaScript Minifier & Formatter","item":"https://csstools.io/html-validator"}]}</script>
+
+  <script>
+  if (localStorage.getItem('csstools-theme') === 'light') document.documentElement.classList.add('light');
+
+  function enc(s){return new TextEncoder().encode(s).length;}
+  function fmtSize(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';}
+
+  
+  function validate(html) {
+    const issues = [];
+    const lines = html.split('\n');
+
+    // Check DOCTYPE
+    if (!html.trim().toLowerCase().startsWith('<!doctype')) {
+      issues.push({type:'warning', line:1, message:'Déclaration <!DOCTYPE html> manquante — requise pour le rendu en mode standard.'});
+    }
+
+    // Check <html lang>
+    if (/<html(?![^>]*lang=)/i.test(html)) {
+      issues.push({type:'warning', line:null, message:'<html> L’élément est dépourvu d’attribut lang — requis pour l’accessibilité et le référencement.'});
+    }
+
+    // Check <meta charset>
+    if (!/<meta[^>]+charset/i.test(html)) {
+      issues.push({type:'error', line:null, message:'Missing <meta charset="UTF-8"> — required in the first 1024 bytes of the document.'});
+    }
+
+    // Check viewport meta
+    if (!/<meta[^>]+viewport/i.test(html)) {
+      issues.push({type:'warning', line:null, message:'Missing <meta name="viewport"> — strongly recommended for responsive layouts.'});
+    }
+
+    // Check <title>
+    if (!/<title>/i.test(html)) {
+      issues.push({type:'error', line:null, message:'Élément <title> manquant — requis pour l’accessibilité, le SEO et les onglets du navigateur.'});
+    }
+
+    // Check for unclosed tags (basic)
+    const openRe = /<([a-z][a-z0-9-]*)(?:\s[^>]*)?\s*(?!\/)>/gi;
+    const closeRe = /<\/([a-z][a-z0-9-]*)>/gi;
+    const VOID_TAGS = new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+    const stack = [];
+    let m;
+    while ((m = openRe.exec(html)) !== null) {
+      if (!VOID_TAGS.has(m[1].toLowerCase())) stack.push({tag:m[1].toLowerCase(), pos:m.index});
+    }
+    while ((m = closeRe.exec(html)) !== null) {
+      const tag = m[1].toLowerCase();
+      const idx = stack.map(s=>s.tag).lastIndexOf(tag);
+      if (idx !== -1) stack.splice(idx, 1);
+      else issues.push({type:'warning', line: html.slice(0,m.index).split('\n').length, message:`Balise fermante </${tag}> inattendue — aucune balise ouvrante correspondante trouvée.`});
+    }
+    stack.forEach(s => {
+      const ln = html.slice(0,s.pos).split('\n').length;
+      issues.push({type:'error', line:ln, message:`Balise <${s.tag}> non fermée.`});
+    });
+
+    // Inline style check
+    const inlineStyles = (html.match(/style="[^"]+"/g) || []).length;
+    if (inlineStyles > 5) {
+      issues.push({type:'info', line:null, message:`${inlineStyles} attributs de style en ligne trouvés — pensez à déplacer les styles dans une feuille de style pour faciliter la maintenance.`});
+    }
+
+    // Images without alt
+    const imgs = html.match(/<img[^>]*>/gi) || [];
+    imgs.forEach((img, i) => {
+      if (!/alt=/i.test(img)) {
+        issues.push({type:'error', line:null, message:`L’image n°${i+1} n’a pas d’attribut alt — requis pour l’accessibilité.`});
+      }
+    });
+
+    // Deprecated tags
+    const deprecated = ['<font','<center','<marquee','<blink','<frame','<frameset','<noframes','<acronym','<applet'];
+    deprecated.forEach(tag => {
+      if (html.toLowerCase().includes(tag)) {
+        issues.push({type:'error', line:null, message:`Élément HTML obsolète ${tag}> détecté — utilisez plutôt des équivalents CSS modernes.`});
+      }
+    });
+
+    // Empty href
+    (html.match(/<a[^>]*href=["'][^"']*["'][^>]*>/gi)||[]).forEach((a,i) => {
+      if (/href=["']\s*["']/.test(a)) issues.push({type:'warning', line:null, message:`Le lien n°${i+1} a un href vide — utilisez href="#" ou une URL valide.`});
+    });
+
+    if (issues.length === 0) {
+      issues.push({type:'info', line:null, message:'La structure du document semble valide — aucun problème critique détecté.'});
+    }
+    return issues;
+  }
+
+  function process() {
+    const input = document.getElementById('inputCode').value.trim();
+    const sb = document.getElementById('statusBar');
+    const out = document.getElementById('outputCode');
+    if (!input){sb.className='status-bar error';sb.textContent='⚠ Rien à valider — collez d’abord du code.';return;}
+    const results = validate(input);
+    const errors   = results.filter(r=>r.type==='error');
+    const warnings = results.filter(r=>r.type==='warning');
+    const infos    = results.filter(r=>r.type==='info');
+    if (results.length === 0) {
+      out.textContent = '✓ Aucun problème trouvé — tout semble correct !';
+      sb.className='status-bar success'; sb.textContent='✓ Validation réussie — 0 problème trouvé';
+    } else {
+      out.textContent = results.map(r=>{
+        const icon = r.type==='error'?'✗':r.type==='warning'?'⚠':'ℹ';
+        const line = r.line ? ` (line ${r.line})` : '';
+        return `${icon} [${r.type.toUpperCase()}]${line} ${r.message}`;
+      }).join('\n');
+      sb.className = errors.length ? 'status-bar error' : 'status-bar success';
+      sb.textContent = errors.length
+        ? `✗ ${errors.length} erreur${errors.length!==1?'s':''} et ${warnings.length} avertissement${warnings.length!==1?'s':''}`
+        : `⚠ 0 erreur, ${warnings.length} avertissement${warnings.length!==1?'s':''}, ${infos.length} suggestion${infos.length!==1?'s':''}`;
+    }
+    document.getElementById('statOutputLines').textContent = results.length;
+    document.getElementById('statOutputSize').textContent  = errors.length;
+    document.getElementById('statSavingsWrap').textContent = warnings.length;
+  }
+
+  function updateStats(){
+    const v=document.getElementById('inputCode').value;
+    document.getElementById('statInputLines').textContent=v.split('\n').length;
+    document.getElementById('statInputSize').textContent=fmtSize(enc(v));
+  }
+
+  const EXAMPLE = `<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Page</title>
+  </head>
+  <body>
+    <h1>Welcome</h1>
+    <img src="/hero.jpg" />
+    <font color="red">Old-fashioned text</font>
+    <a href="">Click here</a>
+    <p>Some content without proper structure.
+    <center>Centered content</center>
+  </body>
+</html>`;
+
+  function loadExample(){document.getElementById('inputCode').value=EXAMPLE;updateStats();}
+  function clearInput(){document.getElementById('inputCode').value='';updateStats();}
+  function clearAll(){
+    clearInput();
+    document.getElementById('outputCode').innerHTML='<span class="output-placeholder">Les résultats de la validation s’afficheront ici…</span>';
+    document.getElementById('statusBar').className='status-bar';
+    document.getElementById('statOutputLines').textContent='—';
+    document.getElementById('statOutputSize').textContent='—';
+    document.getElementById('statSavingsWrap').textContent='—';
+  }
+  function copyInput(){navigator.clipboard.writeText(document.getElementById('inputCode').value);}
+  function copyOutput(){
+    const txt=document.getElementById('outputCode').textContent;
+    if(!txt||txt.includes('Les résultats de la validation'))return;
+    navigator.clipboard.writeText(txt).then(()=>{const b=document.getElementById('copyOutputBtn');const p=b.textContent;b.textContent='✓ Copié !';setTimeout(()=>b.textContent=p,1400);});
+  }
+  function downloadOutput(){
+    const txt=document.getElementById('outputCode').textContent;
+    if(!txt||txt.includes('Les résultats de la validation'))return;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+    a.download='validation-results.txt';a.click();
+  }
+  function loadFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{document.getElementById('inputCode').value=ev.target.result;updateStats();};r.readAsText(f);e.target.value='';}
+
+  document.getElementById('inputCode').addEventListener('input', updateStats);
+  document.getElementById('inputCode').addEventListener('keydown', e => { if ((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();process();} });
+  </script>
+
+  <script>
+  (function() {
+    var root=document.documentElement,body=document.body,sidebar=document.getElementById('navSidebar'),overlay=document.getElementById('sbOverlay');
+    function applyTheme(t){if(t==='light')root.classList.add('light');else root.classList.remove('light');}
+    applyTheme(localStorage.getItem('csstools-theme'));
+    function onTheme(){var l=root.classList.toggle('light');localStorage.setItem('csstools-theme',l?'light':'dark');localStorage.setItem('theme',l?'light':'dark');}
+    var tt=document.getElementById('themeToggle'),ttm=document.getElementById('themeToggleMobile');
+    if(tt)tt.addEventListener('click',onTheme);if(ttm)ttm.addEventListener('click',onTheme);
+    var isOpen=false;
+    function setSidebar(open){isOpen=open;if(sidebar)sidebar.style.setProperty('transform',open?'translateX(0)':'translateX(calc(-1 * var(--sb-w)))','important');if(overlay)overlay.style.display=open?'block':'none';body.classList.toggle('sb-open',open);}
+    window.sbToggle=function(){setSidebar(!isOpen);};window.sbOpen=function(){setSidebar(true);};window.sbClose=function(){setSidebar(false);};
+    if(overlay)overlay.addEventListener('click',sbClose);
+    var path=window.location.pathname.replace(/\/+$/,'')||'/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a){var dp=a.getAttribute('data-path').replace(/\/+$/,'');if(path===dp||(dp!=='/'&&path.startsWith(dp))){a.classList.add('active');a.setAttribute('aria-current','page');}});
+    if(sidebar)sidebar.addEventListener('click',function(e){if(e.target.closest('.sb-link'))setSidebar(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)sbClose();});
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

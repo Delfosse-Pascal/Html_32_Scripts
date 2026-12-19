@@ -1,0 +1,80 @@
+# Profondeur maximale : dossiers racine + leurs sous-dossiers directs.
+# Tout dossier au 3e niveau ou plus bas est exclu (ex. 32_Scripts/<outil>/fonts/, _site/tests/captures/).
+/*/*/*/
+
+# Images
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.avif
+*.bmp
+*.tif
+*.tiff
+*.ico
+*.svg
+*.heic
+*.psd
+
+# PDF et livres numériques
+*.pdf
+*.epub
+*.mobi
+*.azw
+*.azw3
+*.fb2
+*.djvu
+*.cbz
+*.cbr
+
+# Vidéos
+*.mp4
+*.m4v
+*.webm
+*.mkv
+*.avi
+*.mov
+*.wmv
+*.flv
+*.mpg
+*.mpeg
+*.3gp
+
+# Musique et sons
+*.mp3
+*.wav
+*.ogg
+*.oga
+*.flac
+*.m4a
+*.aac
+*.wma
+*.opus
+*.mid
+*.midi
+
+# Archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.tgz
+*.bz2
+*.xz
+*.iso
+
+# Polices (fichiers lourds, régénérables)
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# Caches locaux du générateur et fichiers système
+_site/cache_medias.json
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store

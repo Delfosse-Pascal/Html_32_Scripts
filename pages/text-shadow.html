@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../" data-bureau="../../" data-page="experience">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ombres de texte (text-shadow)</title>
+<meta name="description" content="Ombres de texte (text-shadow) : Créez des ombres de texte CSS avec aperçu en direct. Découvrez le fonctionnement de text-shadow, copiez des exemples pour du texte lumineux, néon, contouré et en 3D, et corrigez les ombres qui ne s’affichent pas.">
+<script>
+window.POLICES=[["Calligraphie", "'Segoe Script','Brush Script MT',cursive"], ["Georgia", "Georgia,'Times New Roman',serif"], ["Segoe UI", "'Segoe UI',system-ui,sans-serif"], ["Cambria", "Cambria,Georgia,serif"], ["Palatino Linotype", "'Palatino Linotype',Palatino,serif"], ["Trebuchet MS", "'Trebuchet MS',sans-serif"], ["Garamond", "Garamond,'Times New Roman',serif"], ["Verdana", "Verdana,Geneva,sans-serif"], ["Consolas", "Consolas,'Courier New',monospace"]];
+(function(){var d=document.documentElement,t=null,p=null;try{t=localStorage.getItem('theme');p=localStorage.getItem('police')}catch(x){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';d.setAttribute('data-theme',t);
+for(var i=0;i<POLICES.length;i++)if(POLICES[i][0]===p)d.style.setProperty('--police',POLICES[i][1]);})();
+</script>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<!-- Nos fichiers APRÈS les externes : ils ont le dernier mot -->
+<link rel="stylesheet" href="../_site/site.css">
+<script src="../../11111111/_Bibliotheque_Sites/sites.js" defer></script>
+<script src="../_site/donnees.js" defer></script>
+<script src="../_site/site.js" defer></script>
+<script src="../_site/effets.js" defer></script>
+</head>
+<body>
+<nav class="social-menu" aria-label="Réseaux sociaux">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+<header class="toolbar">
+  <button id="btn-musique" type="button">♫ Musique</button>
+  <button id="btn-police" type="button">Aa Calligraphie</button>
+  <a id="btn-accueil" href="../index.html">⌂ Accueil</a>
+  <button id="btn-themes" type="button" aria-expanded="false" aria-controls="panneau-themes">◐ Thèmes</button>
+  <div id="panneau-themes" hidden></div>
+</header>
+<main id="contenu" data-disposition="grille">
+<section class="entete">
+  <h1>Ombres de texte (text-shadow)</h1>
+  <p class="sous-titre">Ombres, lumière &amp; matières · 10 fichiers · 386,5 Ko</p>
+  <div class="trait-bezier" aria-hidden="true"><svg viewBox="0 0 560 48" width="560" height="48">
+    <path class="poignee" d="M10 40H190M550 8H370"/><circle class="ctrl" cx="190" cy="40" r="5"/><circle class="ctrl" cx="370" cy="8" r="5"/>
+    <path class="courbe" pathLength="1" d="M10 40C190 40 370 8 550 8"/>
+    <rect class="ancre" x="5" y="35" width="10" height="10"/><rect class="ancre" x="545" y="3" width="10" height="10"/></svg></div>
+</section>
+<section class="bloc fiche" aria-label="L’outil">
+  <figure class="capture-fiche media" id="m-capture"><button type="button" class="vignette capture" data-lb="../_site/captures/text-shadow.jpg" data-type="image" data-nom="Ombres de texte (text-shadow) — capture" data-info="Ombres, lumière &amp; matières · 1280 × 800 px" data-couleurs="#f5f5f7,#eeedf2,#fcfcfc" data-loupe="../_site/captures/text-shadow.jpg" aria-label="Agrandir la capture de Ombres de texte (text-shadow)"><img src="../_site/miniatures/captures/text-shadow.webp" alt="Capture de l’outil « Ombres de texte (text-shadow) »" width="384" height="240" decoding="async"></button><figcaption>Capture de l’outil à l’ouverture · 1280 × 800 px · cliquez pour agrandir (<kbd>L</kbd> : loupe)</figcaption></figure>
+  <div class="fiche-texte">
+    <p><a class="famille-puce" href="famille-ombres.html">💡 Ombres, lumière &amp; matières</a></p>
+    <p class="fiche-desc">Créez des ombres de texte CSS avec aperçu en direct. Découvrez le fonctionnement de text-shadow, copiez des exemples pour du texte lumineux, néon, contouré et en 3D, et corrigez les ombres qui ne s’affichent pas.</p>
+    <p class="fiche-conseil"><strong>Comment s’en servir ?</strong> Réglez décalage, flou et couleur, partez des exemples lumineux, néon, contour ou 3D, puis copiez le CSS.</p>
+    <p class="etat etat-ok">✔ S’ouvre en double-clic, sans Internet : 0 ressource bloquée, 0 erreur JavaScript (mesuré à l’ouverture).</p>
+    <p class="lancer"><a class="btn-lancer" href="../32_Scripts/text-shadow/text-shadow.html" target="_blank" rel="noopener"><span>▶ Lancer l’outil</span></a></p>
+    <p class="meta">Page d’entrée : <code>32_Scripts/text-shadow/text-shadow.html</code> (s’ouvre dans un nouvel onglet ; les liens de sa barre latérale mènent aux 35 autres outils) · 10 fichiers · 386,5 Ko</p>
+    
+  </div>
+</section>
+<nav class="voisins" aria-label="Outils voisins"><a href="neumorphism.html">← Neumorphisme (soft UI)</a><a href="drop-shadow.html">Ombres découpées (drop-shadow) →</a></nav>
+<h2 class="titre-section">Sous le capot</h2>
+<section class="bloc fichiers" aria-label="Fichiers et code de l’outil">
+  <p>10 fichiers · 386,5 Ko — 6 police · 3 code · 1 image. L’outil tient dans une seule page : son balisage, sa feuille de style et son script sont écrits dedans ;
+  à côté, l’icône d’onglet, les polices DM Mono et Syne (<code>fonts/</code>, <code>fonts.css</code>) et la cloche des nouveautés (<code>notifications.js</code>). Aperçu coloré, lignes très longues coupées.</p>
+  <details class="code" open><summary>‹/› text-shadow.html <small>(balisage de l’outil (début du &lt;main&gt;) · 454 lignes)</small></summary><pre class="code-apercu"><code><span class="k-bal">&lt;main</span> <span class="k-att">id</span>=<span class="k-chn">&quot;main-content&quot;</span><span class="k-bal">&gt;</span>
+    <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;app&quot;</span><span class="k-bal">&gt;</span>
+      <span class="k-bal">&lt;aside</span> <span class="k-att">class</span>=<span class="k-chn">&quot;sidebar&quot;</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;h1</span> <span class="k-att">class</span>=<span class="k-chn">&quot;section-label&quot;</span> <span class="k-att">style</span>=<span class="k-chn">&quot;font-size:0.8rem;color:var(--text); margin-top: 0;&quot;</span><span class="k-bal">&gt;</span>Générateur de text-shadow CSS<span class="k-bal">&lt;/h1</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;layer-btns&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;layerBtns&quot;</span><span class="k-bal">&gt;</span><span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">id</span>=<span class="k-chn">&quot;layerControls&quot;</span><span class="k-bal">&gt;</span><span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">style</span>=<span class="k-chn">&quot;margin-top:12px&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;button</span> <span class="k-att">class</span>=<span class="k-chn">&quot;layer-btn&quot;</span> <span class="k-att">onclick</span>=<span class="k-chn">&quot;addLayer()&quot;</span> <span class="k-att">style</span>=<span class="k-chn">&quot;background:var(--accent);border-color:var(--accent);color:#fff&quot;</span><span class="k-bal">&gt;</span>+ Ajouter une couche d …
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;control-group&quot;</span> <span class="k-att">style</span>=<span class="k-chn">&quot;margin-top:18px&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;control-label&quot;</span><span class="k-bal">&gt;</span>Texte de l<span class="k-chn">&#x27;aperçu&lt;/div&gt;
+          &lt;input type=&quot;text&quot; id=&quot;customText&quot; value=&quot;CSSTools&quot; oninput=&quot;updatePreview()&quot; style=&quot;background:var(--surface2);border:1px solid var(--borde …
+        &lt;/div&gt;
+        &lt;div class=&quot;control-group&quot;&gt;
+          &lt;div class=&quot;control-label&quot;&gt;Couleur du texte &lt;span class=&quot;control-val&quot; id=&quot;textColorVal&quot;&gt;#f0f0ff&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;color-row&quot;&gt;
+            &lt;input type=&quot;color&quot; value=&quot;#f0f0ff&quot; oninput=&quot;textColor=this.value;document.getElementById(&#x27;</span>textColorVal<span class="k-chn">&#x27;).textContent=this.value;updatePre …
+            &lt;input type=&quot;text&quot; value=&quot;#f0f0ff&quot; oninput=&quot;textColor=this.value;updatePreview()&quot; id=&quot;textColorHex&quot;&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;presets-label&quot;&gt;Préréglages&lt;/div&gt;
+        &lt;div class=&quot;presets-grid&quot; id=&quot;presetsGrid&quot;&gt;&lt;/div&gt;
+      &lt;/aside&gt;
+      &lt;div class=&quot;main-area&quot;&gt;
+        &lt;div class=&quot;preview-box&quot;&gt;
+          &lt;div id=&quot;previewText&quot;&gt;CSSTools&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;code-output&quot;&gt;
+          &lt;div class=&quot;code-header&quot;&gt;
+            &lt;div class=&quot;code-tabs&quot;&gt;
+              &lt;button class=&quot;code-tab active&quot; onclick=&quot;setTab(&#x27;</span>css<span class="k-chn">&#x27;)&quot;&gt;CSS&lt;/button&gt;
+              &lt;button class=&quot;code-tab&quot; onclick=&quot;setTab(&#x27;</span>tailwind<span class="k-chn">&#x27;)&quot;&gt;Tailwind&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div style=&quot;display:flex;gap:8px;&quot;&gt;
+              &lt;button class=&quot;copy-btn&quot; id=&quot;copyBtn&quot; onclick=&quot;copyCode()&quot;&gt;Copier le code&lt;/button&gt; &lt;a href=&quot;../html-viewer/html-viewer.html&quot; class=&quot;copy …
+              &lt;button class=&quot;copy-btn&quot; id=&quot;shareBtn&quot; onclick=&quot;shareURL()&quot; style=&quot;background:var(--surface2);border:1px solid var(--border);color:var(- …
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;code-block&quot; id=&quot;codeBlock&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+
+  &lt;!-- TRANS_INFO_START --&gt;
+  &lt;div class=&quot;info-section&quot;&gt;
+    &lt;div class=&quot;info-inner&quot;&gt;
+      &lt;h2&gt;CSS Text Shadow : le guide complet&lt;/h2&gt;
+      &lt;p&gt;La propriété CSS &lt;code&gt;text-shadow&lt;/code&gt; ajoute un ou plusieurs effets d&#x27;</span>ombre aux caractères d&#x27;un texte. Contrairement à <span class="k-bal">&lt;code</span><span class="k-bal">&gt;</span>box-shadow&lt;/ …
+      <span class="k-bal">&lt;p</span><span class="k-bal">&gt;</span>Utilisez le générateur ci-dessus pour créer visuellement des ombres de texte simples ou multicouches, puis copiez le CSS directement dans vot …
+
+      <span class="k-bal">&lt;h3</span><span class="k-bal">&gt;</span>Syntaxe de text-shadow<span class="k-bal">&lt;/h3</span><span class="k-bal">&gt;</span>
+      <span class="k-bal">&lt;p</span><span class="k-bal">&gt;</span>La syntaxe complète est : <span class="k-bal">&lt;code</span><span class="k-bal">&gt;</span>text-shadow: offset-x offset-y blur-radius color;<span class="k-bal">&lt;/code</span><span class="k-bal">&gt;</span> — et vous pouvez empiler plusieurs ombres en les sép …
+      <span class="k-bal">&lt;pre</span> <span class="k-att">style</span>=&quot;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.8 …
+text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+
+/* Multiple layered shadows */
+text-shadow:
+  0 0 10px #7c6fff,
+  0 0 20px #7c6fff,
+… (394 lignes de plus)</code></pre></details><details class="code"><summary>‹/› text-shadow.html <small>(feuille de style en ligne (&lt;style&gt;) · 184 lignes)</small></summary><pre class="code-apercu"><code>    *, *::before, *::after { <span class="k-att">box-sizing</span>: border-box; <span class="k-att">margin</span>: <span class="k-nbr">0</span>; <span class="k-att">padding</span>: <span class="k-nbr">0</span>; }
+    :root { <span class="k-att">--bg</span>: #0a0a0f; <span class="k-att">--surface</span>: #13131a; --surface2: #1c1c28; <span class="k-att">--border</span>: #2a2a3d; <span class="k-att">--text</span>: #f0f0ff; <span class="k-att">--muted</span>: #7070a0; <span class="k-att">--accent</span>: #7c6fff; --accent2 …
+    :root.light { <span class="k-att">--bg</span>: #f5f5f8; <span class="k-att">--surface</span>: #ffffff; --surface2: #eeeef2; <span class="k-att">--border</span>: #d8d8e4; <span class="k-att">--text</span>: #1a1a2e; <span class="k-att">--muted</span>: #6a6a8a; <span class="k-att">--accent</span>: #6c5ce7; --a …
+    body { <span class="k-att">background</span>: var(--bg); <span class="k-att">color</span>: var(--text); <span class="k-att">font-family</span>: var(--font); <span class="k-att">min-height</span>: <span class="k-nbr">100vh</span>; <span class="k-att">display</span>: flex; <span class="k-att">flex-direction</span>: column; transition:  …
+    .skip-link { <span class="k-att">position</span>: absolute; <span class="k-att">top</span>: <span class="k-nbr">-40px</span>; <span class="k-att">left</span>: <span class="k-nbr">0</span>; <span class="k-att">background</span>: var(--accent); <span class="k-att">color</span>: #fff; <span class="k-att">padding</span>: <span class="k-nbr">8px</span> <span class="k-nbr">16px</span>; <span class="k-att">text-decoration</span>: none; font-weigh …
+    header { <span class="k-att">padding</span>: <span class="k-nbr">18px</span> <span class="k-nbr">32px</span>; <span class="k-att">display</span>: flex; <span class="k-att">align-items</span>: center; <span class="k-att">justify-content</span>: space-between; <span class="k-att">border-bottom</span>: <span class="k-nbr">1px</span> solid var(--border); backgroun …
+    :root.light header { <span class="k-att">background</span>: rgba(<span class="k-nbr">255</span>,<span class="k-nbr">255</span>,<span class="k-nbr">255</span>,<span class="k-nbr">0.88</span>); }
+    .logo { <span class="k-att">font-size</span>: <span class="k-nbr">1.2rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">800</span>; <span class="k-att">letter-spacing</span>: <span class="k-nbr">-0.03em</span>; <span class="k-att">background</span>: linear-gradient(<span class="k-nbr">90deg</span>, var(--accent), var(--accent2)); -webkit-b …
+    nav { <span class="k-att">display</span>: flex; <span class="k-att">gap</span>: <span class="k-nbr">6px</span>; <span class="k-att">align-items</span>: center; <span class="k-att">flex-wrap</span>: wrap; }
+    .nav-link { <span class="k-att">color</span>: var(--muted); <span class="k-att">text-decoration</span>: none; <span class="k-att">font-size</span>: <span class="k-nbr">0.72rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">700</span>; <span class="k-att">padding</span>: <span class="k-nbr">7px</span> <span class="k-nbr">14px</span>; <span class="k-att">border-radius</span>: <span class="k-nbr">8px</span>; border: <span class="k-nbr">1px</span> s …
+    .nav-link:hover { <span class="k-att">color</span>: var(--text); <span class="k-att">border-color</span>: var(--accent); }
+    .nav-link.active { <span class="k-att">background</span>: linear-gradient(<span class="k-nbr">135deg</span>, var(--accent), var(--accent2)); <span class="k-att">border-color</span>: transparent; <span class="k-att">color</span>: #fff; }
+    .theme-toggle { <span class="k-att">background</span>: var(--surface2); <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">color</span>: var(--text); <span class="k-att">width</span>: <span class="k-nbr">34px</span>; <span class="k-att">height</span>: <span class="k-nbr">34px</span>; <span class="k-att">border-radius</span>: <span class="k-nbr">8px</span>; c …
+    .theme-toggle:hover { <span class="k-att">border-color</span>: var(--accent); <span class="k-att">transform</span>: scale(<span class="k-nbr">1.05</span>); }
+    .theme-toggle .icon-sun { <span class="k-att">display</span>: none; } .theme-toggle .icon-moon { <span class="k-att">display</span>: block; }
+    :root.light .theme-toggle .icon-sun { <span class="k-att">display</span>: block; } :root.light .theme-toggle .icon-moon { <span class="k-att">display</span>: none; }
+
+    .app { <span class="k-att">display</span>: grid; <span class="k-att">grid-template-columns</span>: <span class="k-nbr">320px</span> 1fr; <span class="k-att">gap</span>: <span class="k-nbr">0</span>; <span class="k-att">flex</span>: <span class="k-nbr">1</span>; }
+    .sidebar { <span class="k-att">background</span>: var(--surface); <span class="k-att">border-right</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">padding</span>: <span class="k-nbr">24px</span>; <span class="k-att">overflow-y</span>: auto; <span class="k-att">max-height</span>: <span class="k-nbr">100vh</span>; position: sticky …
+    .main-area { <span class="k-att">padding</span>: <span class="k-nbr">32px</span>; <span class="k-att">display</span>: flex; <span class="k-att">flex-direction</span>: column; <span class="k-att">gap</span>: <span class="k-nbr">24px</span>; }
+    .section-label { <span class="k-att">font-size</span>: <span class="k-nbr">0.65rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">700</span>; <span class="k-att">letter-spacing</span>: <span class="k-nbr">0.1em</span>; <span class="k-att">text-transform</span>: uppercase; <span class="k-att">color</span>: var(--muted); <span class="k-att">margin-bottom</span>: <span class="k-nbr">12px</span>; …
+    .control-group { <span class="k-att">margin-bottom</span>: <span class="k-nbr">18px</span>; }
+    .control-label { <span class="k-att">font-size</span>: <span class="k-nbr">0.78rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">700</span>; <span class="k-att">margin-bottom</span>: <span class="k-nbr">8px</span>; <span class="k-att">display</span>: flex; <span class="k-att">align-items</span>: center; <span class="k-att">justify-content</span>: space-between; }
+    .control-val { <span class="k-att">font-family</span>: var(--mono); <span class="k-att">font-size</span>: <span class="k-nbr">0.75rem</span>; <span class="k-att">color</span>: var(--accent); }
+    input[type=<span class="k-chn">&quot;range&quot;</span>] { <span class="k-att">width</span>: <span class="k-nbr">100</span>%; <span class="k-att">accent-color</span>: var(--accent); }
+    input[type=<span class="k-chn">&quot;color&quot;</span>] { <span class="k-att">width</span>: <span class="k-nbr">40px</span>; <span class="k-att">height</span>: <span class="k-nbr">32px</span>; <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">border-radius</span>: <span class="k-nbr">8px</span>; <span class="k-att">cursor</span>: pointer; <span class="k-att">background</span>: none; padding:  …
+    .color-row { <span class="k-att">display</span>: flex; <span class="k-att">align-items</span>: center; <span class="k-att">gap</span>: <span class="k-nbr">10px</span>; }
+    .color-row input[type=<span class="k-chn">&quot;text&quot;</span>] { <span class="k-att">flex</span>: <span class="k-nbr">1</span>; <span class="k-att">background</span>: var(--surface2); <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">color</span>: var(--text); font-family: var(--mono …
+
+    .preview-box { <span class="k-att">background</span>: var(--surface2); <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">border-radius</span>: <span class="k-nbr">16px</span>; <span class="k-att">min-height</span>: <span class="k-nbr">320px</span>; <span class="k-att">display</span>: flex; align-items: c …
+    #previewText { <span class="k-att">font-size</span>: <span class="k-nbr">3.5rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">800</span>; <span class="k-att">font-family</span>: var(--font); <span class="k-att">transition</span>: text-shadow <span class="k-nbr">0.15s</span>; <span class="k-att">user-select</span>: none; }
+
+    .code-output { <span class="k-att">background</span>: var(--surface); <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">border-radius</span>: <span class="k-nbr">14px</span>; <span class="k-att">overflow</span>: hidden; }
+    .code-header { <span class="k-att">display</span>: flex; <span class="k-att">align-items</span>: center; <span class="k-att">justify-content</span>: space-between; <span class="k-att">padding</span>: <span class="k-nbr">14px</span> <span class="k-nbr">20px</span>; <span class="k-att">border-bottom</span>: <span class="k-nbr">1px</span> solid var(--border); }
+    .code-tabs { <span class="k-att">display</span>: flex; <span class="k-att">gap</span>: <span class="k-nbr">4px</span>; }
+    .code-tab { <span class="k-att">background</span>: transparent; <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">color</span>: var(--muted); <span class="k-att">font-family</span>: var(--font); <span class="k-att">font-size</span>: <span class="k-nbr">0.7rem</span>; font-weigh …
+    .code-tab.active { <span class="k-att">background</span>: var(--accent); <span class="k-att">border-color</span>: var(--accent); <span class="k-att">color</span>: #fff; }
+    .copy-btn { <span class="k-att">background</span>: linear-gradient(<span class="k-nbr">135deg</span>, var(--accent), var(--accent2)); <span class="k-att">color</span>: #fff; <span class="k-att">font-family</span>: var(--font); <span class="k-att">font-size</span>: <span class="k-nbr">0.72rem</span>; font-we …
+    .code-block { <span class="k-att">padding</span>: <span class="k-nbr">18px</span> <span class="k-nbr">20px</span>; <span class="k-att">font-family</span>: var(--mono); <span class="k-att">font-size</span>: <span class="k-nbr">0.82rem</span>; <span class="k-att">color</span>: #a8b8ff; <span class="k-att">line-height</span>: <span class="k-nbr">1.8</span>; <span class="k-att">overflow-x</span>: auto; white-space: p …
+… (144 lignes de plus)</code></pre></details><details class="code"><summary>‹/› text-shadow.html <small>(script de l’outil (&lt;script&gt; en ligne) · 115 lignes)</small></summary><pre class="code-apercu"><code>    <span class="k-mot">let</span> textColor = <span class="k-chn">&#x27;#f0f0ff&#x27;</span>;
+    <span class="k-mot">let</span> currentTab = <span class="k-chn">&#x27;css&#x27;</span>;
+    <span class="k-mot">let</span> activeLayer = <span class="k-nbr">0</span>;
+    <span class="k-mot">let</span> layers = [{ x: <span class="k-nbr">2</span>, y: <span class="k-nbr">2</span>, blur: <span class="k-nbr">8</span>, color: <span class="k-chn">&#x27;#7c6fff&#x27;</span>, opacity: <span class="k-nbr">80</span> }];
+
+    <span class="k-mot">const</span> presets = [
+      { name: <span class="k-chn">&#x27;Lueur néon&#x27;</span>, layers: [{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">0</span>,blur:<span class="k-nbr">10</span>,color:<span class="k-chn">&#x27;#7c6fff&#x27;</span>,opacity:<span class="k-nbr">100</span>},{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">0</span>,blur:<span class="k-nbr">20</span>,color:<span class="k-chn">&#x27;#7c6fff&#x27;</span>,opacity:<span class="k-nbr">60</span>},{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">0</span>,blur:<span class="k-nbr">40</span>,color …
+      { name: <span class="k-chn">&#x27;Texte de feu&#x27;</span>, layers: [{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">0</span>,blur:<span class="k-nbr">10</span>,color:<span class="k-chn">&#x27;#ff6b35&#x27;</span>,opacity:<span class="k-nbr">100</span>},{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">0</span>,blur:<span class="k-nbr">30</span>,color:<span class="k-chn">&#x27;#ff3864&#x27;</span>,opacity:<span class="k-nbr">60</span>},{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">4</span>,blur:<span class="k-nbr">2</span>,colo …
+      { name: <span class="k-chn">&#x27;Letterpress&#x27;</span>, layers: [{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">1</span>,blur:<span class="k-nbr">0</span>,color:<span class="k-chn">&#x27;#ffffff&#x27;</span>,opacity:<span class="k-nbr">20</span>},{x:<span class="k-nbr">0</span>,y:-<span class="k-nbr">1</span>,blur:<span class="k-nbr">0</span>,color:<span class="k-chn">&#x27;#000000&#x27;</span>,opacity:<span class="k-nbr">40</span>}] },
+      { name: <span class="k-chn">&#x27;Retro 3D&#x27;</span>, layers: [{x:<span class="k-nbr">1</span>,y:<span class="k-nbr">1</span>,blur:<span class="k-nbr">0</span>,color:<span class="k-chn">&#x27;#ff6fb0&#x27;</span>,opacity:<span class="k-nbr">100</span>},{x:<span class="k-nbr">2</span>,y:<span class="k-nbr">2</span>,blur:<span class="k-nbr">0</span>,color:<span class="k-chn">&#x27;#e84393&#x27;</span>,opacity:<span class="k-nbr">100</span>},{x:<span class="k-nbr">3</span>,y:<span class="k-nbr">3</span>,blur:<span class="k-nbr">0</span>,color:&#x27;#d …
+      { name: <span class="k-chn">&#x27;Ombre portée douce&#x27;</span>, layers: [{x:<span class="k-nbr">2</span>,y:<span class="k-nbr">2</span>,blur:<span class="k-nbr">6</span>,color:<span class="k-chn">&#x27;#000000&#x27;</span>,opacity:<span class="k-nbr">30</span>}] },
+      { name: <span class="k-chn">&#x27;Lueur rose&#x27;</span>, layers: [{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">0</span>,blur:<span class="k-nbr">10</span>,color:<span class="k-chn">&#x27;#ff6fb0&#x27;</span>,opacity:<span class="k-nbr">100</span>},{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">0</span>,blur:<span class="k-nbr">30</span>,color:<span class="k-chn">&#x27;#ff6fb0&#x27;</span>,opacity:<span class="k-nbr">50</span>}] },
+      { name: <span class="k-chn">&#x27;Ombre dure&#x27;</span>, layers: [{x:<span class="k-nbr">4</span>,y:<span class="k-nbr">4</span>,blur:<span class="k-nbr">0</span>,color:<span class="k-chn">&#x27;#7c6fff&#x27;</span>,opacity:<span class="k-nbr">100</span>}] },
+      { name: <span class="k-chn">&#x27;Contour&#x27;</span>, layers: [{x:<span class="k-nbr">1</span>,y:<span class="k-nbr">0</span>,blur:<span class="k-nbr">0</span>,color:<span class="k-chn">&#x27;#7c6fff&#x27;</span>,opacity:<span class="k-nbr">100</span>},{x:-<span class="k-nbr">1</span>,y:<span class="k-nbr">0</span>,blur:<span class="k-nbr">0</span>,color:<span class="k-chn">&#x27;#7c6fff&#x27;</span>,opacity:<span class="k-nbr">100</span>},{x:<span class="k-nbr">0</span>,y:<span class="k-nbr">1</span>,blur:<span class="k-nbr">0</span>,color:&#x27;#<span class="k-nbr">7</span> …
+    ];
+
+    <span class="k-mot">function</span> hexToRgba(hex, opacity) {
+      <span class="k-mot">const</span> r = parseInt(hex.slice(<span class="k-nbr">1</span>,<span class="k-nbr">3</span>),<span class="k-nbr">16</span>), g = parseInt(hex.slice(<span class="k-nbr">3</span>,<span class="k-nbr">5</span>),<span class="k-nbr">16</span>), b = parseInt(hex.slice(<span class="k-nbr">5</span>,<span class="k-nbr">7</span>),<span class="k-nbr">16</span>);
+      <span class="k-mot">return</span> <span class="k-chn">`rgba(${r}, ${g}, ${b}, ${(opacity/100).toFixed(2)})`</span>;
+    }
+
+    <span class="k-mot">function</span> buildShadowString() {
+      <span class="k-mot">return</span> layers.map(l =&gt; <span class="k-chn">`${l.x}px ${l.y}px ${l.blur}px ${hexToRgba(l.color, l.opacity)}`</span>).join(<span class="k-chn">&#x27;,\n    &#x27;</span>);
+    }
+
+    <span class="k-mot">function</span> updatePreview() {
+      <span class="k-mot">const</span> text = document.getElementById(<span class="k-chn">&#x27;customText&#x27;</span>).value || <span class="k-chn">&#x27;CSSTools&#x27;</span>;
+      <span class="k-mot">const</span> el = document.getElementById(<span class="k-chn">&#x27;previewText&#x27;</span>);
+      el.textContent = text;
+      el.style.color = textColor;
+      el.style.textShadow = layers.map(l =&gt; <span class="k-chn">`${l.x}px ${l.y}px ${l.blur}px ${hexToRgba(l.color, l.opacity)}`</span>).join(<span class="k-chn">&#x27;, &#x27;</span>);
+      updateCode();
+    }
+
+    <span class="k-mot">function</span> updateCode() {
+      <span class="k-mot">const</span> shadow = buildShadowString();
+      <span class="k-mot">const</span> block = document.getElementById(<span class="k-chn">&#x27;codeBlock&#x27;</span>);
+      <span class="k-mot">if</span> (currentTab === <span class="k-chn">&#x27;css&#x27;</span>) {
+        block.textContent = <span class="k-chn">`color: ${textColor};\ntext-shadow: ${shadow};`</span>;
+      } <span class="k-mot">else</span> {
+… (75 lignes de plus)</code></pre></details>
+  <details class="arbre"><summary>📂 Les 10 fichiers du dossier « 32_Scripts/text-shadow »</summary><ul class="arbre-liste"><li class="f-dossier"><span class="f-titre">📁 racine <small>(4 fichiers · 92,7 Ko)</small></span><ul><li><span class="f-nom">favicon.svg</span><span class="f-type">image</span><span class="f-taille">557 o</span></li><li><span class="f-nom">fonts.css</span><span class="f-type">code</span><span class="f-taille">1,0 Ko</span></li><li><span class="f-nom">notifications.js</span><span class="f-type">code</span><span class="f-taille">21,8 Ko</span></li><li><span class="f-nom">text-shadow.html</span><span class="f-type">code</span><span class="f-taille">69,4 Ko</span></li></ul></li><li class="f-dossier"><span class="f-titre">📁 fonts <small>(6 fichiers · 293,8 Ko)</small></span><ul><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_3fvj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,5 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_3mvj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,5 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_04uT6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,1 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_24vj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,6 Ko</span></li><li><span class="f-nom">aFTR7PB1QTsUX8KYvumzIYQ.ttf</span><span class="f-type">police</span><span class="f-taille">44,2 Ko</span></li><li><span class="f-nom">aFTU7PB1QTsUX8KYhh0.ttf</span><span class="f-type">police</span><span class="f-taille">43,7 Ko</span></li></ul></li></ul></details>
+</section>
+</main>
+</body>
+</html>

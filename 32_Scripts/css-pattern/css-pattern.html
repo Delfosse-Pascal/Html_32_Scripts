@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de motifs CSS — Rayures, points, grilles et plus | CSSTools.io</title>
+  <meta name="description" content="Générez des motifs d’arrière-plan en CSS pur : points, grilles, rayures, damiers, zigzag. Sans images, sans JS. Copiez le CSS instantanément.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="css-pattern.html">
+  <link rel="alternate" hreflang="x-default" href="css-pattern.html">
+  <link rel="alternate" hreflang="en" href="css-pattern.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/css-pattern">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/css-pattern">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/css-pattern">
+  <meta property="og:title" content="Générateur de motifs CSS — Rayures, points, grilles et plus | CSSTools.io">
+  <meta property="og:description" content="Générez des motifs d’arrière-plan en CSS pur : points, grilles, rayures, damiers, zigzag. Sans images, sans JS. Copiez le CSS instantanément.">
+  <meta property="og:image" content="https://csstools.io/OgImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/css-pattern">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="css pattern generator, css background pattern, repeating-linear-gradient, dot pattern css, grid pattern css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="fonts.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0; --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace; }
+    :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; }
+    .skip-link:focus { top: 0; }
+
+    .app { display: grid; grid-template-columns: 290px 1fr; gap: 0; flex: 1; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+    .main-area { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+    h1.section-label { font-size: 0.8rem; color: var(--text); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .sec-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; display: block; }
+    .control-val { font-family: var(--mono); font-size: 0.73rem; color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="color"] { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: none; padding: 0; }
+    .prop-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    select.ctrl-select { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.75rem; padding: 6px 8px; border-radius: 7px; outline: none; cursor: pointer; width: 100%; margin-bottom: 10px; }
+    select.ctrl-select:focus { border-color: var(--accent); }
+    .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 4px; }
+    .preset-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.68rem; font-weight: 600; padding: 10px 8px; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .preview-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 40px; min-height: 280px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+    .preview-box::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(124,111,255,0.06), transparent 50%), radial-gradient(circle at 80% 30%, rgba(255,111,176,0.06), transparent 50%); pointer-events: none; }
+    .code-output { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .copy-btn { background: var(--accent); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .copy-btn:hover { background: var(--accent2); }
+    .copy-btn.copied { background: #2ecc71; }
+    .code-block { padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; color: #a8b8ff; white-space: pre-wrap; word-break: break-all; line-height: 1.6; background: var(--bg); min-height: 80px; }
+    @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { max-height: none; position: static; border-right: none; border-bottom: 1px solid var(--border); } }
+    @media (max-width: 768px) { .main-area { padding: 18px 14px; } }
+
+    .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 28px; }
+    .info-inner { max-width: 900px; margin: 0 auto; }
+    .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+    .info-inner h4 { font-size: 0.88rem; font-weight: 700; margin: 20px 0 8px; color: var(--text); }
+    .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+    .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .info-inner pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; white-space: pre; }
+    .info-inner ul, .info-inner ol { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; padding-left: 22px; margin-bottom: 20px; }
+    .info-inner li { margin-bottom: 6px; }
+    .info-inner strong { color: var(--text); }
+    .info-inner table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+    .info-inner th { text-align: left; padding: 9px 12px; background: var(--surface2); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--border); }
+    .info-inner td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text); }
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; }
+    .faq-item[open] summary::after { content: '-'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .last-updated-badge { text-align: center; padding: 10px; font-size: 0.7rem; color: var(--muted); font-weight: 500; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+    .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-size: 0.8rem; transition: color 0.15s; display: flex; align-items: center; gap: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--text); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+    .pattern-preview { border-radius: 14px; min-height: 300px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+    #patternEl { position: absolute; inset: 0; }
+    /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+    <div class="sb-body">
+      <div class="sb-section-label">Outils</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">⌒</span><span>Cubic Bezier</span></a>
+      <a href="css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊡</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">↕</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+      <a href="https://csstools.io/privacy" class="sb-link" data-path="/privacy"><span class="sb-icon">🔒</span><span>Confidentialité</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="section-label">Générateur de motifs CSS</h1>
+        <span class="sec-label">Type de motif</span>
+        <select class="ctrl-select" id="patType" onchange="renderPattern()">
+          <option value="dots">Grille de points</option>
+          <option value="grid">Grille de papier millimétré</option>
+          <option value="h-stripes">Rayures horizontales</option>
+          <option value="v-stripes">Rayures verticales</option>
+          <option value="diagonal">Rayures diagonales</option>
+          <option value="crosshatch">Hachures croisées</option>
+          <option value="checkerboard">Damier</option>
+          <option value="zigzag">Zigzag / Chevron</option>
+          <option value="circles">Cercles concentriques</option>
+          <option value="polka">Pois</option>
+        </select>
+        <span class="sec-label">Couleur d’arrière-plan</span>
+        <input type="color" id="patBg" value="#0a0a0f" oninput="renderPattern()" style="margin-bottom:10px;">
+        <span class="sec-label">Couleur du motif</span>
+        <input type="color" id="patColor" value="#7c6fff" oninput="renderPattern()" style="margin-bottom:10px;">
+        <span class="sec-label">Taille</span>
+        <div class="prop-row">
+          <input type="range" min="8" max="64" value="24" id="patSize" oninput="renderPattern()">
+          <span class="control-val" id="patSizeVal">24px</span>
+        </div>
+        <span class="sec-label">Opacité</span>
+        <div class="prop-row">
+          <input type="range" min="5" max="100" value="30" id="patOpacity" oninput="renderPattern()">
+          <span class="control-val" id="patOpacityVal">30%</span>
+        </div>
+        <span class="sec-label">Préréglages</span>
+        <div class="presets-grid" id="patPresets"></div>
+      </aside>
+      <div class="main-area">
+        <div class="pattern-preview">
+          <div id="patternEl"></div>
+        </div>
+        <div class="code-output">
+          <div class="code-header">
+            <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">CSS généré</span>
+            <button class="copy-btn" id="copyBtn" onclick="copyPat()">Copier le code</button>
+          </div>
+          <div class="code-block" id="patCode"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Motifs d’arrière-plan CSS — Référence complète</h2>
+      <p>Les motifs d’arrière-plan CSS sont des textures visuelles répétées, créées entièrement avec des fonctions de dégradé CSS — sans fichier image, sans JavaScript et sans dépendance externe. Ils vont de simples grilles de rayures monochromes à des pavages géométriques complexes à plusieurs couches. Le mécanisme sous-jacent est la capacité du navigateur à rendre les dégradés CSS comme images d’arrière-plan et à les répéter à l’infini grâce à <code>background-size</code>, qui contrôle les dimensions de la tuile.</p>
+
+      <h3>Le point de couleur franc : la technique fondamentale</h3>
+      <p>Toute la base du travail sur les motifs CSS repose sur une seule fonctionnalité CSS : le point de couleur franc. Un dégradé normal passe en douceur d'une couleur à l'autre. Un point de couleur franc place deux points de couleur exactement à la même position, ce qui provoque un changement de couleur instantané, sans aucune transition. La syntaxe <code>blue 50%, red 50%</code> signifie « être bleu jusqu'à exactement 50 % de la longueur du dégradé, puis passer immédiatement au rouge ». Chaque rayure, ligne de grille et motif géométrique en CSS est obtenu en combinant des points de couleur francs à des positions calculées.</p>
+
+      <p>Comme les dégradés CSS peuvent servir de valeurs de <code>background-image</code>, et que la propriété <code>background-size</code> contrôle la taille de chaque tuile de dégradé avant répétition, vous obtenez un motif répété partout où le dégradé comporte un point de couleur franc. Un point bleu de 1px dans une tuile de 24px devient une ligne bleue de 1px tous les 24px — un motif de rayures ou de grille.</p>
+
+      <h3>background-size contrôle l'échelle</h3>
+      <p>Chaque motif CSS possède un <code>background-size</code> qui définit les dimensions de la tuile. C’est ce que vous ajustez pour rendre un motif plus grossier ou plus fin. Une grille de points avec <code>background-size: 24px 24px</code> place un point tous les 24 pixels dans les deux directions. Passez à <code>48px 48px</code> et les points sont deux fois plus espacés : le motif s’agrandit tout en restant parfaitement continu. Le générateur de motifs ci-dessus ajuste cette valeur en temps réel pour que vous voyiez exactement l’effet de l’échelle sur la densité visuelle.</p>
+
+      <h3>Empiler plusieurs arrière-plans</h3>
+      <p>CSS autorise plusieurs valeurs pour <code>background-image</code>, <code>background-size</code> et <code>background-position</code>, séparées par des virgules. Chaque entrée crée sa propre couche, dessinée de haut en bas. C’est ainsi que se construisent les motifs complexes comme la grille blueprint — un dégradé crée les grandes lignes sur une tuile de 80px, un second crée les lignes fines sur une tuile de 16px, les deux superposés sur le même élément. Le motif en damier utilise de même deux copies décalées du même dégradé radial à des positions différentes.</p>
+
+      <h3>repeating-linear-gradient ou linear-gradient</h3>
+      <p>La fonction <code>repeating-linear-gradient()</code> répète automatiquement son dégradé en mosaïque, ce qui vous évite de calculer vous-même <code>background-size</code>. Elle répète le dégradé en partant du premier point de couleur franc jusqu'au dernier, cette distance servant de taille de motif. Un <code>repeating-linear-gradient(45deg, blue 0px, blue 2px, transparent 2px, transparent 20px)</code> produit des rayures diagonales sans aucun <code>background-size</code> explicite. Le compromis est un contrôle moindre sur les dimensions du motif : <code>background-size</code> offre un contrôle plus explicite sur l'espacement.</p>
+
+      <h3>Motifs diagonaux et calcul de l’angle</h3>
+      <p>Les motifs diagonaux demandent une attention particulière pour que la répétition soit sans raccord visible. Quand vous faites pivoter un motif de rayures de 45 degrés, la tuile doit être dimensionnée pour que les extrémités des rayures s’alignent parfaitement à la limite de la tuile. Pour un motif à 45 degrés avec une période de 20px, la taille de la tuile doit tenir compte de la distance diagonale : environ 20px × √2 ≈ 28px. La fonction <code>repeating-linear-gradient()</code> s’en charge automatiquement. Si vous utilisez <code>background-size</code> manuellement, vérifiez bien l’absence de raccords à différents niveaux de zoom.</p>
+
+      <h3>Animer les motifs</h3>
+      <p>Les motifs CSS deviennent dynamiques lorsque vous animez leur <code>background-position</code>. Comme les motifs se répètent à l’infini dans toutes les directions, déplacer la position de l’arrière-plan donne l’illusion d’un mouvement continu. Un motif de rayures défilantes tient en une seule animation CSS qui déplace <code>background-position</code> de 0 à la taille de la tuile : à cet instant précis, le motif est identique à son point de départ, ce qui donne une boucle parfaite. Cela fonctionne dans toutes les directions : les motifs défilant à l’horizontale, à la verticale ou en diagonale utilisent la même technique. L’animation n’a aucun coût à l’exécution, contrairement aux motifs dessinés en canvas avec JavaScript.</p>
+
+      <h3>background-blend-mode pour les effets complexes</h3>
+      <p>La propriété <code>background-blend-mode</code> permet de fusionner plusieurs couches d'arrière-plan avec des modes de fusion façon Photoshop : multiply, screen, overlay, hard-light, etc. Cela ouvre une immense palette d'effets de motifs impossibles avec une simple superposition. Une grille de points fusionnée avec un dégradé radial en mode <code>screen</code> peut produire un effet de centre lumineux. Un motif de rayures fusionné avec une couleur unie en mode <code>multiply</code> produit des rayures teintées. Cette approche garde tout en CSS et n'ajoute presque aucun coût de rendu.</p>
+
+      <h3>Utiliser des motifs sur les cartes et les sections</h3>
+      <p>Les motifs d’arrière-plan sont plus efficaces sur de grands éléments — sections d’en-tête, fonds de cartes, overlays de modales ou arrière-plans de page entière. Sur de petits éléments, un motif dense devient du bruit visuel. Le choix de design clé est l’opacité — la plupart des motifs en production utilisent des couleurs rgba à 10–30 % d’opacité, pour que le motif reste une texture discrète et non un élément visuel concurrent. Le générateur de motifs vous permet d’ajuster l’opacité en direct pour trouver le bon équilibre.</p>
+
+      <h3>Considérations de performance</h3>
+      <p>Les motifs en dégradé CSS sont rendus par le moteur de peinture du navigateur et mis en cache sous forme de tuiles bitmap. Une fois la tuile initiale calculée et mise en cache, sa répétition sur l’élément ne coûte presque rien. Les motifs ne dépendent pas du nombre de répétitions visibles à l’écran — un motif de rayures de 10 000 pixels de large a pratiquement le même coût de rendu qu’un motif de 100 pixels. En revanche, les motifs complexes à plusieurs couches avec de nombreux points de couleur peuvent allonger le temps de peinture initial. Pour les motifs animés, l’animation de <code>background-position</code> déclenche un nouveau rendu à chaque image, ce qui reste acceptable sur du matériel récent mais doit être testé sur des appareils peu puissants. Utiliser <code>will-change: background-position</code> sur les éléments à motif animé peut aider en les promouvant à l’avance sur leur propre couche du compositeur.</p>
+
+      <h3>Compatibilité des navigateurs</h3>
+      <p>Les motifs en dégradé linéaire et radial fonctionnent dans tous les navigateurs modernes, sans préfixe. La fonction <code>conic-gradient()</code>, utilisée pour les motifs en damier, est entièrement prise en charge depuis Chrome 69, Firefox 83 et Safari 12.1, et peut donc être utilisée en production sur tous les navigateurs modernes. La variante <code>repeating-conic-gradient()</code> bénéficie du même niveau de prise en charge. <code>background-blend-mode</code> est pris en charge partout dans les navigateurs récents. Aucune de ces techniques ne nécessite de préprocesseur CSS ni d'étape de compilation : ce sont des CSS purs, sans dépendances.</p>
+
+      <div class="faq-list">
+        <details class="faq-item"><summary>Qu'est-ce qui rend un motif CSS parfaitement répétable ?</summary><div class="faq-body"><p>Un motif se répète sans raccord visible lorsque le rendu du dégradé sur le bord droit correspond exactement à celui du bord gauche, et que le bord haut correspond au bord bas. Pour les rayures horizontales et verticales, c’est automatique. Pour les motifs en diagonale, la taille de la tuile doit tenir compte de la géométrie après rotation. Les points de couleur francs sont indispensables — des transitions douces aux limites de la tuile créent des raccords visibles.</p></div></details>
+        <details class="faq-item"><summary>Puis-je utiliser des motifs CSS comme arrière-plan de cartes ?</summary><div class="faq-body"><p>Oui, et ils fonctionnent bien quand ils sont utilisés avec subtilité. Appliquez le CSS du motif directement à l'élément carte. Utilisez <code>border-radius</code> et <code>overflow: hidden</code> pour contenir le motif dans la forme de la carte. Gardez une faible opacité — 10 à 25 % suffit généralement pour ajouter de la texture sans écraser le contenu de la carte.</p></div></details>
+        <details class="faq-item"><summary>Comment changer l’échelle d’un motif ?</summary><div class="faq-body"><p>Ajustez la propriété <code>background-size</code>. Des valeurs plus grandes rendent le motif plus grossier ; des valeurs plus petites le rendent plus fin. Pour les motifs qui utilisent <code>repeating-linear-gradient()</code> sans background-size explicite, l’échelle dépend des positions des points de couleur du dégradé — éloignez les points pour un motif plus grossier.</p></div></details>
+        <details class="faq-item"><summary>Pourquoi les raccords de mes rayures diagonales ne s'alignent-ils pas à 45 degrés ?</summary><div class="faq-body"><p>Les motifs diagonaux avec un background-size explicite exigent que les dimensions de la tuile correspondent à la période diagonale. Pour des rayures à 45 degrés, une période de N pixels demande une tuile de N × √2 ≈ 1,414 × N pixels. Utiliser <code>repeating-linear-gradient()</code> évite ce calcul, car il gère la répétition automatiquement.</p></div></details>
+      </div>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-08-21">août 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span class="tool-icon">◈</span><span>Dégradé</span></a></li>
+        <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon">▥</span><span>Bordure dégradée</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon">◑</span><span>Drop Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon">T</span><span>Text Shadow</span></a></li>
+        <li><a href="../css-filter/css-filter.html"><span class="tool-icon">◐</span><span>Filtres CSS</span></a></li>
+        <li><a href="../clip-path/clip-path.html"><span class="tool-icon">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection">🎨 Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog">📝 Blog</a></li>
+        <li><a href="https://csstools.io/privacy">🔒 Confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml">🗺 Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io</span>
+      <div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div>
+    </div>
+  </footer>
+
+
+  <script>
+
+  var PAT_PRESETS = [
+    {name:'Grille de points',      type:'dots',       bg:'#0a0a0f', color:'#7c6fff', size:24, op:40},
+    {name:'Papier millimétré',   type:'grid',       bg:'#0a0a0f', color:'#7c6fff', size:24, op:20},
+    {name:'H-Stripes',     type:'h-stripes',  bg:'#0a0a0f', color:'#7c6fff', size:20, op:30},
+    {name:'Diagonale',      type:'diagonal',   bg:'#0a0a0f', color:'#7c6fff', size:18, op:25},
+    {name:'Hachures croisées',    type:'crosshatch', bg:'#0a0a0f', color:'#7c6fff', size:16, op:20},
+    {name:'Damier',  type:'checkerboard',bg:'#7c6fff',color:'#5a4fcf', size:32, op:100},
+    {name:'Zigzag',        type:'zigzag',     bg:'#0a0a0f', color:'#ff6fb0', size:24, op:30},
+    {name:'Pois',    type:'polka',      bg:'#13131a', color:'#7c6fff', size:40, op:35},
+    {name:'Cercles',       type:'circles',    bg:'#0a0a0f', color:'#7c6fff', size:32, op:20},
+    {name:'Plan technique',     type:'grid',       bg:'#0d2137', color:'#4299e1', size:20, op:30},
+  ];
+
+  function renderPatPresets() {
+    var grid = document.getElementById('patPresets');
+    grid.innerHTML = PAT_PRESETS.map(function(p, i) {
+      return '<button class="preset-btn" onclick="applyPatPreset(' + i + ')">' + p.name + '</button>';
+    }).join('');
+  }
+
+  function applyPatPreset(i) {
+    var p = PAT_PRESETS[i];
+    document.getElementById('patType').value    = p.type;
+    document.getElementById('patBg').value      = p.bg;
+    document.getElementById('patColor').value   = p.color;
+    document.getElementById('patSize').value    = String(p.size);
+    document.getElementById('patOpacity').value = String(p.op);
+    renderPattern();
+  }
+
+  function hexToRgba(hex, op) {
+    hex = hex.replace('#', '');
+    var r = parseInt(hex.slice(0,2), 16);
+    var g = parseInt(hex.slice(2,4), 16);
+    var b = parseInt(hex.slice(4,6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + (op/100).toFixed(2) + ')';
+  }
+
+  function renderPattern() {
+    var type = document.getElementById('patType').value;
+    var bg   = document.getElementById('patBg').value;
+    var col  = document.getElementById('patColor').value;
+    var size = parseInt(document.getElementById('patSize').value);
+    var op   = parseInt(document.getElementById('patOpacity').value);
+    document.getElementById('patSizeVal').textContent    = size + 'px';
+    document.getElementById('patOpacityVal').textContent = op + '%';
+    var c = hexToRgba(col, op);
+    var s = Math.max(1, Math.round(size * 0.12));
+    var h = Math.round(size / 2);
+
+    var imgCSS = '';
+    var sizeProp = '';
+    var posProp = '';
+
+    if (type === 'dots') {
+      imgCSS = 'radial-gradient(circle, ' + c + ' 1.5px, transparent 1.5px)';
+      sizeProp = size + 'px ' + size + 'px';
+    } else if (type === 'grid') {
+      imgCSS = 'repeating-linear-gradient(0deg, ' + c + ' 0px, ' + c + ' 1px, transparent 1px, transparent ' + size + 'px),\n    repeating-linear-gradient(90deg, ' + c + ' 0px, ' + c + ' 1px, transparent 1px, transparent ' + size + 'px)';
+    } else if (type === 'h-stripes') {
+      imgCSS = 'repeating-linear-gradient(0deg, ' + c + ' 0px, ' + c + ' ' + s + 'px, transparent ' + s + 'px, transparent ' + size + 'px)';
+    } else if (type === 'v-stripes') {
+      imgCSS = 'repeating-linear-gradient(90deg, ' + c + ' 0px, ' + c + ' ' + s + 'px, transparent ' + s + 'px, transparent ' + size + 'px)';
+    } else if (type === 'diagonal') {
+      imgCSS = 'repeating-linear-gradient(45deg, ' + c + ' 0px, ' + c + ' ' + s + 'px, transparent ' + s + 'px, transparent ' + size + 'px)';
+    } else if (type === 'crosshatch') {
+      imgCSS = 'repeating-linear-gradient(45deg, ' + c + ' 0px, ' + c + ' ' + s + 'px, transparent ' + s + 'px, transparent ' + size + 'px),\n    repeating-linear-gradient(-45deg, ' + c + ' 0px, ' + c + ' ' + s + 'px, transparent ' + s + 'px, transparent ' + size + 'px)';
+    } else if (type === 'checkerboard') {
+      imgCSS = 'repeating-conic-gradient(' + col + ' 0% 25%, ' + bg + ' 0% 50%)';
+      bg = col;
+      sizeProp = size + 'px ' + size + 'px';
+    } else if (type === 'zigzag') {
+      imgCSS = 'linear-gradient(135deg, ' + c + ' 25%, transparent 25%),\n    linear-gradient(225deg, ' + c + ' 25%, transparent 25%),\n    linear-gradient(315deg, ' + c + ' 25%, transparent 25%),\n    linear-gradient(45deg, ' + c + ' 25%, transparent 25%)';
+      sizeProp = size + 'px ' + size + 'px';
+      posProp = '0 0, ' + h + 'px 0, ' + h + 'px -' + h + 'px, 0 ' + h + 'px';
+    } else if (type === 'circles') {
+      var r = Math.round(size * 0.45);
+      imgCSS = 'repeating-radial-gradient(circle at 50% 50%, transparent 0px, transparent ' + r + 'px, ' + c + ' ' + r + 'px, ' + c + ' ' + (r+1) + 'px)';
+    } else if (type === 'polka') {
+      var r2 = Math.max(2, Math.round(size * 0.12));
+      imgCSS = 'radial-gradient(circle, ' + c + ' ' + r2 + 'px, transparent ' + r2 + 'px),\n    radial-gradient(circle, ' + c + ' ' + r2 + 'px, transparent ' + r2 + 'px)';
+      sizeProp = size + 'px ' + size + 'px';
+      posProp = '0 0, ' + h + 'px ' + h + 'px';
+    }
+
+    var el = document.getElementById('patternEl');
+    el.style.backgroundColor = bg;
+    el.style.backgroundImage = imgCSS;
+    el.style.backgroundSize  = sizeProp || '';
+    el.style.backgroundPosition = posProp || '';
+
+    var codeLines = 'background-color: ' + bg + ';';
+    codeLines += '\nbackground-image:\n  ' + imgCSS + ';';
+    if (sizeProp)  codeLines += '\nbackground-size: '     + sizeProp + ';';
+    if (posProp)   codeLines += '\nbackground-position: ' + posProp  + ';';
+    document.getElementById('patCode').textContent = '.pattern {\n  ' + codeLines.replace(/\n/g, '\n  ') + '\n}';
+  }
+
+  function copyPat() {
+    navigator.clipboard.writeText(document.getElementById('patCode').textContent).then(function() {
+      var btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copié !'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+
+  renderPatPresets();
+  renderPattern();
+  </script>
+    <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

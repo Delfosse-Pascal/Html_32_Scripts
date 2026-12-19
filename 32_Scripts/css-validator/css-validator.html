@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validateur CSS — Vérifiez, analysez et corrigez du CSS en ligne gratuitement</title>
+  <meta name="description" content="Validateur et linter CSS gratuit. Trouve les erreurs de syntaxe, les valeurs invalides et les propriétés obsolètes, avec le numéro de ligne et une correction suggérée pour chaque problème. S’exécute dans votre navigateur.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="css validator, css linter, validate css online, css error checker, css syntax checker, css code checker, w3c css validator alternative">
+  <link rel="canonical" href="css-validator.html">
+  <link rel="alternate" hreflang="x-default" href="css-validator.html">
+  <link rel="alternate" hreflang="en" href="css-validator.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/css-validator">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/css-validator">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/css-validator">
+                                                  <meta property="og:title" content="Validateur CSS — Vérifiez, analysez et corrigez du CSS en ligne gratuitement">
+  <meta property="og:description" content="Validateur et linter CSS gratuit. Trouve les erreurs de syntaxe, les valeurs invalides et les propriétés obsolètes, avec le numéro de ligne et une correction suggérée pour chaque problème. S’exécute dans votre navigateur.">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/css-validator">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Validateur CSS — Vérifiez, analysez et corrigez du CSS en ligne gratuitement">
+  <meta name="twitter:description" content="Validateur et linter CSS gratuit. Trouve les erreurs de syntaxe, les valeurs invalides et les propriétés obsolètes, avec le numéro de ligne et une correction suggérée pour chaque problème. S’exécute dans votre navigateur.">
+  <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link href="fonts.css" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CSSTools.io","url":"https://csstools.io/","description":"Online CSS tools for developers and designers."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSS Validator","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online CSS validator and linter. Checks CSS for syntax errors, warnings, deprecated properties, browser compatibility issues and best-practice violations.","url":"https://csstools.io/css-validator","featureList":["Syntax error detection","Warning detection","Deprecated property alerts","Browser compatibility hints","Best-practice linting","Specificity analysis","File upload","Auto-fix suggestions"]}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c28;--border:#2a2a3d;--text:#f0f0ff;--muted:#7070a0;--accent:#7c6fff;--accent2:#ff6fb0;--success:#00d4aa;--error:#ff5c5c;--warning:#ffb347;--info:#5cb8ff;--font:'Syne',sans-serif;--mono:'DM Mono',monospace}
+    :root.light{--bg:#f5f5f8;--surface:#ffffff;--surface2:#eeeef2;--border:#d8d8e4;--text:#1a1a2e;--muted:#6a6a8a;--accent:#6c5ce7;--accent2:#e84393}
+    :root.light header{background:rgba(255,255,255,0.88)}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    .skip-link{position:absolute;top:-40px;left:16px;background:var(--accent);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:.8rem;font-weight:600;text-decoration:none;z-index:999;transition:top .2s}
+    .skip-link:focus{top:0}
+    header{padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(10,10,15,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+    .logo{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    nav{display:flex;gap:6px;align-items:center}
+    .nav-link{color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid var(--border);transition:all .18s;letter-spacing:.04em;font-family:var(--font);white-space:nowrap}
+    .nav-link:hover{color:var(--text);border-color:var(--accent)}
+    .nav-link.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;flex-shrink:0;margin-left:8px}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}
+    :root.light .theme-toggle .icon-sun{display:block}
+    :root.light .theme-toggle .icon-moon{display:none}
+    .nav-hamburger.open span:nth-child(2){opacity:0}
+    /* Layout */
+    .page-wrap{max-width:1200px;margin:0 auto;width:100%;padding:0 32px}
+    .breadcrumb{padding:16px 0 0}
+    .breadcrumb ol{display:flex;gap:6px;align-items:center;list-style:none;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+    .breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+    .breadcrumb a:hover{color:var(--accent)}
+    .breadcrumb li:not(:last-child)::after{content:'/';margin-left:6px;opacity:.4}
+    .page-heading{padding:20px 0 0}
+    .page-heading h1{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
+    .page-heading h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .page-heading p{font-size:.88rem;color:var(--muted);max-width:620px;line-height:1.7}
+    /* Options bar */
+    .options-bar{padding:16px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .opt-label{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);transition:all .18s;user-select:none;white-space:nowrap}
+    .opt-label:hover{border-color:var(--accent);color:var(--text)}
+    .opt-label input{display:none}
+    .opt-label.checked{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+    .opt-check{width:14px;height:14px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .opt-check::after{content:'✓';font-size:9px;display:none}
+    .opt-label.checked .opt-check::after{display:block}
+    select.opt-select{padding:6px 10px;font-family:var(--font);font-size:.72rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;outline:none;transition:border-color .18s}
+    select.opt-select:hover,select.opt-select:focus{border-color:var(--accent)}
+    /* Main area */
+    .tool-area{padding:14px 0 0;display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
+    /* Editor pane */
+    .editor-pane{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+    .pane-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:6px}
+    .pane-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .pane-actions{display:flex;gap:5px;flex-wrap:wrap}
+    .pane-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.65rem;font-weight:700;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all .18s;letter-spacing:.04em}
+    .pane-btn:hover{border-color:var(--accent);color:var(--text)}
+    .pane-btn.accent{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .pane-btn.accent:hover{opacity:.88}
+    textarea.code-input{width:100%;min-height:440px;background:var(--bg);color:var(--text);border:none;outline:none;padding:14px 16px;font-family:var(--mono);font-size:.82rem;line-height:1.7;resize:vertical;tab-size:2}
+    textarea.code-input::placeholder{color:var(--muted);opacity:.6}
+    .editor-line-highlight{position:relative}
+    .stats-bar{padding:6px 14px;background:var(--surface2);border-top:1px solid var(--border);display:flex;gap:14px;font-size:.65rem;color:var(--muted);font-weight:600;flex-wrap:wrap}
+    .stats-bar .stat-val{color:var(--text)}
+    /* Results panel */
+    .results-panel{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;min-height:200px}
+    .results-header{padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .results-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .summary-pills{display:flex;gap:6px;flex-wrap:wrap}
+    .pill{font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+    .pill-error{background:color-mix(in srgb,var(--error) 18%,transparent);color:var(--error);border:1px solid color-mix(in srgb,var(--error) 35%,transparent)}
+    .pill-warn{background:color-mix(in srgb,var(--warning) 16%,transparent);color:var(--warning);border:1px solid color-mix(in srgb,var(--warning) 30%,transparent)}
+    .pill-info{background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info);border:1px solid color-mix(in srgb,var(--info) 28%,transparent)}
+    .pill-ok{background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success);border:1px solid color-mix(in srgb,var(--success) 28%,transparent)}
+    .results-body{flex:1;overflow-y:auto;max-height:440px}
+    .result-placeholder{padding:24px;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.7}
+    .issue-item{padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+    .issue-item:last-child{border-bottom:none}
+    .issue-item:hover{background:var(--surface2)}
+    .issue-row{display:flex;align-items:flex-start;gap:10px}
+    .issue-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;flex-shrink:0;margin-top:1px}
+    .icon-error{background:color-mix(in srgb,var(--error) 20%,transparent);color:var(--error)}
+    .icon-warn{background:color-mix(in srgb,var(--warning) 20%,transparent);color:var(--warning)}
+    .icon-info{background:color-mix(in srgb,var(--info) 18%,transparent);color:var(--info)}
+    .issue-content{flex:1;min-width:0}
+    .issue-msg{font-size:.8rem;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:4px}
+    .issue-meta{font-size:.68rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+    .issue-line{font-family:var(--mono);background:var(--surface2);padding:1px 6px;border-radius:4px;font-size:.65rem}
+    .issue-fix{font-size:.72rem;color:var(--accent);margin-top:6px;line-height:1.5;background:color-mix(in srgb,var(--accent) 8%,transparent);padding:6px 8px;border-radius:6px;border-left:2px solid var(--accent);display:none}
+    .issue-item:hover .issue-fix{display:block}
+    /* Score widget */
+    .score-widget{padding:16px 14px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px}
+    .score-ring{width:56px;height:56px;flex-shrink:0}
+    .score-ring svg{width:56px;height:56px;transform:rotate(-90deg)}
+    .score-ring circle{fill:none;stroke-width:5}
+    .score-ring .track{stroke:var(--border)}
+    .score-ring .fill{stroke-linecap:round;transition:stroke-dashoffset .5s ease,stroke .3s}
+    .score-info{flex:1}
+    .score-num{font-size:1.4rem;font-weight:800;line-height:1}
+    .score-label{font-size:.68rem;color:var(--muted);font-weight:600;margin-top:2px}
+    .score-grade{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px;display:inline-block}
+    /* Validate button */
+    .validate-row{padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .validate-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;font-family:var(--font);font-size:.88rem;font-weight:700;padding:11px 32px;border-radius:10px;cursor:pointer;letter-spacing:.04em;transition:opacity .18s,transform .18s;display:flex;align-items:center;gap:8px}
+    .validate-btn:hover{opacity:.88;transform:translateY(-1px)}
+    .validate-btn:active{transform:translateY(0)}
+    .clear-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.88rem;font-weight:700;padding:11px 22px;border-radius:10px;cursor:pointer;transition:all .18s}
+    .clear-btn:hover{border-color:var(--accent);color:var(--text)}
+    .auto-hint{font-size:.68rem;color:var(--muted);font-weight:500}
+    /* Info section */
+    .info-section{background:var(--surface);border-top:1px solid var(--border);padding:56px 32px;margin-top:24px}
+    .info-inner{max-width:1100px;margin:0 auto}
+    .info-inner h2{font-size:1.4rem;font-weight:800;margin-bottom:16px}
+    .info-inner h3{font-size:1rem;font-weight:700;margin:28px 0 10px;color:var(--text)}
+    .info-inner p{font-size:.88rem;color:var(--muted);line-height:1.8;max-width:760px;margin-bottom:14px}
+    .info-inner ul,.info-inner ol{font-size:.88rem;color:var(--muted);line-height:1.8;padding-left:1.4rem;margin-bottom:14px}
+    .info-inner li{margin-bottom:6px}
+    .info-inner code{font-family:var(--mono);background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.85em;color:var(--accent)}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+    .feature-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+    .feature-card h4{font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--text)}
+    .feature-card p{font-size:.78rem;color:var(--muted);line-height:1.6;margin:0}
+    .faq-list{max-width:760px;margin:8px 0 24px}
+    .faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--surface2);overflow:hidden}
+    .faq-item summary{cursor:pointer;padding:14px 18px;font-size:.92rem;font-weight:700;color:var(--text);list-style:none;position:relative;padding-right:44px}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:var(--accent);font-weight:400}
+    .faq-item[open] summary::after{content:'−'}
+    .faq-item summary:hover{color:var(--accent)}
+    .faq-body{padding:14px 18px 16px;border-top:1px solid var(--border)}
+    .faq-body p{margin:0 0 8px;font-size:.86rem;color:var(--muted);line-height:1.7}
+    .faq-body p:last-child{margin-bottom:0}
+    .faq-body code{font-family:var(--mono);background:var(--bg);padding:2px 6px;border-radius:4px;font-size:.85em;color:var(--accent)}
+    /* Footer */
+    .last-updated-badge{text-align:center;padding:8px;font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.03em;border-top:1px solid var(--border)}
+    .last-updated-badge time{color:var(--accent);font-weight:600}
+    footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 32px 24px}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;max-width:1100px;margin:0 auto 36px}
+    .f-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;margin-bottom:10px}
+    .footer-brand p{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:240px}
+    .footer-col h4{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+    .footer-links{display:flex;flex-direction:column;gap:10px;list-style:none}
+    .footer-links a{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-size:.8rem;font-weight:600;opacity:.7;transition:opacity .15s}
+    .footer-links a:hover{opacity:1}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:10px}
+    .footer-bottom span{font-size:.72rem;color:var(--muted)}
+    .footer-legal{display:flex;gap:16px}
+    .footer-legal a{font-size:.72rem;color:var(--muted);text-decoration:none;transition:color .15s}
+    .footer-legal a:hover{color:var(--text)}
+
+    @media(max-width:540px){
+      .validate-row{flex-direction:column;align-items:stretch}
+      .validate-btn,.clear-btn{justify-content:center}
+    }
+  
+  /* ── Sidebar nav ─────────────────────────────────────────── */
+  :root { --sb-w: 240px; }
+  /* Sidebar — hidden off-screen by default, slides in when open */
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  /* Tab/toggle button — always visible at left edge */
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  /* Sidebar internals */
+  .sb-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px; border-bottom: 1px solid var(--border);
+    min-height: 58px; flex-shrink: 0;
+  }
+  .sb-logo {
+    font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none; white-space: nowrap;
+  }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label {
+    font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); padding: 10px 16px 4px; white-space: nowrap;
+  }
+  .sb-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 16px; text-decoration: none; color: var(--muted);
+    font-size: .8rem; font-weight: 600; font-family: var(--font);
+    transition: all .15s; white-space: nowrap;
+    position: relative; border-left: 2px solid transparent;
+  }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active {
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent);
+    border-left-color: var(--accent);
+  }
+  .sb-icon {
+    width: 22px; height: 22px; flex-shrink: 0; display: flex;
+    align-items: center; justify-content: center; font-size: .85rem;
+    border-radius: 5px; background: var(--surface2); transition: background .15s;
+  }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer {
+    border-top: 1px solid var(--border); padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .theme-toggle {
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    width: 28px; height: 28px; border-radius: 6px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem; transition: all .2s; flex-shrink: 0;
+  }
+  .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+  .theme-toggle .icon-sun { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  :root.light .theme-toggle .icon-sun { display: inline; }
+  :root.light .theme-toggle .icon-moon { display: none; }
+  /* Overlay — covers page when sidebar open */
+  #sbOverlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4);
+    z-index: 199; backdrop-filter: blur(1px);
+  }
+  #sbOverlay.visible { display: block; }
+  /* Top bar (mobile) */
+  #topBar {
+    display: none; position: sticky; top: 0; z-index: 210;
+    background: rgba(10,10,15,.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px; height: 52px; align-items: center;
+    justify-content: space-between;
+  }
+  :root.light #topBar { background: rgba(255,255,255,.92); }
+  .topbar-logo {
+    font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .topbar-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .topbar-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn {
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    width: 34px; height: 34px; border-radius: 8px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 4px; transition: all .2s; padding: 0;
+  }
+  .sb-open-btn:hover { border-color: var(--accent); }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  /* Body — no default padding, shifts right when sidebar opens */
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  /* Skip link */
+  .skip-link { position: absolute; top: -40px; left: 16px; background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: .8rem; font-weight: 600; text-decoration: none; z-index: 999; transition: top .2s; }
+  .skip-link:focus { top: 0; }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #topBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+</style>
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="css-validator.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/css-validator" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/css-validator" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/css-validator" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <!-- Sidebar tab toggle — always visible at left edge on desktop -->
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la barre latérale de navigation" title="Ouvrir la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <!-- Mobile top bar -->
+  <div id="topBar">
+    <a href="https://csstools.io/" class="topbar-logo">CSS<span>Tools</span>.io</a>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+<div class="page-wrap" id="main-content">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="https://csstools.io/">Accueil</a></li>
+        <li><span aria-current="page">Validateur CSS</span></li>
+      </ol>
+    </nav>
+    <div class="page-heading">
+      <h1><span>Validateur</span> CSS & Linter</h1>
+      <p>Vérifiez votre CSS : erreurs de syntaxe, propriétés obsolètes, problèmes de compatibilité des navigateurs et manquements aux bonnes pratiques. Résultats instantanés avec suggestions de correction, sans installation ni compte.</p>
+    </div>
+
+    <div class="options-bar">
+      <label class="opt-label checked" id="optErrors"><input type="checkbox" id="chkErrors" checked="" onchange="toggleOpt(this,'optErrors')"><span class="opt-check"></span>Erreurs</label>
+      <label class="opt-label checked" id="optWarnings"><input type="checkbox" id="chkWarnings" checked="" onchange="toggleOpt(this,'optWarnings')"><span class="opt-check"></span>Avertissements</label>
+      <label class="opt-label checked" id="optDeprecated"><input type="checkbox" id="chkDeprecated" checked="" onchange="toggleOpt(this,'optDeprecated')"><span class="opt-check"></span>Obsolète</label>
+      <label class="opt-label checked" id="optCompat"><input type="checkbox" id="chkCompat" checked="" onchange="toggleOpt(this,'optCompat')"><span class="opt-check"></span>Compatibilité navigateurs</label>
+      <label class="opt-label checked" id="optBestPractice"><input type="checkbox" id="chkBestPractice" checked="" onchange="toggleOpt(this,'optBestPractice')"><span class="opt-check"></span>Bonnes pratiques</label>
+      <label class="opt-label checked" id="optPerf"><input type="checkbox" id="chkPerf" checked="" onchange="toggleOpt(this,'optPerf')"><span class="opt-check"></span>Performance</label>
+      <select class="opt-select" id="selProfile" aria-label="Profil CSS">
+        <option value="css3">CSS3 (par défaut)</option>
+        <option value="css21">CSS 2.1</option>
+        <option value="css1">CSS 1</option>
+        <option value="svg">SVG</option>
+      </select>
+    </div>
+
+    <div class="tool-area">
+      <!-- Editor -->
+      <div>
+        <div class="editor-pane">
+          <div class="pane-header">
+            <span class="pane-title">Entrée CSS</span>
+            <div class="pane-actions">
+              <button class="pane-btn" onclick="loadExample()">Exemple</button>
+              <button class="pane-btn" onclick="clearInput()">Effacer</button>
+              <button class="pane-btn" onclick="copyInput()">Copier</button>
+              <label class="pane-btn" style="cursor:pointer">Importer<input type="file" accept=".css,.scss,.txt" style="display:none" onchange="loadFile(event)"></label>
+              <button class="pane-btn accent" onclick="formatCSS()">Format</button>
+            </div>
+          </div>
+          <textarea class="code-input" id="cssInput" placeholder="Paste your CSS here to validate…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+          <div class="stats-bar">
+            <span>Lignes : <span class="stat-val" id="statLines">0</span></span> <span>Règles : <span class="stat-val" id="statRules">0</span></span> <span>Taille : <span class="stat-val" id="statSize">0 B</span></span> <span>Propriétés : <span class="stat-val" id="statProps">0</span></span>
+          </div>
+        </div>
+        <div class="validate-row">
+          <button class="clear-btn" onclick="clearAll()">Tout effacer</button>
+          <button class="validate-btn" onclick="validate()">✓ Valider le CSS</button>
+          <span class="auto-hint" id="autoHint">Ctrl+Entrée pour valider</span>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="results-panel" id="resultsPanel">
+        <div class="results-header">
+          <span class="results-title">Résultats</span>
+          <div class="summary-pills" id="summaryPills"></div>
+        </div>
+        <div id="scoreWidget" style="display:none" class="score-widget">
+          <div class="score-ring">
+            <svg viewbox="0 0 56 56"><circle class="track" cx="28" cy="28" r="24"></circle><circle class="fill" id="scoreArc" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle></svg>
+          </div>
+          <div class="score-info">
+            <div class="score-num" id="scoreNum">—</div>
+            <div class="score-label">Score de qualité</div>
+            <div class="score-grade" id="scoreGrade"></div>
+          </div>
+        </div>
+        <div class="results-body" id="resultsBody">
+          <div class="result-placeholder">Collez du CSS et cliquez sur <strong>Valider le CSS</strong> pour afficher les résultats ici. Survolez un problème pour voir une correction suggérée.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>Validateur et linter CSS — Comment ça marche</h2>
+      <p>Ce validateur contrôle votre CSS à l'aide d'un jeu de règles complet couvrant la justesse de la syntaxe, les fonctionnalités obsolètes, la compatibilité des navigateurs, les anti-patterns de performance et les bonnes pratiques de qualité de code. Contrairement au validateur CSS du W3C (qui ne vérifie que la conformité à la spécification), cet outil détecte aussi des problèmes réels qui passeraient la validation W3C mais poseraient tout de même des difficultés en production.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card"><h4>🚨 Erreurs de syntaxe</h4><p>Accolades non fermées, points-virgules manquants, valeurs de propriété invalides, sélecteurs mal formés et règles @ non reconnues.</p></div>
+        <div class="feature-card"><h4>⚠️ Propriétés obsolètes</h4><p>Signale les propriétés héritées comme <code>zoom</code>, <code>-webkit-box-*</code>, les filtres non standard et les préfixes fournisseur qui ne sont plus nécessaires.</p></div>
+        <div class="feature-card"><h4>🌐 Compatibilité des navigateurs</h4><p>Met en évidence les propriétés qui nécessitent des préfixes fournisseur ou qui ont une prise en charge limitée : <code>backdrop-filter</code>, <code>@layer</code>, <code>color-mix()</code>, les container queries, et plus encore.</p></div>
+        <div class="feature-card"><h4>⚡ Performances</h4><p>Détecte les sélecteurs coûteux, les propriétés animables qui forcent des repeints, l’abus de <code>!important</code> et les sélecteurs universels sans portée.</p></div>
+        <div class="feature-card"><h4>📐 Bonnes pratiques</h4><p>Détecte les replis manquants, les valeurs nulles avec unité, les indices de contraste d’accessibilité des couleurs et les déclarations de propriétés en double.</p></div>
+        <div class="feature-card"><h4>🎯 Score de qualité</h4><p>Score de qualité global de 0 à 100 après validation, utile pour suivre les progrès dans le temps ou comparer des feuilles de style.</p></div>
+      </div>
+
+      <h3>Ce que vérifie ce validateur</h3>
+      <ul>
+        <li><strong>Erreurs de syntaxe</strong> — accolades non fermées, valeurs invalides, propriétés inconnues, sélecteurs mal formés</li>
+        <li><strong>Propriétés obsolètes</strong> — <code>zoom</code>, <code>clip</code> (utilisez <code>clip-path</code>), <code>-webkit-box-align</code>, ancienne syntaxe de filter</li>
+        <li><strong>Abus de préfixes navigateur</strong> — préfixes devenus inutiles : <code>-webkit-border-radius</code>, <code>-moz-border-radius</code>, <code>-ms-flexbox</code></li>
+        <li><strong>Préfixes vendeur manquants</strong> — propriétés qui nécessitent encore des préfixes pour une couverture complète : <code>-webkit-</code> pour certaines fonctionnalités de Safari</li>
+        <li><strong>Anti-patterns de performance</strong> — sélecteurs <code>*</code>, longues chaînes de descendants, animation de propriétés hors compositeur</li>
+        <li><strong>Abus de !important</strong> — signale une utilisation excessive, symptôme de problèmes de spécificité dans l'architecture</li>
+        <li><strong>Valeurs nulles avec unité</strong> — <code>0px</code> et <code>0em</code> doivent s’écrire simplement <code>0</code></li>
+        <li><strong>Déclarations en double</strong> — même propriété déclarée deux fois dans la même règle</li>
+        <li><strong>Valeurs de repli manquantes</strong> — valeurs modernes sans repli pour les anciens navigateurs (p. ex. <code>oklch()</code> sans repli <code>rgb()</code>)</li>
+        <li><strong>Compatibilité des navigateurs</strong> — propriétés à prise en charge limitée signalées par rapport aux profils CSS3 / CSS 2.1</li>
+      </ul>
+
+      <h3>Validateur CSS ou validateur CSS du W3C — Quelle différence ?</h3>
+      <p>Le validateur CSS du W3C, à l'adresse <code>jigsaw.w3.org</code>, est l'outil officiel de contrôle de conformité à la spécification : il vous dit si votre CSS est techniquement valide selon la spécification CSS. C'est la référence en matière de conformité, mais il ne détectera pas :</p>
+      <ul>
+        <li>Anti-patterns de performance techniquement valides mais lents</li>
+        <li>Préfixes fournisseurs devenus inutiles (valides, mais du code superflu)</li>
+        <li>Absence de solutions de repli pour les fonctionnalités récentes (valide, mais ne fonctionne pas sur les anciens navigateurs)</li>
+        <li>Violations des bonnes pratiques comme l’usage excessif de <code>!important</code></li>
+        <li>Propriétés obsolètes que les navigateurs prennent encore en charge mais qu’il ne faut plus utiliser</li>
+      </ul>
+      <p>Cet outil comble ces lacunes. Utilisez les deux : le validateur du W3C pour la conformité à la spécification, et cet outil pour un linting de qualité production.</p>
+
+      <h3>Comment lire le score de qualité</h3>
+      <p>Le score est calculé ainsi : <strong>100 − (erreurs × 10) − (avertissements × 3) − (infos × 1)</strong>, plafonné à 100 et borné à 0 par le bas. Un score de 90 ou plus indique un CSS prêt pour la production, sans problème majeur. Entre 70 et 89, le code est bon mais comporte des avertissements à examiner. En dessous de 70, des problèmes de structure sont probables et méritent d'être traités avant la mise en ligne.</p>
+
+      <h2 style="margin-top:48px">Foire aux questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Est-ce la même chose que le validateur CSS du W3C ?</summary>
+          <div class="faq-body"><p>Non. Le validateur CSS du W3C vérifie que votre CSS respecte la spécification CSS. Cet outil va plus loin : il détecte aussi les propriétés obsolètes, les anti-patterns de performance, les problèmes de compatibilité entre navigateurs, les solutions de repli manquantes et les entorses aux bonnes pratiques que le validateur du W3C ignore. Voyez le validateur du W3C comme un correcteur orthographique, et cet outil comme un linter de guide de style.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Mon code est-il envoyé à un serveur ?</summary>
+          <div class="faq-body"><p>Non. Toute la validation s'effectue entièrement dans votre navigateur avec JavaScript. Votre code ne quitte jamais votre machine, rien n'est stocké ni journalisé, et l'outil fonctionne hors ligne une fois la page chargée.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Que signifie « préfixe fournisseur inutile » ?</summary>
+          <div class="faq-body"><p>De nombreuses propriétés CSS exigeaient autrefois des préfixes propres à chaque navigateur (<code>-webkit-</code>, <code>-moz-</code>, <code>-ms-</code>) pour fonctionner. La plupart sont désormais entièrement standardisées et les préfixes ne sont plus nécessaires : les conserver alourdit inutilement les fichiers et la maintenance. Par exemple, <code>-webkit-border-radius</code> et <code>-moz-border-radius</code> peuvent tous deux être remplacés par un simple <code>border-radius</code>.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Qu'est-ce qu'un avertissement « fallback manquant » ?</summary>
+          <div class="faq-body"><p>Quand vous utilisez une fonctionnalité CSS moderne non prise en charge par les anciens navigateurs — comme les couleurs <code>oklch()</code>, <code>color-mix()</code> ou les variables <code>env()</code> — vous devez fournir une valeur de repli que les anciens navigateurs comprennent. Le validateur signale les déclarations qui utilisent une syntaxe moderne sans valeur de repli préalable dans la même propriété.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Pourquoi l'animation de certaines propriétés est-elle signalée comme problème de performance ?</summary>
+          <div class="faq-body"><p>Les animations CSS sont les moins coûteuses quand elles n’affectent que des propriétés gérées par le thread du compositeur — principalement <code>transform</code> et <code>opacity</code>. Animer des propriétés de mise en page comme <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code> ou <code>padding</code> oblige le navigateur à recalculer la mise en page à chaque image, ce qui est coûteux et provoque des animations saccadées. Le validateur les signale pour que vous puissiez les remplacer par <code>transform: translate()</code> ou <code>transform: scale()</code>.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Que signifie le score de qualité ?</summary>
+          <div class="faq-body"><p>Le score (0–100) vous donne un indicateur rapide de santé. Il retire 10 points par erreur, 3 par avertissement et 1 par remarque informative, puis il est plafonné à 100 et borné à 0 par le bas. Un score supérieur à 90 est prêt pour la production. Entre 70 et 89, il y a des points qui méritent d'être revus. En dessous de 70, des problèmes de structure sont probables et doivent être traités. Le score est relatif aux problèmes détectés : une feuille de style volumineuse et complexe avec 3 avertissements mineurs aura un meilleur score qu'un tout petit fichier comportant plusieurs erreurs.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Puis-je valider du CSS à l’intérieur de fichiers HTML ?</summary>
+          <div class="faq-body"><p>Collez uniquement le contenu CSS, soit le contenu d'un fichier <code>.css</code>, soit le CSS placé dans une balise <code>&lt;style&gt;</code>. N'incluez pas les balises ouvrante et fermante <code>&lt;style&gt;</code> elles-mêmes : le validateur attend du CSS pur, pas du HTML.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Pourquoi le validateur signale-t-il du CSS valide ?</summary>
+          <div class="faq-body"><p>Certains problèmes signalés sont des avertissements ou des notices informatives, pas de véritables erreurs. Une propriété valide mais obsolète ou un sélecteur valide mais lent est techniquement du CSS légal, mais mérite quand même d'être signalé. Vous pouvez activer ou désactiver chaque catégorie de problèmes (Erreurs, Avertissements, Obsolète, etc.) dans la barre d'options pour vous concentrer sur ce qui compte pour vous.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-05-28">mai 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+        <li><a href="../gradient-border/gradient-border.html"><span aria-hidden="true">▥</span><span>Bordure dégradée</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="../drop-shadow/drop-shadow.html"><span aria-hidden="true">◑</span><span>Drop Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../text-shadow/text-shadow.html"><span aria-hidden="true">T</span><span>Text Shadow</span></a></li>
+        <li><a href="../css-filter/css-filter.html"><span aria-hidden="true">◐</span><span>Filtres CSS</span></a></li>
+        <li><a href="../clip-path/clip-path.html"><span aria-hidden="true">⬡</span><span>Clip Path</span></a></li>
+        <li><a href="../animations/animations.html"><span aria-hidden="true">▶</span><span>Animations</span></a></li>
+        <li><a href="../grid-generator/grid-generator.html"><span aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+        <li><a href="../scss-converter/scss-converter.html"><span aria-hidden="true">↔</span><span>SCSS ↔ CSS</span></a></li>
+        <li><a href="css-validator.html"><span aria-hidden="true">✓</span><span>Validateur CSS</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+        <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CSSTools.io — Outils CSS pour développeurs</span><div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div></div>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},{"@type":"ListItem","position":2,"name":"CSS Validator","item":"https://csstools.io/css-validator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the same as the W3C CSS Validator?","acceptedAnswer":{"@type":"Answer","text":"No. The W3C validator checks spec conformance. This tool also checks deprecated properties, performance anti-patterns, browser compatibility, missing fallbacks, and best-practice violations."}},{"@type":"Question","name":"Does my code get sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All validation happens in your browser. Your code never leaves your machine and nothing is stored."}},{"@type":"Question","name":"What does vendor prefix not needed mean?","acceptedAnswer":{"@type":"Answer","text":"Many properties once required -webkit-, -moz-, -ms- prefixes. Most are now standardised — keeping old prefixes adds unnecessary bloat. For example, -webkit-border-radius can be replaced with border-radius."}},{"@type":"Question","name":"Why is animating certain properties a performance issue?","acceptedAnswer":{"@type":"Answer","text":"CSS animations are cheapest for transform and opacity (compositor thread). Animating width, height, top, margin forces layout recalculation on every frame, causing janky animations."}},{"@type":"Question","name":"What does the quality score mean?","acceptedAnswer":{"@type":"Answer","text":"The score (0-100) deducts 10 points per error, 3 per warning, 1 per info notice. Above 90 is production-ready. 70-89 has issues to review. Below 70 suggests structural problems."}},{"@type":"Question","name":"Can I validate CSS inside HTML files?","acceptedAnswer":{"@type":"Answer","text":"Paste only the CSS content from inside a style tag or .css file. Don't include the style opening and closing tags."}}]}</script>
+
+  <script>
+  // ─── Validation rules ────────────────────────────────────────────────────────
+
+  const DEPRECATED_PROPS = {
+    'zoom': { msg: 'Propriété non standard', fix: 'Utilisez transform: scale() pour la mise à l’échelle visuelle à la place.' },
+    'clip': { msg: 'Obsolète au profit de clip-path', fix: 'Remplacez par clip-path: inset(...) ou clip-path: polygon(...).' },
+    '-webkit-box-align': { msg: 'Ancienne syntaxe flexbox, devenue inutile', fix: 'Utilisez align-items à la place.' },
+    '-webkit-box-pack': { msg: 'Ancienne syntaxe flexbox', fix: 'Utilisez justify-content à la place.' },
+    '-webkit-box-orient': { msg: 'Ancienne syntaxe flexbox', fix: 'Utilisez flex-direction à la place.' },
+    '-webkit-box-direction': { msg: 'Ancienne syntaxe flexbox', fix: 'Utilisez flex-direction: row-reverse ou column-reverse à la place.' },
+    'filter:progid': { msg: 'Syntaxe de filtre propre à IE', fix: 'Utilisez la propriété CSS filter standard.' },
+    'behavior': { msg: 'Propriété propre à IE', fix: 'Supprimez — non pris en charge par les navigateurs modernes.' },
+    'expression(': { msg: 'Expressions CSS d’IE', fix: 'Supprimez — non pris en charge par les navigateurs modernes.' },
+  };
+
+  const UNNECESSARY_PREFIXES = [
+    { re: /-webkit-border-radius/g, prop: '-webkit-border-radius', fix: 'Utilisez border-radius sans préfixe fournisseur.' },
+    { re: /-moz-border-radius/g, prop: '-moz-border-radius', fix: 'Utilisez border-radius sans préfixe fournisseur.' },
+    { re: /-webkit-box-shadow/g, prop: '-webkit-box-shadow', fix: 'Utilisez box-shadow sans préfixe fournisseur.' },
+    { re: /-moz-box-shadow/g, prop: '-moz-box-shadow', fix: 'Utilisez box-shadow sans préfixe fournisseur.' },
+    { re: /-ms-flexbox/g, prop: '-ms-flexbox', fix: 'Utilisez display: flex sans préfixe.' },
+    { re: /-webkit-flex/g, prop: '-webkit-flex', fix: 'Utilisez le raccourci flex sans préfixe -webkit-.' },
+    { re: /-webkit-transform\b/g, prop: '-webkit-transform', fix: 'Utilisez transform sans préfixe fournisseur (pris en charge par tous les navigateurs modernes).' },
+    { re: /-moz-transform\b/g, prop: '-moz-transform', fix: 'Utilisez transform sans préfixe fournisseur.' },
+    { re: /-ms-transform\b/g, prop: '-ms-transform', fix: 'Utilisez transform sans préfixe fournisseur.' },
+    { re: /-webkit-transition\b/g, prop: '-webkit-transition', fix: 'Utilisez transition sans préfixe fournisseur.' },
+    { re: /-moz-transition\b/g, prop: '-moz-transition', fix: 'Utilisez transition sans préfixe fournisseur.' },
+    { re: /-webkit-animation\b/g, prop: '-webkit-animation', fix: 'Utilisez animation sans préfixe fournisseur.' },
+    { re: /-webkit-appearance\b/g, prop: '-webkit-appearance', fix: 'Utilisez appearance (sans préfixe) avec -webkit- uniquement en repli.' },
+    { re: /-webkit-gradient\b/g, prop: '-webkit-gradient', fix: 'Utilisez linear-gradient() ou radial-gradient() standard.' },
+    { re: /-o-transition\b/g, prop: '-o-transition', fix: 'Utilisez transition sans préfixe fournisseur.' },
+  ];
+
+  const COMPAT_WARNINGS = [
+    { re: /backdrop-filter\s*:/g, prop: 'backdrop-filter', msg: 'Nécessite -webkit-backdrop-filter pour Safari 9–14', fix: 'Ajoutez -webkit-backdrop-filter: ... en plus du backdrop-filter standard pour la compatibilité avec Safari.' },
+    { re: /\bcontainer-type\s*:/g, prop: 'container-type', msg: 'Requêtes de conteneur : prise en charge limitée avant Chrome 105 et Safari 16', fix: 'Prévoyez une mise en page de repli pour les navigateurs sans prise en charge des requêtes de conteneur.' },
+    { re: /\bcolor-mix\s*\(/g, prop: 'color-mix()', msg: 'color-mix() non pris en charge dans Safari < 16.2 et Chrome < 111', fix: 'Ajoutez une couleur de repli codée en dur avant la déclaration color-mix().' },
+    { re: /\boklch\s*\(/g, prop: 'oklch()', msg: 'oklch() non pris en charge dans Chrome < 111, Firefox < 113, Safari < 15.4', fix: 'Add an rgb() or hex fallback before the oklch() declaration.' },
+    { re: /\b@layer\b/g, prop: '@layer', msg: '@layer unsupported in Chrome < 99, Firefox < 97, Safari < 15.4', fix: 'Vérifiez que votre cascade fonctionne toujours sans @layer pour les anciens navigateurs.' },
+    { re: /\bscrolbar-gutter\s*:/g, prop: 'scrollbar-gutter', msg: 'scrollbar-gutter n’est pas pris en charge par Safari', fix: 'Utilisez overflow: overlay ou ajoutez du padding en repli pour Safari.' },
+    { re: /\bhas\s*\(/g, prop: ':has()', msg: ':has() non pris en charge dans Firefox < 121', fix: 'Prévoyez un repli JavaScript pour les versions de Firefox antérieures à 121.' },
+    { re: /subgrid/g, prop: 'subgrid', msg: 'CSS Subgrid : non pris en charge dans Chrome < 117', fix: 'Prévoyez une mise en page de repli en grille pour les versions de Chrome antérieures à 117.' },
+  ];
+
+  const PERF_PATTERNS = [
+    { re: /\*\s*\{/g, msg: 'Le sélecteur universel (*) cible chaque élément — coûteux dans les grands DOM', fix: 'Scope universal selectors: .container * { ... } or target specific elements instead.' },
+    { re: /animation[^:]*:[^;]*(?:width|height|top|left|right|bottom|margin|padding)/g, msg: 'L’animation de propriétés de mise en page (width/height/top/left/margin/padding) déclenche un reflow à chaque image', fix: 'Utilisez transform: translate() ou transform: scale() à la place — ils s’exécutent sur le thread du compositeur, sans coût de mise en page.' },
+    { re: /transition[^:]*:[^;]*(?:width|height|top|left|right|bottom|margin|padding)/g, msg: 'La transition de propriétés de mise en page force un recalcul de la mise en page', fix: 'Remplacez par transform: translate() ou scale() pour des transitions fluides sur le thread du compositeur.' },
+    { re: /!important/g, msg: '!important trouvé — son usage excessif nuit à l’architecture de spécificité', fix: 'Refactorisez la spécificité en utilisant des sélecteurs plus spécifiques ou en restructurant la cascade avec @layer.' },
+    { re: /display\s*:\s*none.*!important/g, msg: 'display: none !important — often a specificity workaround', fix: 'Vérifiez l’ordre de la cascade et la spécificité. Envisagez visibility: hidden ou opacity: 0 pour les bascules animées.' },
+  ];
+
+  const BEST_PRACTICE = [
+    { re: /\b0(px|em|rem|vh|vw|%)/g, msg: 'Zero value with unit (e.g. 0px) — units on zero are unnecessary', fix: 'Write bare 0 without a unit: margin: 0 instead of margin: 0px.' },
+    { re: /font-size\s*:\s*0\b/g, msg: 'font-size: 0 hides content from screen readers', fix: 'Use text-indent: -9999px; overflow: hidden; or clip-path to visually hide text accessibly.' },
+    { re: /cursor\s*:\s*hand/g, msg: 'cursor: hand is IE-only', fix: 'Utilisez cursor: pointer — la valeur standard pour les éléments cliquables.' },
+    { re: /color\s*:\s*inherit;\s*\n[^\}]*color\s*:/g, msg: 'Déclaration color en double dans la même règle', fix: 'Supprimez le color: inherit précédent s’il est immédiatement écrasé.' },
+    { re: /(?:padding|margin)\s*:\s*\d+(?:px)?\s+\d+(?:px)?\s+\d+(?:px)?\s+\d+(?:px)?/g, msg: 'Les quatre valeurs de margin/padding sont définies explicitement', fix: 'If opposite sides are equal, use shorthand: margin: 16px 24px instead of margin: 16px 24px 16px 24px.' },
+  ];
+
+  const SYNTAX_CHECKS = [
+    { re: /[^{}]\{(?![^{}]*\})/g, msg: 'Possibly unclosed rule block — opening { without closing }', fix: 'Check that every opening brace { has a matching closing brace }.' },
+    { re: /[a-zA-Z-]+\s*:\s*;/g, msg: 'Propriété avec valeur vide', fix: 'Définissez une valeur valide ou supprimez entièrement la déclaration.' },
+    { re: /:[^a-zA-Z(\s](?!:)/g, msg: 'Pseudo-classe ou valeur possiblement mal formée', fix: 'Check the colon usage: pseudo-classes use :hover :focus etc; values follow property:.' },
+  ];
+
+  const EXAMPLE_CSS = `/* Example CSS with intentional issues for demonstration */
+
+/* ✓ Valid rules */
+.container {
+  max-width: 1200px;
+  margin: 0px auto;  /* Warning: 0 with unit */
+  padding: 24px;
+}
+
+/* ✗ Deprecated vendor prefix */
+.card {
+  background: #13131a;
+  -webkit-border-radius: 12px;  /* Unnecessary prefix */
+  border-radius: 12px;
+  -webkit-box-shadow: 0 4px 24px rgba(0,0,0,0.3);  /* Unnecessary */
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  padding: 24px;
+}
+
+/* ✗ Performance: animating layout property */
+.menu {
+  transition: height 0.3s ease;
+  transition: width 0.3s ease;  /* Duplicate */
+}
+
+/* ✗ Compat: oklch without fallback */
+.heading {
+  color: oklch(70% 0.2 270);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* ✗ Performance: universal selector */
+* {
+  box-sizing: border-box;
+}
+
+/* ✗ Best practice: !important overuse */
+.btn {
+  background: #7c6fff !important;
+  color: #fff !important;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ✗ Deprecated property */
+.overlay {
+  zoom: 1.5;
+  display: flex;
+  align-items: center;
+}
+
+/* ✓ Modern, clean CSS */
+.hero {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: linear-gradient(135deg, #7c6fff, #ff6fb0);
+}`;
+
+  // ─── Helpers ─────────────────────────────────────────────────────────────────
+  function toggleOpt(el, id) { document.getElementById(id).classList.toggle('checked', el.checked); }
+  function fmtSize(b) { return b < 1024 ? b + ' B' : (b/1024).toFixed(1) + ' KB'; }
+
+  function getLineNumber(css, index) {
+    return css.slice(0, index).split('\n').length;
+  }
+
+  function loadExample() { document.getElementById('cssInput').value = EXAMPLE_CSS; updateStats(); }
+  function clearInput() { document.getElementById('cssInput').value = ''; updateStats(); resetResults(); }
+  function clearAll() { clearInput(); resetResults(); }
+  function copyInput() { const v = document.getElementById('cssInput').value; if (v) navigator.clipboard.writeText(v).then(() => toast('Copié !')); }
+
+  function loadFile(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const fr = new FileReader();
+    fr.onload = ev => { document.getElementById('cssInput').value = ev.target.result; updateStats(); resetResults(); };
+    fr.readAsText(f); e.target.value = '';
+  }
+
+  function updateStats() {
+    const css = document.getElementById('cssInput').value;
+    const lines = css ? css.split('\n').length : 0;
+    const rules = (css.match(/\{/g) || []).length;
+    const props = (css.match(/[a-zA-Z-]+\s*:/g) || []).length;
+    const sz = new TextEncoder().encode(css).length;
+    document.getElementById('statLines').textContent = lines;
+    document.getElementById('statRules').textContent = rules;
+    document.getElementById('statProps').textContent = props;
+    document.getElementById('statSize').textContent = fmtSize(sz);
+  }
+
+  document.getElementById('cssInput').addEventListener('input', updateStats);
+
+  function resetResults() {
+    document.getElementById('resultsBody').innerHTML = '<div class="result-placeholder">Collez du CSS et cliquez sur <strong>Valider le CSS</strong> pour afficher les résultats ici. Survolez un problème pour voir une correction suggérée.</div>';
+    document.getElementById('summaryPills').innerHTML = '';
+    document.getElementById('scoreWidget').style.display = 'none';
+  }
+
+  function formatCSS() {
+    let css = document.getElementById('cssInput').value;
+    if (!css.trim()) return;
+    // Basic formatter: ensure consistent spacing
+    css = css
+      .replace(/\s*\{\s*/g, ' {\n  ')
+      .replace(/;\s*/g, ';\n  ')
+      .replace(/\s*\}\s*/g, '\n}\n')
+      .replace(/  \n\}/g, '\n}')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    document.getElementById('cssInput').value = css;
+    updateStats();
+    toast('CSS formaté !');
+  }
+
+  // ─── Validate ─────────────────────────────────────────────────────────────────
+  function validate() {
+    const css = document.getElementById('cssInput').value.trim();
+    if (!css) { toast('Collez d’abord du CSS.'); return; }
+
+    const doErrors = document.getElementById('chkErrors').checked;
+    const doWarn = document.getElementById('chkWarnings').checked;
+    const doDepr = document.getElementById('chkDeprecated').checked;
+    const doCompat = document.getElementById('chkCompat').checked;
+    const doBP = document.getElementById('chkBestPractice').checked;
+    const doPerf = document.getElementById('chkPerf').checked;
+
+    const issues = [];
+
+    function addIssue(type, msg, line, fix, category) {
+      issues.push({ type, msg, line, fix, category });
+    }
+
+    const lines = css.split('\n');
+
+    // Syntax checks
+    if (doErrors) {
+      // Unmatched braces
+      let depth = 0;
+      for (let i = 0; i < css.length; i++) {
+        if (css[i] === '{') depth++;
+        else if (css[i] === '}') depth--;
+        if (depth < 0) { addIssue('error', 'Unexpected closing brace }', getLineNumber(css, i), 'Check that every } has a matching opening {.', 'syntax'); depth = 0; }
+      }
+      if (depth > 0) addIssue('error', 'Unclosed rule block — missing closing brace }', lines.length, 'Add the missing } at the end of the file or after the last rule.', 'syntax');
+
+      // Empty values
+      lines.forEach((line, i) => {
+        if (/[a-zA-Z-]+\s*:\s*;/.test(line)) addIssue('error', 'Propriété avec valeur vide : ' + line.trim(), i+1, 'Définissez une valeur valide ou supprimez la déclaration.', 'syntax');
+      });
+
+      // Invalid @ rules
+      lines.forEach((line, i) => {
+        const m = line.match(/@([a-zA-Z-]+)/);
+        if (m && !['media','keyframes','import','charset','font-face','supports','layer','scope','container','property','namespace','page','counter-style','color-profile','font-palette-values'].includes(m[1])) {
+          addIssue('warn', 'At-rule inconnue : @' + m[1], i+1, 'Vérifiez l’orthographe. Les at-rules inconnues sont ignorées par les navigateurs mais indiquent une faute de frappe ou une fonctionnalité non prise en charge.', 'syntax');
+        }
+      });
+    }
+
+    // Deprecated + unnecessary vendor prefixes
+    if (doDepr) {
+      lines.forEach((line, i) => {
+        const lt = line.trim().toLowerCase();
+        for (const [prop, data] of Object.entries(DEPRECATED_PROPS)) {
+          if (lt.includes(prop.toLowerCase())) addIssue('warn', 'Obsolète : ' + prop + ' — ' + data.msg, i+1, data.fix, 'deprecated');
+        }
+      });
+      UNNECESSARY_PREFIXES.forEach(rule => {
+        let m;
+        const reCopy = new RegExp(rule.re.source, 'g');
+        while ((m = reCopy.exec(css)) !== null) {
+          const line = getLineNumber(css, m.index);
+          addIssue('warn', 'Préfixe fournisseur devenu inutile : ' + rule.prop, line, rule.fix, 'deprecated');
+        }
+      });
+    }
+
+    // Compat
+    if (doCompat) {
+      COMPAT_WARNINGS.forEach(rule => {
+        const reCopy = new RegExp(rule.re.source, 'g');
+        let m;
+        while ((m = reCopy.exec(css)) !== null) {
+          addIssue('info', 'Compatibilité navigateur : ' + rule.prop + ' — ' + rule.msg, getLineNumber(css, m.index), rule.fix, 'compat');
+        }
+      });
+    }
+
+    // Performance
+    if (doPerf) {
+      PERF_PATTERNS.forEach(rule => {
+        const reCopy = new RegExp(rule.re.source, 'g');
+        let m;
+        while ((m = reCopy.exec(css)) !== null) {
+          addIssue('warn', '⚡ Performance : ' + rule.msg, getLineNumber(css, m.index), rule.fix, 'perf');
+        }
+      });
+    }
+
+    // Best practices
+    if (doBP) {
+      BEST_PRACTICE.forEach(rule => {
+        const reCopy = new RegExp(rule.re.source, 'g');
+        let m;
+        while ((m = reCopy.exec(css)) !== null) {
+          addIssue('info', rule.msg, getLineNumber(css, m.index), rule.fix, 'best-practice');
+        }
+      });
+      // Duplicate properties in same rule
+      const ruleBlocks = css.match(/\{[^{}]*\}/g) || [];
+      ruleBlocks.forEach(block => {
+        const props = {};
+        (block.match(/[a-zA-Z-]+\s*:/g) || []).forEach(p => {
+          const clean = p.replace(/\s*:/, '').trim();
+          props[clean] = (props[clean]||0) + 1;
+        });
+        for (const [p, count] of Object.entries(props)) {
+          if (count > 1) addIssue('warn', 'Duplicate property "' + p + '" declared ' + count + ' times in the same rule', null, 'Remove all but the last (or intentional fallback) declaration of "' + p + '".', 'best-practice');
+        }
+      });
+    }
+
+    // Deduplicate exact duplicates
+    const seen = new Set();
+    const uniqueIssues = issues.filter(issue => {
+      const key = issue.type + '|' + issue.msg + '|' + issue.line;
+      if (seen.has(key)) return false;
+      seen.add(key); return true;
+    });
+
+    renderResults(uniqueIssues, css);
+  }
+
+  function renderResults(issues, css) {
+    const errors = issues.filter(i => i.type === 'error');
+    const warns = issues.filter(i => i.type === 'warn');
+    const infos = issues.filter(i => i.type === 'info');
+
+    // Summary pills
+    const pills = document.getElementById('summaryPills');
+    pills.innerHTML = '';
+    if (errors.length) pills.innerHTML += `<span class="pill pill-error">${errors.length} Erreur${errors.length>1?'s':''}</span>`;
+    if (warns.length) pills.innerHTML += `<span class="pill pill-warn">${warns.length} Avertissement${warns.length>1?'s':''}</span>`;
+    if (infos.length) pills.innerHTML += `<span class="pill pill-info">${infos.length} Info</span>`;
+    if (!issues.length) pills.innerHTML += `<span class="pill pill-ok">✓ Aucun problème trouvé</span>`;
+
+    // Score
+    const raw = Math.max(0, Math.min(100, 100 - errors.length * 10 - warns.length * 3 - infos.length * 1));
+    const score = Math.round(raw);
+    const sw = document.getElementById('scoreWidget');
+    sw.style.display = '';
+    document.getElementById('scoreNum').textContent = score;
+    const circumference = 150.8;
+    const offset = circumference - (score / 100) * circumference;
+    const arc = document.getElementById('scoreArc');
+    arc.style.strokeDashoffset = offset;
+    const color = score >= 90 ? 'var(--success)' : score >= 70 ? 'var(--warning)' : 'var(--error)';
+    arc.style.stroke = color;
+    const grade = score >= 90 ? 'Excellent' : score >= 80 ? 'Bon' : score >= 70 ? 'Moyen' : score >= 50 ? 'Faible' : 'Critique';
+    const gradeEl = document.getElementById('scoreGrade');
+    gradeEl.textContent = grade;
+    gradeEl.style.cssText = `background:color-mix(in srgb,${color} 18%,transparent);color:${color};border:1px solid color-mix(in srgb,${color} 35%,transparent)`;
+
+    // Issues list
+    const body = document.getElementById('resultsBody');
+    if (!issues.length) {
+      body.innerHTML = '<div class="result-placeholder" style="color:var(--success)">✓ Aucun problème trouvé ! Votre CSS est propre.</div>';
+      return;
+    }
+
+    body.innerHTML = issues.map(issue => {
+      const iconClass = issue.type === 'error' ? 'icon-error' : issue.type === 'warn' ? 'icon-warn' : 'icon-info';
+      const iconChar = issue.type === 'error' ? '✗' : issue.type === 'warn' ? '!' : 'i';
+      const lineHtml = issue.line ? `<span class="issue-line">Ligne ${issue.line}</span>` : '';
+      const catHtml = `<span>${issue.category}</span>`;
+      return `<div class="issue-item">
+        <div class="issue-row">
+          <div class="issue-icon ${iconClass}">${iconChar}</div>
+          <div class="issue-content">
+            <div class="issue-msg">${issue.msg}</div>
+            <div class="issue-meta">${lineHtml}${catHtml}</div>
+            ${issue.fix ? `<div class="issue-fix">💡 Fix: ${issue.fix}</div>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Keyboard shortcut
+  document.getElementById('cssInput').addEventListener('keydown', e => {
+    if ((e.ctrlKey||e.metaKey) && e.key === 'Enter') { e.preventDefault(); validate(); }
+  });
+
+  function toast(msg) {
+    let t = document.getElementById('_toast');
+    if (!t) { t = document.createElement('div'); t.id = '_toast'; t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-family:var(--font);font-size:.78rem;font-weight:700;padding:8px 20px;border-radius:8px;z-index:999;transition:opacity .3s;pointer-events:none;'; document.body.appendChild(t); }
+    t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._t); t._t = setTimeout(() => t.style.opacity = '0', 1600);
+  }
+
+  // Theme
+  const rootEl = document.documentElement;
+  if (localStorage.getItem('csstools-theme') === 'light') rootEl.classList.add('light');
+  document.getElementById('themeToggle').addEventListener('click', () => { rootEl.classList.toggle('light'); localStorage.setItem('csstools-theme', rootEl.classList.contains('light') ? 'light' : 'dark'); });
+
+  </script>
+
+  <script>
+  // ── Sidebar ──────────────────────────────────────────────────────────
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    // Theme
+    function applyTheme(t) {
+      if (t === 'light') root.classList.add('light'); else root.classList.remove('light');
+    }
+    applyTheme(localStorage.getItem('csstools-theme'));
+    function onTheme() {
+      var isLight = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', isLight ? 'light' : 'dark'); localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+    var tt = document.getElementById('themeToggle');
+    var ttm = document.getElementById('themeToggleMobile');
+    if (tt) tt.addEventListener('click', onTheme);
+    if (ttm) ttm.addEventListener('click', onTheme);
+
+    // Sidebar open/close — closed by default on every page
+    var isOpen = false;
+
+    function setSidebar(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+
+    window.sbToggle = function() { setSidebar(!isOpen); };
+    window.sbOpen   = function() { setSidebar(true); };
+    window.sbClose  = function() { setSidebar(false); };
+
+    // Close when overlay clicked
+    if (overlay) overlay.addEventListener('click', sbClose);
+
+    // Active link — highlight current page
+    var path = window.location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    // Close sidebar when a nav link is clicked (goes to new page anyway, but cleans up)
+    if (sidebar) sidebar.addEventListener('click', function(e) {
+      if (e.target.closest('.sb-link')) setSidebar(false);
+    });
+
+    // Escape key closes
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && isOpen) sbClose();
+    });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

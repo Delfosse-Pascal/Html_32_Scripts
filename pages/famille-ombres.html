@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../" data-bureau="../../" data-page="famille">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ombres, lumière &amp; matières — La Planche à tracer</title>
+<meta name="description" content="Ombres, lumière &amp; matières : Filtres CSS, Neumorphisme (soft UI), Ombres de texte (text-shadow), Ombres découpées (drop-shadow), Ombres portées (box-shadow), Texte néon, Verre dépoli (glassmorphism)">
+<script>
+window.POLICES=[["Calligraphie", "'Segoe Script','Brush Script MT',cursive"], ["Georgia", "Georgia,'Times New Roman',serif"], ["Segoe UI", "'Segoe UI',system-ui,sans-serif"], ["Cambria", "Cambria,Georgia,serif"], ["Palatino Linotype", "'Palatino Linotype',Palatino,serif"], ["Trebuchet MS", "'Trebuchet MS',sans-serif"], ["Garamond", "Garamond,'Times New Roman',serif"], ["Verdana", "Verdana,Geneva,sans-serif"], ["Consolas", "Consolas,'Courier New',monospace"]];
+(function(){var d=document.documentElement,t=null,p=null;try{t=localStorage.getItem('theme');p=localStorage.getItem('police')}catch(x){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';d.setAttribute('data-theme',t);
+for(var i=0;i<POLICES.length;i++)if(POLICES[i][0]===p)d.style.setProperty('--police',POLICES[i][1]);})();
+</script>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<!-- Nos fichiers APRÈS les externes : ils ont le dernier mot -->
+<link rel="stylesheet" href="../_site/site.css">
+<script src="../../11111111/_Bibliotheque_Sites/sites.js" defer></script>
+<script src="../_site/donnees.js" defer></script>
+<script src="../_site/site.js" defer></script>
+<script src="../_site/effets.js" defer></script>
+</head>
+<body>
+<nav class="social-menu" aria-label="Réseaux sociaux">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+<header class="toolbar">
+  <button id="btn-musique" type="button">♫ Musique</button>
+  <button id="btn-police" type="button">Aa Calligraphie</button>
+  <a id="btn-accueil" href="../index.html">⌂ Accueil</a>
+  <button id="btn-themes" type="button" aria-expanded="false" aria-controls="panneau-themes">◐ Thèmes</button>
+  <div id="panneau-themes" hidden></div>
+</header>
+<main id="contenu" data-disposition="masonry">
+<section class="entete">
+  <h1>💡 Ombres, lumière &amp; matières</h1>
+  <p class="sous-titre">7 outils · 2,6 Mo · captures à l’ouverture</p>
+  <div class="trait-bezier" aria-hidden="true"><svg viewBox="0 0 560 48" width="560" height="48">
+    <path class="poignee" d="M10 40H190M550 8H370"/><circle class="ctrl" cx="190" cy="40" r="5"/><circle class="ctrl" cx="370" cy="8" r="5"/>
+    <path class="courbe" pathLength="1" d="M10 40C190 40 370 8 550 8"/>
+    <rect class="ancre" x="5" y="35" width="10" height="10"/><rect class="ancre" x="545" y="3" width="10" height="10"/></svg></div>
+</section>
+<section class="bloc aide" aria-label="Aide"><p>Les 7 outils de la famille « Ombres, lumière &amp; matières », présentés en colonnes de maçon. Chaque carte mène à la fiche de l’outil ou le lance directement. Cliquez une capture pour l’agrandir (<kbd>←</kbd> <kbd>→</kbd>, <kbd>Échap</kbd>, <kbd>L</kbd> : loupe). <strong>▷ Exposition</strong> les montre une à une en plein écran, avec un lent travelling.</p><p class="actions-aide"><button type="button" id="btn-exposition">▷ Exposition</button><span>diaporama plein écran des captures</span></p></section>
+<nav class="voisins familles-nav" aria-label="Les familles d’outils"><a href="famille-couleurs.html">🎨 Couleurs &amp; dégradés</a><a href="famille-ombres.html" aria-current="page">💡 Ombres, lumière &amp; matières</a><a href="famille-formes.html">◆ Formes &amp; composants</a><a href="famille-mouvement.html">🎞 Mouvement &amp; animation</a><a href="famille-mise-en-page.html">📐 Mise en page &amp; typographie</a><a href="famille-code.html">🛠 Atelier du code : minifier, valider, convertir</a></nav>
+<div class="galerie disposition-masonry">
+<article class="media" id="m-css-filter">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/css-filter.jpg" data-type="image" data-nom="Filtres CSS" data-info="Ombres, lumière &amp; matières · 1280 × 800 px" data-couleurs="#1a1a27,#0b0a0f,#111218" data-loupe="../_site/captures/css-filter.jpg" data-original="css-filter.html" aria-label="Agrandir la capture de Filtres CSS"><img src="../_site/miniatures/captures/css-filter.webp" alt="Capture de « Filtres CSS »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Filtres CSS</strong><span class="meta">💡 Ombres, lumière &amp; matières · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="css-filter.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/css-filter/css-filter.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-neumorphism">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/neumorphism.jpg" data-type="image" data-nom="Neumorphisme (soft UI)" data-info="Ombres, lumière &amp; matières · 1280 × 800 px" data-couleurs="#e1e5eb,#f3f3f6,#fdfdfd" data-loupe="../_site/captures/neumorphism.jpg" data-original="neumorphism.html" aria-label="Agrandir la capture de Neumorphisme (soft UI)"><img src="../_site/miniatures/captures/neumorphism.webp" alt="Capture de « Neumorphisme (soft UI) »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Neumorphisme (soft UI)</strong><span class="meta">💡 Ombres, lumière &amp; matières · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="neumorphism.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/neumorphism/neumorphism.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-text-shadow">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/text-shadow.jpg" data-type="image" data-nom="Ombres de texte (text-shadow)" data-info="Ombres, lumière &amp; matières · 1280 × 800 px" data-couleurs="#f5f5f7,#eeedf2,#fcfcfc" data-loupe="../_site/captures/text-shadow.jpg" data-original="text-shadow.html" aria-label="Agrandir la capture de Ombres de texte (text-shadow)"><img src="../_site/miniatures/captures/text-shadow.webp" alt="Capture de « Ombres de texte (text-shadow) »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Ombres de texte (text-shadow)</strong><span class="meta">💡 Ombres, lumière &amp; matières · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="text-shadow.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/text-shadow/text-shadow.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-drop-shadow">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/drop-shadow.jpg" data-type="image" data-nom="Ombres découpées (drop-shadow)" data-info="Ombres, lumière &amp; matières · 1280 × 800 px" data-couleurs="#181620,#0b0a0f,#242233" data-loupe="../_site/captures/drop-shadow.jpg" data-original="drop-shadow.html" aria-label="Agrandir la capture de Ombres découpées (drop-shadow)"><img src="../_site/miniatures/captures/drop-shadow.webp" alt="Capture de « Ombres découpées (drop-shadow) »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Ombres découpées (drop-shadow)</strong><span class="meta">💡 Ombres, lumière &amp; matières · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="drop-shadow.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/drop-shadow/drop-shadow.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-box-shadow">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/box-shadow.jpg" data-type="image" data-nom="Ombres portées (box-shadow)" data-info="Ombres, lumière &amp; matières · 1280 × 800 px" data-couleurs="#191a2e,#15161f,#1a1a27" data-loupe="../_site/captures/box-shadow.jpg" data-original="box-shadow.html" aria-label="Agrandir la capture de Ombres portées (box-shadow)"><img src="../_site/miniatures/captures/box-shadow.webp" alt="Capture de « Ombres portées (box-shadow) »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Ombres portées (box-shadow)</strong><span class="meta">💡 Ombres, lumière &amp; matières · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="box-shadow.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/box-shadow/box-shadow.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-neon-text">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/neon-text.jpg" data-type="image" data-nom="Texte néon" data-info="Ombres, lumière &amp; matières · 1280 × 800 px" data-couleurs="#0a0a0f,#f6f5f7,#fdfdfd" data-loupe="../_site/captures/neon-text.jpg" data-original="neon-text.html" aria-label="Agrandir la capture de Texte néon"><img src="../_site/miniatures/captures/neon-text.webp" alt="Capture de « Texte néon »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Texte néon</strong><span class="meta">💡 Ombres, lumière &amp; matières · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="neon-text.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/neon-text/neon-text.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-glassmorphism">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/glassmorphism.jpg" data-type="image" data-nom="Verre dépoli (glassmorphism)" data-info="Ombres, lumière &amp; matières · 1280 × 800 px" data-couleurs="#1d2038,#161823,#0d0d12" data-loupe="../_site/captures/glassmorphism.jpg" data-original="glassmorphism.html" aria-label="Agrandir la capture de Verre dépoli (glassmorphism)"><img src="../_site/miniatures/captures/glassmorphism.webp" alt="Capture de « Verre dépoli (glassmorphism) »" loading="lazy" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Verre dépoli (glassmorphism)</strong><span class="meta">💡 Ombres, lumière &amp; matières · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="glassmorphism.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/glassmorphism/glassmorphism.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+</div>
+</main>
+</body>
+</html>

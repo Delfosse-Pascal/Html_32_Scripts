@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../" data-bureau="../../" data-page="famille">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formes &amp; composants — La Planche à tracer</title>
+<meta name="description" content="Formes &amp; composants : Barres de défilement, Coins arrondis (border-radius), Découpes (clip-path), Générateur de boutons, Infobulles CSS, Triangles CSS">
+<script>
+window.POLICES=[["Calligraphie", "'Segoe Script','Brush Script MT',cursive"], ["Georgia", "Georgia,'Times New Roman',serif"], ["Segoe UI", "'Segoe UI',system-ui,sans-serif"], ["Cambria", "Cambria,Georgia,serif"], ["Palatino Linotype", "'Palatino Linotype',Palatino,serif"], ["Trebuchet MS", "'Trebuchet MS',sans-serif"], ["Garamond", "Garamond,'Times New Roman',serif"], ["Verdana", "Verdana,Geneva,sans-serif"], ["Consolas", "Consolas,'Courier New',monospace"]];
+(function(){var d=document.documentElement,t=null,p=null;try{t=localStorage.getItem('theme');p=localStorage.getItem('police')}catch(x){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';d.setAttribute('data-theme',t);
+for(var i=0;i<POLICES.length;i++)if(POLICES[i][0]===p)d.style.setProperty('--police',POLICES[i][1]);})();
+</script>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<!-- Nos fichiers APRÈS les externes : ils ont le dernier mot -->
+<link rel="stylesheet" href="../_site/site.css">
+<script src="../../11111111/_Bibliotheque_Sites/sites.js" defer></script>
+<script src="../_site/donnees.js" defer></script>
+<script src="../_site/site.js" defer></script>
+<script src="../_site/effets.js" defer></script>
+</head>
+<body>
+<nav class="social-menu" aria-label="Réseaux sociaux">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+<header class="toolbar">
+  <button id="btn-musique" type="button">♫ Musique</button>
+  <button id="btn-police" type="button">Aa Calligraphie</button>
+  <a id="btn-accueil" href="../index.html">⌂ Accueil</a>
+  <button id="btn-themes" type="button" aria-expanded="false" aria-controls="panneau-themes">◐ Thèmes</button>
+  <div id="panneau-themes" hidden></div>
+</header>
+<main id="contenu" data-disposition="pellicule">
+<section class="entete">
+  <h1>◆ Formes &amp; composants</h1>
+  <p class="sous-titre">6 outils · 2,2 Mo · captures à l’ouverture</p>
+  <div class="trait-bezier" aria-hidden="true"><svg viewBox="0 0 560 48" width="560" height="48">
+    <path class="poignee" d="M10 40H190M550 8H370"/><circle class="ctrl" cx="190" cy="40" r="5"/><circle class="ctrl" cx="370" cy="8" r="5"/>
+    <path class="courbe" pathLength="1" d="M10 40C190 40 370 8 550 8"/>
+    <rect class="ancre" x="5" y="35" width="10" height="10"/><rect class="ancre" x="545" y="3" width="10" height="10"/></svg></div>
+</section>
+<section class="bloc aide" aria-label="Aide"><p>Les 6 outils de la famille « Formes &amp; composants », présentés en pellicule horizontale. Chaque carte mène à la fiche de l’outil ou le lance directement. Cliquez une capture pour l’agrandir (<kbd>←</kbd> <kbd>→</kbd>, <kbd>Échap</kbd>, <kbd>L</kbd> : loupe). <strong>▷ Exposition</strong> les montre une à une en plein écran, avec un lent travelling.</p><p class="actions-aide"><button type="button" id="btn-exposition">▷ Exposition</button><span>diaporama plein écran des captures</span></p></section>
+<nav class="voisins familles-nav" aria-label="Les familles d’outils"><a href="famille-couleurs.html">🎨 Couleurs &amp; dégradés</a><a href="famille-ombres.html">💡 Ombres, lumière &amp; matières</a><a href="famille-formes.html" aria-current="page">◆ Formes &amp; composants</a><a href="famille-mouvement.html">🎞 Mouvement &amp; animation</a><a href="famille-mise-en-page.html">📐 Mise en page &amp; typographie</a><a href="famille-code.html">🛠 Atelier du code : minifier, valider, convertir</a></nav>
+<div class="galerie disposition-pellicule">
+<article class="media" id="m-scrollbar">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/scrollbar.jpg" data-type="image" data-nom="Barres de défilement" data-info="Formes &amp; composants · 1280 × 800 px" data-couleurs="#f2f2f5,#f5f5f7,#ffffff" data-loupe="../_site/captures/scrollbar.jpg" data-original="scrollbar.html" aria-label="Agrandir la capture de Barres de défilement"><img src="../_site/miniatures/captures/scrollbar.webp" alt="Capture de « Barres de défilement »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Barres de défilement</strong><span class="meta">◆ Formes &amp; composants · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="scrollbar.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/scrollbar/scrollbar.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-border-radius">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/border-radius.jpg" data-type="image" data-nom="Coins arrondis (border-radius)" data-info="Formes &amp; composants · 1280 × 800 px" data-couleurs="#191a2e,#121319,#191927" data-loupe="../_site/captures/border-radius.jpg" data-original="border-radius.html" aria-label="Agrandir la capture de Coins arrondis (border-radius)"><img src="../_site/miniatures/captures/border-radius.webp" alt="Capture de « Coins arrondis (border-radius) »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Coins arrondis (border-radius)</strong><span class="meta">◆ Formes &amp; composants · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="border-radius.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/border-radius/border-radius.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-clip-path">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/clip-path.jpg" data-type="image" data-nom="Découpes (clip-path)" data-info="Formes &amp; composants · 1280 × 800 px" data-couleurs="#191923,#0a090e,#9d5c7a" data-loupe="../_site/captures/clip-path.jpg" data-original="clip-path.html" aria-label="Agrandir la capture de Découpes (clip-path)"><img src="../_site/miniatures/captures/clip-path.webp" alt="Capture de « Découpes (clip-path) »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Découpes (clip-path)</strong><span class="meta">◆ Formes &amp; composants · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="clip-path.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/clip-path/clip-path.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-button-generator">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/button-generator.jpg" data-type="image" data-nom="Générateur de boutons" data-info="Formes &amp; composants · 1280 × 800 px" data-couleurs="#191a2d,#0b0a0f,#13141a" data-loupe="../_site/captures/button-generator.jpg" data-original="button-generator.html" aria-label="Agrandir la capture de Générateur de boutons"><img src="../_site/miniatures/captures/button-generator.webp" alt="Capture de « Générateur de boutons »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Générateur de boutons</strong><span class="meta">◆ Formes &amp; composants · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="button-generator.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/button-generator/button-generator.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-css-tooltip">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/css-tooltip.jpg" data-type="image" data-nom="Infobulles CSS" data-info="Formes &amp; composants · 1280 × 800 px" data-couleurs="#131419,#0b0a0f,#262533" data-loupe="../_site/captures/css-tooltip.jpg" data-original="css-tooltip.html" aria-label="Agrandir la capture de Infobulles CSS"><img src="../_site/miniatures/captures/css-tooltip.webp" alt="Capture de « Infobulles CSS »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Infobulles CSS</strong><span class="meta">◆ Formes &amp; composants · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="css-tooltip.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/css-tooltip/css-tooltip.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+<article class="media" id="m-css-triangle">
+  <button type="button" class="vignette capture" data-lb="../_site/captures/css-triangle.jpg" data-type="image" data-nom="Triangles CSS" data-info="Formes &amp; composants · 1280 × 800 px" data-couleurs="#14141b,#181822,#0b0a0f" data-loupe="../_site/captures/css-triangle.jpg" data-original="css-triangle.html" aria-label="Agrandir la capture de Triangles CSS"><img src="../_site/miniatures/captures/css-triangle.webp" alt="Capture de « Triangles CSS »" loading="eager" decoding="async" width="384" height="240"></button>
+  <div class="infos"><strong>Triangles CSS</strong><span class="meta">◆ Formes &amp; composants · <span class="dims" data-fixe>1280 × 800 px</span></span>
+  <a class="fmt" href="css-triangle.html">✦ Voir la fiche</a> <a class="fmt" href="../32_Scripts/css-triangle/css-triangle.html" target="_blank" rel="noopener">▶ Lancer</a></div>
+</article>
+</div>
+</main>
+</body>
+</html>

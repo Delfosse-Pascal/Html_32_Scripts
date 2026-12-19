@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur d’animations CSS – Keyframes et préréglages</title>
+  <meta name="description" content="Générateur d’animations CSS avec 16 préréglages de keyframes prêts à l’emploi — fade, slide, bounce, shake, pulse, spin, zoom. Réglez la durée, la courbe d’accélération et le délai ; copiez le CSS instantanément.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="animations.html">
+  <link rel="alternate" hreflang="x-default" href="animations.html">
+  <link rel="alternate" hreflang="en" href="animations.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/animations">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/animations">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/animations">
+                                                  <meta property="og:title" content="Générateur d’animations CSS – Keyframes et préréglages">
+  <meta property="og:description" content="Générateur d’animations CSS avec 16 préréglages de keyframes prêts à l’emploi — fade, slide, bounce, shake, pulse, spin, zoom. Réglez la durée, la courbe d’accélération et le délai ; copiez le CSS instantanément.">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/animations">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Générateur d’animations CSS – Keyframes et préréglages">
+  <meta name="twitter:description" content="Générateur d’animations CSS avec 16 préréglages de keyframes prêts à l’emploi — fade, slide, bounce, shake, pulse, spin, zoom. Réglez la durée, la courbe d’accélération et le délai ; copiez le CSS instantanément.">
+  <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+  <meta name="keywords" content="css animation generator, keyframes generator, css fade in, css slide animation, css bounce animation, css shake animation, css pulse animation, css spin animation, animation easing, css transition vs animation">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="fonts.css" rel="stylesheet">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSS Animation Generator","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://csstools.io/animations","description":"CSS animation generator with 16 keyframe presets. Tune duration, easing, delay, iteration and direction. Output full @keyframes plus animation shorthand."}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"What is the difference between CSS animation and CSS transition?","acceptedAnswer":{"@type":"Answer","text":"A transition animates between two states triggered by something (hover, class change, focus). An animation runs autonomously using @keyframes that define multiple steps — it can loop, have multiple stages, and run without any trigger. Use transition for hover effects and state changes; use animation for entrances, loaders, attention-getters and looping effects."}},
+    {"@type":"Question","name":"How do I make a CSS fade-in animation?","acceptedAnswer":{"@type":"Answer","text":"Define @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } } then apply animation: fadeIn 0.4s ease forwards to the element. The fade-in preset above outputs this exact pattern with tunable duration and easing."}},
+    {"@type":"Question","name":"What is the best easing for a fade-in?","acceptedAnswer":{"@type":"Answer","text":"For most fade-ins use ease-out (cubic-bezier(0, 0, 0.2, 1)) — it starts fast and decelerates, which feels natural for entrances. ease-in feels sluggish for entrances; linear feels mechanical. For exits, ease-in is correct."}},
+    {"@type":"Question","name":"How do I make an animation play only once?","acceptedAnswer":{"@type":"Answer","text":"Set animation-iteration-count: 1 (the default) and animation-fill-mode: forwards so the element keeps its final state after the animation ends. Without forwards, the element will snap back to its original state."}},
+    {"@type":"Question","name":"Why does my CSS animation flicker?","acceptedAnswer":{"@type":"Answer","text":"Most commonly because you're animating layout properties (width, height, top, left) instead of compositor-only properties (transform, opacity). Switch to transform and opacity for smooth 60fps animations. Also avoid animating properties that trigger reflow on the whole page."}},
+    {"@type":"Question","name":"Can I run multiple CSS animations on one element?","acceptedAnswer":{"@type":"Answer","text":"Yes — comma-separate them: animation: fadeIn 0.4s ease, slideUp 0.4s ease 0.1s. Each can have its own duration, delay and easing. This is useful for compound effects like fade-in combined with slide-up."}},
+    {"@type":"Question","name":"How do I trigger a CSS animation on hover?","acceptedAnswer":{"@type":"Answer","text":"Apply the animation in a :hover selector rather than the base element. The animation will restart each time the user hovers. Toggle 'Trigger on hover' in the generator above to output this pattern automatically."}}
+  ]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},
+    {"@type":"ListItem","position":2,"name":"Animation Generator","item":"https://csstools.io/animations"}
+  ]}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0; --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace; }
+    :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; }
+    .skip-link:focus { top: 0; }
+    header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+    :root.light header { background: rgba(255,255,255,0.88); }
+    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.18s; letter-spacing: 0.04em; }
+    .nav-link:hover { color: var(--text); border-color: var(--accent); }
+    .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+    .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; flex-shrink: 0; margin-left: 8px; }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root.light .theme-toggle .icon-sun { display: block; }
+    :root.light .theme-toggle .icon-moon { display: none; }
+
+    .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+    .nav-hamburger:hover { border-color: var(--accent); }
+    .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    @media (max-width: 860px) {
+      header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; }
+      .nav-hamburger { display: flex; }
+      nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+      nav.mobile-open { max-height: 80vh; overflow-y: auto; }
+      nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+      nav .nav-link:last-of-type { border-bottom: none !important; }
+      nav .nav-link.active, nav .nav-link[aria-current=page] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; }
+      .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; }
+    }
+
+    .app { display: grid; grid-template-columns: 300px 1fr; gap: 0; flex: 1; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+    .main-area { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+
+    h1.section-label { font-size: 0.8rem; color: var(--text); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .sec-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; display: block; }
+
+    .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .preset-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.68rem; font-weight: 700; padding: 9px 8px; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .control-group { margin-bottom: 12px; }
+    .control-label { font-size: 0.76rem; font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; }
+    .control-val { font-family: var(--mono); font-size: 0.73rem; color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    select { width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.78rem; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+    select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    .toggle-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+    .toggle-row label { font-size: 0.78rem; font-weight: 700; cursor: pointer; flex: 1; }
+    .toggle-switch { position: relative; width: 38px; height: 22px; background: var(--surface2); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; transition: all 0.18s; flex-shrink: 0; }
+    .toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: var(--muted); border-radius: 50%; transition: all 0.18s; }
+    .toggle-switch.on { background: var(--accent); border-color: var(--accent); }
+    .toggle-switch.on::after { left: 18px; background: #fff; }
+
+    .preview-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 50px 40px; min-height: 320px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px; position: relative; overflow: hidden; }
+    .preview-box::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(124,111,255,0.06), transparent 50%), radial-gradient(circle at 80% 30%, rgba(255,111,176,0.06), transparent 50%); pointer-events: none; }
+    .anim-target { position: relative; z-index: 1; width: 140px; height: 140px; border-radius: 16px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.05rem; box-shadow: 0 8px 32px rgba(124,111,255,0.3); }
+    .preview-actions { position: relative; z-index: 1; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .preview-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.74rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .preview-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .preview-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .preview-btn.primary:hover { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+
+    .code-output { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .code-tabs { display: flex; gap: 4px; }
+    .code-tab { background: transparent; border: 1px solid transparent; color: var(--muted); font-family: var(--font); font-size: 0.7rem; font-weight: 700; padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .code-tab:hover { color: var(--text); }
+    .code-tab.active { background: var(--accent); color: #fff; }
+    .copy-btn { background: var(--accent); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .copy-btn:hover { background: var(--accent2); }
+    .copy-btn.copied { background: #2ecc71; }
+    .code-block { padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; color: #a8b8ff; white-space: pre; overflow-x: auto; line-height: 1.6; background: var(--bg); }
+
+    .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 28px; }
+    .info-inner { max-width: 900px; margin: 0 auto; }
+    .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+    .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+    .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    .info-inner pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; }
+
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; transition: transform 0.2s; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 0 18px 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .info-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+    .last-updated-badge { text-align: center; padding: 10px; font-size: 0.7rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+    .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-size: 0.8rem; transition: color 0.15s; display: flex; align-items: center; gap: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .tool-icon { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; font-size: 0.85rem; color: var(--accent); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--text); }
+
+    @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { order: 2; } .preview-panel { order: 1; } .sidebar { max-height: none; position: static; border-right: none; border-bottom: 1px solid var(--border); } }
+    @media (max-width: 768px) { header { padding: 14px 18px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } .main-area { padding: 18px 14px; } .footer-bottom { flex-direction: column; gap: 8px; align-items: flex-start; } }
+  
+  /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+</style>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the CSS Animation Generator",
+  "description": "Step-by-step guide to generating CSS with the CSS Animation Generator on CSSTools.io",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Choose an animation preset",
+      "text": "Select from preset animations like fade, slide, bounce, rotate and pulse to start with a working @keyframes definition."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Adjust timing and duration",
+      "text": "Set the animation duration, delay, iteration count and timing function (ease, linear, cubic-bezier) to match your design."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Preview the animation",
+      "text": "Watch the live preview update in real time as you adjust the settings to confirm the motion feels right."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Copy the generated CSS",
+      "text": "Click Copy Code to get the complete @keyframes and animation property CSS ready to paste into your project."
+    }
+  ]
+}
+  </script>
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="animations.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/animations" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/animations" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/animations" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  
+
+  <main id="main-content">
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="section-label" style="margin: 0; font-size: 16px; font-weight: 400; letter-spacing: normal;">Générateur d’animations CSS</h1>
+
+        <span class="sec-label">Préréglage d’animation</span>
+        <div class="preset-grid" id="presetGrid"></div>
+
+        <span class="sec-label">Durée</span>
+        <div class="control-group">
+          <div class="control-label"><span>Durée</span><span class="control-val" id="durationVal">600ms</span></div>
+          <input type="range" id="duration" min="100" max="3000" step="50" value="600" oninput="updateFromUI()">
+        </div>
+
+        <span class="sec-label">Courbe d’accélération</span>
+        <div class="control-group">
+          <select id="easing" onchange="updateFromUI()">
+            <option value="ease">ease</option>
+            <option value="linear">linear</option>
+            <option value="ease-in">ease-in</option>
+            <option value="ease-out" selected="">ease-out</option>
+            <option value="ease-in-out">ease-in-out</option>
+            <option value="cubic-bezier(0.34, 1.56, 0.64, 1)">spring (dépassement)</option>
+            <option value="cubic-bezier(0.68, -0.55, 0.27, 1.55)">elastic</option>
+            <option value="cubic-bezier(0.16, 1, 0.3, 1)">expo-out (fluide)</option>
+            <option value="steps(4, end)">steps(4, end)</option>
+            <option value="steps(8, end)">steps(8, end)</option>
+            <option value="steps(12, end)">steps(12, end)</option>
+            <option value="steps(1, end)">steps(1) — bascule</option>
+            <option value="step-start">step-start</option>
+            <option value="step-end">step-end</option>
+          </select>
+        </div>
+
+        <!-- Steps detail (shown when steps easing is selected) -->
+        <div id="stepsDetail" style="display:none;">
+          <span class="sec-label">Nombre d'étapes</span>
+          <div class="control-group">
+            <div class="control-label"><span>Images</span><span class="control-val" id="stepsCountVal">4</span></div>
+            <input type="range" id="stepsCount" min="1" max="24" step="1" value="4" oninput="updateSteps()">
+          </div>
+          <span class="sec-label">Terme de saut</span>
+          <div class="control-group">
+            <select id="stepsJump" onchange="updateSteps()">
+              <option value="end" selected="">end (par défaut)</option>
+              <option value="start">start</option>
+              <option value="jump-none">jump-none</option>
+              <option value="jump-both">jump-both</option>
+            </select>
+          </div>
+        </div>
+
+        <span class="sec-label">Délai</span>
+        <div class="control-group">
+          <div class="control-label"><span>Délai</span><span class="control-val" id="delayVal">0ms</span></div>
+          <input type="range" id="delay" min="0" max="2000" step="50" value="0" oninput="updateFromUI()">
+        </div>
+
+        <span class="sec-label">Itération</span>
+        <div class="control-group">
+          <select id="iteration" onchange="updateFromUI()">
+            <option value="1" selected="">1 (lecture unique)</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="5">5</option>
+            <option value="infinite">infinite (boucle)</option>
+          </select>
+        </div>
+
+        <span class="sec-label">Direction</span>
+        <div class="control-group">
+          <select id="direction" onchange="updateFromUI()">
+            <option value="normal" selected="">normal</option>
+            <option value="reverse">reverse</option>
+            <option value="alternate">alternate</option>
+            <option value="alternate-reverse">alternate-reverse</option>
+          </select>
+        </div>
+
+        <span class="sec-label">Mode de remplissage</span>
+        <div class="control-group">
+          <select id="fillMode" onchange="updateFromUI()">
+            <option value="forwards" selected="">forwards (conserve l'état final)</option>
+            <option value="backwards">backwards (applique l'état initial pendant le délai)</option>
+            <option value="both">both</option>
+            <option value="none">none (réinitialisation ensuite)</option>
+          </select>
+        </div>
+
+        <div class="toggle-row">
+          <label for="hoverToggle">Déclencher au survol</label>
+          <div class="toggle-switch" id="hoverToggle" onclick="toggleHover()"></div>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <div class="preview-box">
+          <div class="anim-target" id="animTarget">Animer</div>
+          <div class="preview-actions">
+            <button class="preview-btn primary" onclick="replay()">▶ Rejouer</button>
+            <button class="preview-btn" onclick="togglePause()">⏸ Pause</button>
+          </div>
+        </div>
+        <div class="code-output">
+          <div class="code-header">
+            <div class="code-tabs">
+              <button class="code-tab active" data-tab="css" onclick="setTab('css')">CSS</button>
+              <button class="code-tab" data-tab="tailwind" onclick="setTab('tailwind')">Tailwind</button>
+            </div>
+            <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copier le code</button>
+          </div>
+          <div class="code-block" id="codeBlock"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Générateur d’animations CSS — des keyframes sans prise de tête</h2>
+      <p>Choisissez parmi 16 préréglages d'animation nommés couvrant les schémas dont les développeurs ont réellement besoin : fondu entrant/sortant, glissements dans toutes les directions, échelle, rebond, secousse, pulsation, rotation, retournement, oscillation, balancement, zoom. Chaque préréglage vient avec des valeurs par défaut cohérentes que vous pouvez ajuster : durée, courbe d'accélération, délai, nombre d'itérations et direction. Le générateur produit la règle <code>@keyframes</code> complète ainsi que le raccourci <code>animation</code>, prêts à coller.</p>
+
+      <h3>Comment utiliser ce générateur d’animations</h3>
+      <ol class="howto-list">
+        <li><strong>Choisissez un préréglage</strong> — Cliquez sur l'une des 16 animations nommées. L'aperçu se rejoue immédiatement pour que vous puissiez en ressentir le rendu.</li>
+        <li><strong>Réglez le timing</strong> — La durée contrôle la vitesse (la plupart des interfaces utilisent 200–600ms). Le délai retarde le début. La courbe d’accélération définit la progression.</li>
+        <li><strong>Définissez la répétition et le sens</strong> — Utilisez <code>infinite</code> + <code>alternate</code> pour les loaders et les effets de respiration. Utilisez <code>1</code> + <code>forwards</code> pour des entrées qui restent à l’état final.</li>
+        <li><strong>Activez « Déclencher au survol »</strong> si vous voulez que l’animation se déclenche au survol plutôt qu’au chargement de la page.</li>
+        <li><strong>Copiez le code</strong> — Inclut la règle <code>@keyframes</code> complète et le raccourci <code>animation</code>. Collez les deux dans votre feuille de style.</li>
+      </ol>
+
+      <h3>Quelle courbe d'accélération choisir, et quand</h3>
+      <p>La courbe d’accélération est le facteur le plus déterminant pour qu’une animation paraisse professionnelle ou amateur. Guide rapide :</p>
+      <table class="info-table" style="width:100%;border-collapse:collapse;font-size:0.85rem;margin:8px 0 16px;">
+        <tr style="background:var(--surface2)"><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Courbe d’accélération</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Ressenti</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Idéal pour</th></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>ease-out</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Départ rapide, décélération jusqu’à l’arrêt</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Entrées, éléments qui arrivent à l’écran</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>ease-in</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Démarrage lent, puis accélération</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Sorties, éléments qui quittent l’écran</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>ease-in-out</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Symétrique, doux aux deux extrémités</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Boucles, effets de respiration ou de pulsation, changements d'état</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>linear</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Vitesse constante, mécanique</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Spinners, bandeaux défilants, tout ce qui est continu</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)">spring (dépassement)</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Dépasse la cible puis se stabilise</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Apparitions, éléments d'attention, états de réussite</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)">elastic</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Recule puis revient d'un coup</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Interface ludique, contextes enfants ou jeux</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>steps(N)</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Sauts discrets, sans interpolation</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Sprite sheets, effets machine à écrire, animation image par image</td></tr>
+      </table>
+
+      <h3>Animations par étapes &amp; sprite sheets</h3>
+      <p>La fonction de temporisation <code>steps()</code> découpe une animation en sauts discrets au lieu d'une interpolation fluide. C'est indispensable dans deux cas d'usage : l'animation de sprite sheet et les révélations de type machine à écrire.</p>
+      <p>Quand vous animez une sprite sheet, vous décalez <code>background-position</code> sur la planche par images distinctes. Le bogue le plus courant — <strong>des images qui s'empilent les unes sur les autres</strong> — survient quand le nombre de steps, la largeur de la planche et le décalage de <code>background-position</code> ne sont pas synchronisés.</p>
+      <p>La formule est la suivante : <code>steps(N)</code> où N = nombre d'images, et le décalage de <code>background-position</code> = N × largeur d'une image. Si votre sprite compte 10 images de 64px chacune, il vous faut <code>steps(10)</code> et un décalage de <code>-640px</code> :</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">.sprite {
+  width: 64px;
+  height: 64px;
+  background: url('spritesheet.png') left center;
+  animation: play 0.8s steps(10) infinite;
+}
+@keyframes play {
+  to { background-position: -640px 0; }
+}</pre>
+      <p>La fonction <code>steps()</code> accepte un second paramètre, le « jump term » (terme de saut), qui contrôle l'endroit où le changement d'étape se produit :</p>
+      <table class="info-table" style="width:100%;border-collapse:collapse;font-size:0.85rem;margin:8px 0 16px;">
+        <tr style="background:var(--surface2)"><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Terme de saut</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Comportement</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Utilisation</th></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>end</code> (par défaut)</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Reste à la valeur de départ, saute à la fin de chaque étape</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Sprite sheets (le cas le plus courant)</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>start</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Saute immédiatement au début de chaque étape</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Effets machine à écrire, comptes à rebours</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>jump-none</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Ni la première ni la dernière valeur n'est ignorée</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Quand vous avez besoin que les keyframes de début et de fin soient tous deux visibles</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>jump-both</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Pause aux deux extrémités, ajoute une étape supplémentaire</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Cycles de sprites en boucle qui nécessitent une pause à chaque extrémité</td></tr>
+      </table>
+      <p>Les deux mots-clés raccourcis <code>step-start</code> et <code>step-end</code> sont équivalents à <code>steps(1, start)</code> et <code>steps(1, end)</code>. Ils sont utiles pour les basculements d'état binaires, comme l'affichage/masquage ou le tic-tac d'une horloge.</p>
+      <p><strong>Liste de vérification courante lorsque les images d'un sprite s'empilent :</strong></p>
+      <ul class="howto-list">
+        <li>Vérifiez que le nombre de steps est égal au nombre d'images de votre planche, et non au nombre d'images moins un.</li>
+        <li>Vérifiez que la valeur finale de <code>background-position</code> est égale au nombre d'images × la largeur d'une image, exactement.</li>
+        <li>Assurez-vous d'utiliser <code>steps(N)</code> et non <code>linear</code> : sans steps, l'arrière-plan glisse en douceur et les images se chevauchent.</li>
+        <li>Avec <code>jump-none</code>, le nombre d'étapes est N-1 (une étape de moins, puisque les deux extrémités sont affichées).</li>
+        <li>Vérifiez que l’animation utilise <code>to</code> et non <code>from</code> : elle doit aller de 0 à la largeur totale négative.</li>
+      </ul>
+
+      <h3>Durée : quelle vitesse choisir ?</h3>
+      <p>Les directives de Material Design et vingt ans de recherche en UX convergent vers une plage étroite. Tout ce qui en sort paraît incongru :</p>
+      <ul class="howto-list">
+        <li><strong>100–200ms</strong> — Micro-interactions : boutons, états de survol, retournements d'icônes. Tout ce qui est plus rapide donne l'impression d'un bug.</li>
+        <li><strong>200–400ms</strong> — Interface standard : ouvertures, fermetures, fondus. Le juste milieu pour la plupart des animations.</li>
+        <li><strong>400–600ms</strong> — Transitions de page, animations de héros, tout ce qui est grand ou doit attirer l'attention.</li>
+        <li><strong>600ms+</strong> — Animations décoratives ou de marque uniquement. Au-delà d'une seconde, une interface paraît cassée.</li>
+      </ul>
+      <p>La règle de la « performance perçue » : si vous ne pouvez pas dire si quelque chose s'est animé ou a simplement sauté, l'animation est trop rapide. Si vous attendez qu'elle se termine, elle est trop lente.</p>
+
+      <h3>Animation ou transition : laquelle choisir</h3>
+      <p>Confusion fréquente. Règle rapide :</p>
+      <ul class="howto-list">
+        <li>Utilisez <code>transition</code> quand vous avez deux états clairs et que quelque chose (survol, focus, changement de classe) bascule de l'un à l'autre.</li>
+        <li>Utilisez <code>animation</code> avec <code>@keyframes</code> quand vous avez besoin de plusieurs étapes, de boucles ou d'une autonomie vis-à-vis d'un déclencheur.</li>
+        <li>Pour un fondu à l’apparition au chargement de la page, animation est le bon outil (transition nécessite un changement d’état, qui n’existe pas au premier rendu).</li>
+        <li>Pour un bouton qui se soulève au survol, transition est plus simple et plus adapté.</li>
+      </ul>
+
+      <h3>Performances : animer les bonnes propriétés</h3>
+      <p>Les navigateurs modernes peuvent animer n'importe quelle propriété CSS, mais seules certaines sont accélérées par le GPU. Animer les autres force un recalcul de la mise en page à chaque image et dégrade fortement les performances, surtout sur mobile.</p>
+      <table class="info-table" style="width:100%;border-collapse:collapse;font-size:0.85rem;margin:8px 0 16px;">
+        <tr style="background:var(--surface2)"><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Propriété</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Performances</th><th style="padding:8px 12px;text-align:left;border:1px solid var(--border)">Équivalent</th></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>transform</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:#2ecc71">Excellent (GPU)</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">—</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>opacity</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:#2ecc71">Excellent (GPU)</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">—</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>filter</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:#f7c948">OK (GPU, mais plus lourd)</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">À utiliser avec modération</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>top</code>, <code>left</code>, <code>width</code>, <code>height</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:#e74c3c">Mauvais (provoque un reflow)</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Utiliser <code>transform: translate()</code> / <code>scale()</code></td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>margin</code>, <code>padding</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:#e74c3c">Mauvais (provoque un reflow)</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">Envelopper dans un élément transformable</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid var(--border)"><code>background-color</code></td><td style="padding:8px 12px;border:1px solid var(--border);color:#f7c948">OK sur de petits éléments</td><td style="padding:8px 12px;border:1px solid var(--border);color:var(--muted)">À éviter en plein écran</td></tr>
+      </table>
+      <p>Tous les préréglages de ce générateur n’utilisent que <code>transform</code> et <code>opacity</code>, pour cette raison. Ils fonctionnent de façon fluide même sur des appareils mobiles d’entrée de gamme.</p>
+
+      <h3>Accessibilité : respectez <code>prefers-reduced-motion</code></h3>
+      <p>Certains utilisateurs ont la nausée ou sont distraits par les animations. Les navigateurs exposent cette préférence via une media query. Encadrez toujours les animations décoratives :</p>
+      <pre>@media (prefers-reduced-motion: no-preference) {
+  .my-element {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+}</pre>
+      <p>Ce motif signifie que l'animation ne s'exécute que pour les utilisateurs qui n'ont pas demandé à la désactiver. L'élément s'affichera quand même, simplement sans mouvement. Négliger ce point est une mauvaise pratique et, dans certaines juridictions, un problème de conformité en matière d'accessibilité.</p>
+
+      <h3>Effets d'animation de sites web à copier</h3>
+      <p>La plupart des animations de sites web reposent sur quelques effets réutilisables. Créez les keyframes dans le générateur ci-dessus, ou partez de ces modèles :</p>
+      <p><strong>Arrière-plan en dégradé animé.</strong> Un dégradé qui se déplace lentement derrière une section héros donne de la vie sans détourner l'attention du contenu :</p>
+      <pre>.hero {
+  background: linear-gradient(120deg, #7c6fff, #ff6fb0, #4fd1c5, #7c6fff);
+  background-size: 300% 300%;
+  animation: bg-shift 12s ease infinite;
+}
+@keyframes bg-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}</pre>
+      <p><strong>Transitions de page.</strong> L'API View Transitions anime le passage d'une page à l'autre d'un site multipage classique avec une seule ligne de CSS dans les navigateurs compatibles (Chrome et Edge 126+, Safari 18.2+). Les autres navigateurs naviguent simplement sans l'animation :</p>
+      <pre>@view-transition {
+  navigation: auto;
+}
+/* Optional: customise the default cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}</pre>
+      <p><strong>Soulèvement au survol.</strong> Un léger déplacement vers le haut avec une ombre plus marquée donne aux cartes et aux boutons un aspect cliquable :</p>
+      <pre>.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}</pre>
+      <p><strong>Apparition au défilement.</strong> Faire apparaître des sections en fondu lorsqu’elles entrent à l’écran est l’interaction de défilement la plus courante, et le CSS moderne sait le faire sans JavaScript, comme le montre la section suivante. Pour un guide plus détaillé, lisez notre <a href="https://csstools.io/blog/css-scroll-driven-animations">guide des animations CSS pilotées par le défilement</a>.</p>
+      <p>Quels que soient les effets utilisés, enveloppez-les dans la vérification <code>prefers-reduced-motion</code> ci-dessus pour que les visiteurs sensibles au mouvement bénéficient d'une version apaisée de votre site.</p>
+
+      <h3>Animations pilotées par le défilement (CSS moderne)</h3>
+      <p>CSS prend désormais en charge nativement les animations pilotées par le défilement avec <code>animation-timeline</code>. Au lieu d’une lecture basée sur le temps, les animations progressent au fil du défilement de l’utilisateur, sans aucun JavaScript.</p>
+      <p>Il existe deux types de chronologies : <code>scroll()</code> lie la progression à la position de défilement d'un conteneur, et <code>view()</code> lie la progression à la visibilité d'un élément dans un conteneur de défilement (comme Intersection Observer, mais de façon déclarative).</p>
+      <pre>/* Fade in as element scrolls into view */
+.scroll-reveal {
+  animation: fadeIn linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}</pre>
+      <p>La propriété <code>animation-range</code> contrôle quand l'animation commence et se termine par rapport au défilement. <code>entry 0%</code> signifie que le bord d'attaque de l'élément entre dans le viewport ; <code>entry 100%</code> signifie qu'il est entièrement visible. Les autres mots-clés de plage sont <code>exit</code>, <code>contain</code> et <code>cover</code>.</p>
+      <pre>/* Scroll progress bar at the top of the page */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: linear-gradient(90deg, #7c6fff, #ff6fb0);
+  transform-origin: left;
+  animation: growWidth linear both;
+  animation-timeline: scroll(root);
+}
+@keyframes growWidth {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}</pre>
+      <p>Les animations pilotées par le défilement sont prises en charge dans Chrome 115+, Edge 115+ et Safari 18+. La prise en charge dans Firefox est en cours, derrière un indicateur. Comme la fonctionnalité est purement progressive (si elle n'est pas prise en charge, l'élément reste simplement statique), vous pouvez la déployer dès aujourd'hui.</p>
+
+      <h3>Compatibilité des navigateurs</h3>
+      <p>Les animations CSS sont universelles — prises en charge par tous les navigateurs depuis IE 10. Aucun préfixe ni solution de repli nécessaire. La seule réserve moderne concerne <code>@property</code> pour animer des valeurs de propriétés personnalisées, qui nécessite Chrome 85+, Firefox 128+, Safari 16.4+.</p>
+
+      <h3>Foire aux questions</h3>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Quelle est la différence entre animation CSS et transition CSS ?</summary><div class="faq-body"><p>Une <code>transition</code> anime le passage entre deux états déclenchés par un événement (survol, changement de classe, focus). Une <code>animation</code> s’exécute de façon autonome grâce à des <code>@keyframes</code> qui définissent plusieurs étapes — elle peut boucler, comporter plusieurs phases et se lancer sans déclencheur. Utilisez les transitions pour les effets de survol et les changements d’état ; utilisez les animations pour les entrées, les loaders, les éléments d’appel à l’attention et les effets en boucle.</p></div></details>
+        <details class="faq-item"><summary>Comment créer une animation de fondu à l’apparition en CSS ?</summary><div class="faq-body"><p>Définissez <code>@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }</code>, puis appliquez <code>animation: fadeIn 0.4s ease-out forwards</code> à l’élément. Le préréglage d’apparition en fondu ci-dessus produit exactement ce motif, avec une durée et une courbe d’accélération réglables. Ajoutez <code>forwards</code> pour que l’élément reste visible après la fin de l’animation.</p></div></details>
+        <details class="faq-item"><summary>Quelle est la meilleure courbe d'accélération pour un fondu en entrée ?</summary><div class="faq-body"><p>Pour la plupart des fondus à l’apparition, utilisez <code>ease-out</code> : il démarre vite puis décélère, ce qui paraît naturel pour une entrée. <code>ease-in</code> paraît mou pour une entrée ; <code>linear</code> paraît mécanique. Pour les <em>sorties</em>, <code>ease-in</code> est le bon choix, car l’utilisateur s’attend à ce que l’élément « parte » rapidement à la fin.</p></div></details>
+        <details class="faq-item"><summary>Comment faire jouer une animation une seule fois ?</summary><div class="faq-body"><p>Définissez <code>animation-iteration-count: 1</code> (la valeur par défaut) et <code>animation-fill-mode: forwards</code> pour que l'élément conserve son état final après la fin de l'animation. Sans <code>forwards</code>, l'élément reviendrait brusquement à son état d'origine. Le générateur ci-dessus utilise cette combinaison par défaut.</p></div></details>
+        <details class="faq-item"><summary>Pourquoi mon animation CSS scintille-t-elle ?</summary><div class="faq-body"><p>Le plus souvent parce que vous animez des propriétés de mise en page (width, height, top, left) au lieu de propriétés gérées uniquement par le compositeur (transform, opacity). Passez à <code>transform</code> et <code>opacity</code> pour des animations fluides à 60 fps. Le tableau de performances ci-dessus indique quelles propriétés sont sûres.</p></div></details>
+        <details class="faq-item"><summary>Puis-je exécuter plusieurs animations CSS sur un même élément ?</summary><div class="faq-body"><p>Oui — séparez-les par des virgules : <code>animation: fadeIn 0.4s ease-out, slideUp 0.4s ease-out 0.1s</code>. Chacune peut avoir sa propre durée, son délai et sa courbe d'accélération. C'est utile pour des effets composés comme un fondu en entrée combiné à un glissement vers le haut.</p></div></details>
+        <details class="faq-item"><summary>Comment déclencher une animation CSS au survol ?</summary><div class="faq-body"><p>Appliquez la propriété <code>animation</code> dans un sélecteur <code>:hover</code> plutôt que sur l’élément de base. L’animation redémarrera à chaque survol. Activez « Déclencher au survol » dans le générateur ci-dessus pour produire ce schéma automatiquement.</p></div></details>
+      </div>
+
+      <p>Envie de combiner les animations avec d'autres effets CSS ? Associez-le à nos <a href="../css-filter/css-filter.html">Filtres CSS</a> pour des transitions de flou/lueur, ou à <a href="../box-shadow/box-shadow.html">box-shadow</a> pour des effets d'élévation animés.</p>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">
+    Outil mis à jour le : <time datetime="2026-05-13">mai 2026</time>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span class="tool-icon">◈</span><span>Dégradé</span></a></li>
+        <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon">▥</span><span>Bordure dégradée</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon">◑</span><span>Drop Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon">T</span><span>Text Shadow</span></a></li>
+        <li><a href="../css-filter/css-filter.html"><span class="tool-icon">◐</span><span>Filtres CSS</span></a></li>
+        <li><a href="../clip-path/clip-path.html"><span class="tool-icon">⬡</span><span>Clip Path</span></a></li>
+        <li><a href="animations.html"><span class="tool-icon">▶</span><span>Animations</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection">🎨 Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog">📝 Blog</a></li>
+        <li><a href="https://csstools.io/privacy">🔒 Confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml">🗺 Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io</span>
+      <div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+    if (themeToggle) themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('light');
+      localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    // Presets — name, keyframes object, default duration
+    const PRESETS = [
+      { id: 'fadeIn', name: 'Fondu entrant', dur: 500, kf: { '0%': 'opacity: 0', '100%': 'opacity: 1' } },
+      { id: 'fadeOut', name: 'Fondu sortant', dur: 500, kf: { '0%': 'opacity: 1', '100%': 'opacity: 0' } },
+      { id: 'slideUp', name: 'Glissement vers le haut', dur: 500, kf: { '0%': 'transform: translateY(40px); opacity: 0', '100%': 'transform: translateY(0); opacity: 1' } },
+      { id: 'slideDown', name: 'Glissement vers le bas', dur: 500, kf: { '0%': 'transform: translateY(-40px); opacity: 0', '100%': 'transform: translateY(0); opacity: 1' } },
+      { id: 'slideLeft', name: 'Glissement vers la gauche', dur: 500, kf: { '0%': 'transform: translateX(40px); opacity: 0', '100%': 'transform: translateX(0); opacity: 1' } },
+      { id: 'slideRight', name: 'Glissement vers la droite', dur: 500, kf: { '0%': 'transform: translateX(-40px); opacity: 0', '100%': 'transform: translateX(0); opacity: 1' } },
+      { id: 'scaleIn', name: 'Agrandissement', dur: 400, kf: { '0%': 'transform: scale(0.8); opacity: 0', '100%': 'transform: scale(1); opacity: 1' } },
+      { id: 'scaleOut', name: 'Réduction', dur: 400, kf: { '0%': 'transform: scale(1); opacity: 1', '100%': 'transform: scale(0.8); opacity: 0' } },
+      { id: 'zoomIn', name: 'Zoom avant', dur: 500, kf: { '0%': 'transform: scale(0.3); opacity: 0', '50%': 'opacity: 1', '100%': 'transform: scale(1); opacity: 1' } },
+      { id: 'bounce', name: 'Rebond', dur: 1000, kf: { '0%, 20%, 50%, 80%, 100%': 'transform: translateY(0)', '40%': 'transform: translateY(-20px)', '60%': 'transform: translateY(-10px)' } },
+      { id: 'shake', name: 'Secousse', dur: 600, kf: { '0%, 100%': 'transform: translateX(0)', '10%, 30%, 50%, 70%, 90%': 'transform: translateX(-8px)', '20%, 40%, 60%, 80%': 'transform: translateX(8px)' } },
+      { id: 'pulse', name: 'Pulsation', dur: 1200, kf: { '0%, 100%': 'transform: scale(1)', '50%': 'transform: scale(1.06)' } },
+      { id: 'spin', name: 'Rotation', dur: 1500, kf: { '0%': 'transform: rotate(0)', '100%': 'transform: rotate(360deg)' } },
+      { id: 'flip', name: 'Retournement', dur: 800, kf: { '0%': 'transform: perspective(400px) rotateY(0)', '100%': 'transform: perspective(400px) rotateY(360deg)' } },
+      { id: 'wobble', name: 'Vacillement', dur: 1000, kf: { '0%, 100%': 'transform: translateX(0) rotate(0)', '15%': 'transform: translateX(-20px) rotate(-5deg)', '30%': 'transform: translateX(15px) rotate(3deg)', '45%': 'transform: translateX(-10px) rotate(-3deg)', '60%': 'transform: translateX(8px) rotate(2deg)', '75%': 'transform: translateX(-4px) rotate(-1deg)' } },
+      { id: 'swing', name: 'Balancement', dur: 1000, kf: { '20%': 'transform: rotate(15deg)', '40%': 'transform: rotate(-10deg)', '60%': 'transform: rotate(5deg)', '80%': 'transform: rotate(-5deg)', '100%': 'transform: rotate(0)' } }
+    ];
+
+    // State
+    let state = {
+      presetId: 'fadeIn',
+      duration: 600,
+      easing: 'ease-out',
+      delay: 0,
+      iteration: '1',
+      direction: 'normal',
+      fillMode: 'forwards',
+      hover: false,
+      tab: 'css'
+    };
+
+    function getPreset() { return PRESETS.find(p => p.id === state.presetId); }
+
+    function renderPresets() {
+      const grid = document.getElementById('presetGrid');
+      grid.innerHTML = PRESETS.map(p => `<button class="preset-btn${p.id === state.presetId ? ' active' : ''}" data-id="${p.id}" onclick="setPreset('${p.id}')">${p.name}</button>`).join('');
+    }
+
+    function setPreset(id) {
+      state.presetId = id;
+      const p = getPreset();
+      state.duration = p.dur;
+      document.getElementById('duration').value = p.dur;
+      document.getElementById('durationVal').textContent = p.dur + 'ms';
+      renderPresets();
+      render();
+    }
+
+    function updateFromUI() {
+      state.duration = +document.getElementById('duration').value;
+      state.easing = document.getElementById('easing').value;
+      state.delay = +document.getElementById('delay').value;
+      state.iteration = document.getElementById('iteration').value;
+      state.direction = document.getElementById('direction').value;
+
+      // Show/hide steps detail controls
+      const isSteps = state.easing.includes('steps(');
+      document.getElementById('stepsDetail').style.display = isSteps ? 'block' : 'none';
+      state.fillMode = document.getElementById('fillMode').value;
+      document.getElementById('durationVal').textContent = state.duration + 'ms';
+      document.getElementById('delayVal').textContent = state.delay + 'ms';
+      render();
+    }
+
+    function toggleHover() {
+      state.hover = !state.hover;
+      document.getElementById('hoverToggle').classList.toggle('on', state.hover);
+      render();
+    }
+
+    function updateSteps() {
+      const count = document.getElementById('stepsCount').value;
+      const jump = document.getElementById('stepsJump').value;
+      document.getElementById('stepsCountVal').textContent = count;
+      state.easing = `steps(${count}, ${jump})`;
+      // Update the dropdown to the matching preset or first steps option
+      const sel = document.getElementById('easing');
+      let matched = false;
+      for (let o of sel.options) {
+        if (o.value === state.easing) { o.selected = true; matched = true; break; }
+      }
+      if (!matched) sel.value = 'steps(4, end)'; // keep dropdown on a steps option
+      render();
+    }
+
+    function setTab(t) {
+      state.tab = t;
+      document.querySelectorAll('.code-tab').forEach(el => el.classList.toggle('active', el.dataset.tab === t));
+      renderCode();
+    }
+
+    function buildKeyframesCss() {
+      const p = getPreset();
+      const lines = Object.entries(p.kf).map(([k, v]) => `  ${k} { ${v}; }`).join('\n');
+      return `@keyframes ${p.id} {\n${lines}\n}`;
+    }
+
+    function buildAnimationShorthand() {
+      const p = getPreset();
+      const parts = [
+        `${p.id}`,
+        `${state.duration}ms`,
+        state.easing,
+        state.delay > 0 ? `${state.delay}ms` : null,
+        state.iteration,
+        state.direction !== 'normal' ? state.direction : null,
+        state.fillMode !== 'none' ? state.fillMode : null
+      ].filter(Boolean);
+      return parts.join(' ');
+    }
+
+    function applyToPreview() {
+      const target = document.getElementById('animTarget');
+      // Strip and reapply animation to force a replay if state changed
+      target.style.animation = 'none';
+      void target.offsetWidth; // force reflow
+      if (!state.hover) {
+        target.style.animation = buildAnimationShorthand();
+      } else {
+        target.style.animation = '';
+      }
+      // Inject keyframes into a dedicated <style id="kf-inject">
+      let inject = document.getElementById('kf-inject');
+      if (!inject) {
+        inject = document.createElement('style');
+        inject.id = 'kf-inject';
+        document.head.appendChild(inject);
+      }
+      let css = buildKeyframesCss();
+      if (state.hover) {
+        // Wrap in :hover rule
+        const p = getPreset();
+        css += `\n.anim-target:hover { animation: ${buildAnimationShorthand()}; }`;
+      }
+      inject.textContent = css;
+    }
+
+    function generateCss() {
+      const p = getPreset();
+      const kf = buildKeyframesCss();
+      const shorthand = buildAnimationShorthand();
+      if (state.hover) {
+        return `${kf}\n\n.my-element:hover {\n  animation: ${shorthand};\n}`;
+      }
+      return `${kf}\n\n.my-element {\n  animation: ${shorthand};\n}`;
+    }
+
+    function generateTailwind() {
+      // Tailwind doesn't have arbitrary @keyframes in class names, so emit
+      // the recommended pattern: register the keyframes in tailwind.config.js
+      // and use a custom animation utility, with arbitrary value fallback.
+      const p = getPreset();
+      const kfLines = Object.entries(p.kf).map(([k, v]) => `      '${k}': { ${v.split(';').map(s => s.trim()).filter(Boolean).map(s => {
+        const [prop, ...rest] = s.split(':');
+        return `${prop.trim()}: '${rest.join(':').trim()}'`;
+      }).join(', ')} },`).join('\n');
+      const triggerComment = state.hover ? 'hover:' : '';
+      return `// tailwind.config.js
+module.exports = {
+  theme: {
+    extend: {
+      keyframes: {
+        ${p.id}: {
+${kfLines}
+        }
+      },
+      animation: {
+        '${p.id}': '${p.id} ${state.duration}ms ${state.easing}${state.delay > 0 ? ' ' + state.delay + 'ms' : ''} ${state.iteration}${state.direction !== 'normal' ? ' ' + state.direction : ''}${state.fillMode !== 'none' ? ' ' + state.fillMode : ''}'
+      }
+    }
+  }
+}
+
+<!-- Use in HTML -->
+<div class="${triggerComment}animate-${p.id}">Animate me
+      <div class="related-posts" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <h3 style="font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:1rem;">Related Guides</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="https://csstools.io/blog/css-transitions-guide" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ CSS Transitions Complete Guide</a>
+          <a href="https://csstools.io/blog/css-animation-performance" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ CSS Animation Performance Tips</a>
+          <a href="https://csstools.io/blog/css-step-animations-sprite-sheets" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ CSS Step Animations & Sprite Sheets</a>
+        </div>
+      </div>
+    </div>`;
+    }
+
+    function renderCode() {
+      const block = document.getElementById('codeBlock');
+      block.textContent = state.tab === 'css' ? generateCss() : generateTailwind();
+    }
+
+    function render() {
+      applyToPreview();
+      renderCode();
+    }
+
+    function replay() {
+      // Force-restart by stripping and re-adding
+      applyToPreview();
+    }
+
+    let paused = false;
+    function togglePause() {
+      const target = document.getElementById('animTarget');
+      paused = !paused;
+      target.style.animationPlayState = paused ? 'paused' : 'running';
+    }
+
+    function copyCode() {
+      const btn = document.getElementById('copyBtn');
+      navigator.clipboard.writeText(document.getElementById('codeBlock').textContent).then(() => {
+        btn.textContent = 'Copié !';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 1500);
+      });
+    }
+
+    // Init
+    renderPresets();
+    render();
+  </script>
+  <script>
+  </script>
+
+  <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

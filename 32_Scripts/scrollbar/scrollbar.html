@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Éditeur de barre de défilement CSS — Barres personnalisées dans Chrome et Firefox</title>
+  <meta name="description" content="Stylisez visuellement les barres de défilement CSS avec un aperçu en direct. Génère ::-webkit-scrollbar et scrollbar-color pour tous les navigateurs. 10 préréglages.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="scrollbar.html">
+  <link rel="alternate" hreflang="x-default" href="scrollbar.html">
+  <link rel="alternate" hreflang="en" href="scrollbar.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/scrollbar">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/scrollbar">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/scrollbar">
+  <meta property="og:title" content="Éditeur de barre de défilement CSS — Barres personnalisées dans Chrome et Firefox">
+  <meta property="og:description" content="Stylisez visuellement les barres de défilement CSS avec un aperçu en direct. Génère ::-webkit-scrollbar et scrollbar-color pour tous les navigateurs. 10 préréglages.">
+  <meta property="og:image" content="https://csstools.io/OgImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/scrollbar">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="css scrollbar, custom scrollbar css, webkit scrollbar, scrollbar-color, scrollbar-width, hide scrollbar css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="fonts.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0; --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace; }
+    :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; }
+    .skip-link:focus { top: 0; }
+
+    .app { display: grid; grid-template-columns: 290px 1fr; gap: 0; flex: 1; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+    .main-area { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+    h1.section-label { font-size: 0.8rem; color: var(--text); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .sec-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; display: block; }
+    .control-val { font-family: var(--mono); font-size: 0.73rem; color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="color"] { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: none; padding: 0; }
+    .prop-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    select.ctrl-select { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.75rem; padding: 6px 8px; border-radius: 7px; outline: none; cursor: pointer; width: 100%; margin-bottom: 10px; }
+    select.ctrl-select:focus { border-color: var(--accent); }
+    .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 4px; }
+    .preset-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.68rem; font-weight: 600; padding: 10px 8px; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .preview-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 40px; min-height: 280px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+    .preview-box::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(124,111,255,0.06), transparent 50%), radial-gradient(circle at 80% 30%, rgba(255,111,176,0.06), transparent 50%); pointer-events: none; }
+    .code-output { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .copy-btn { background: var(--accent); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .copy-btn:hover { background: var(--accent2); }
+    .copy-btn.copied { background: #2ecc71; }
+    .code-block { padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; color: #a8b8ff; white-space: pre-wrap; word-break: break-all; line-height: 1.6; background: var(--bg); min-height: 80px; }
+    @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { max-height: none; position: static; border-right: none; border-bottom: 1px solid var(--border); } }
+    @media (max-width: 768px) { .main-area { padding: 18px 14px; } }
+
+    .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 28px; }
+    .info-inner { max-width: 900px; margin: 0 auto; }
+    .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+    .info-inner h4 { font-size: 0.88rem; font-weight: 700; margin: 20px 0 8px; color: var(--text); }
+    .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+    .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .info-inner pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; white-space: pre; }
+    .info-inner ul, .info-inner ol { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; padding-left: 22px; margin-bottom: 20px; }
+    .info-inner li { margin-bottom: 6px; }
+    .info-inner strong { color: var(--text); }
+    .info-inner table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+    .info-inner th { text-align: left; padding: 9px 12px; background: var(--surface2); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--border); }
+    .info-inner td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text); }
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; }
+    .faq-item[open] summary::after { content: '-'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .last-updated-badge { text-align: center; padding: 10px; font-size: 0.7rem; color: var(--muted); font-weight: 500; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+    .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-size: 0.8rem; transition: color 0.15s; display: flex; align-items: center; gap: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--text); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+    .sb-demo-wrap { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .sb-scroll-container { overflow-y: scroll; height: 280px; padding: 24px; }
+    .sb-demo-content p { color: var(--muted); font-size: 0.85rem; line-height: 1.8; margin-bottom: 14px; }
+    /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+    <div class="sb-body">
+      <div class="sb-section-label">Outils</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">⌒</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊡</span><span>Motifs CSS</span></a>
+      <a href="scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">↕</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+      <a href="https://csstools.io/privacy" class="sb-link" data-path="/privacy"><span class="sb-icon">🔒</span><span>Confidentialité</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="section-label">Éditeur de barre de défilement CSS</h1>
+        <span class="sec-label">Largeur</span>
+        <div class="prop-row">
+          <input type="range" min="0" max="20" value="6" id="sbWidth" oninput="updateScrollbar()">
+          <span class="control-val" id="sbWidthVal">6px</span>
+        </div>
+        <span class="sec-label">Couleur de la poignée</span>
+        <input type="color" id="sbThumb" value="#7c6fff" oninput="updateScrollbar()" style="margin-bottom:10px;">
+        <span class="sec-label">Couleur de la piste</span>
+        <input type="color" id="sbTrack" value="#13131a" oninput="updateScrollbar()" style="margin-bottom:10px;">
+        <span class="sec-label">Opacité de la poignée</span>
+        <div class="prop-row">
+          <input type="range" min="10" max="100" value="70" id="sbOpacity" oninput="updateScrollbar()">
+          <span class="control-val" id="sbOpacityVal">70%</span>
+        </div>
+        <span class="sec-label">Border Radius</span>
+        <div class="prop-row">
+          <input type="range" min="0" max="12" value="6" id="sbRadius" oninput="updateScrollbar()">
+          <span class="control-val" id="sbRadiusVal">6px</span>
+        </div>
+        <span class="sec-label">Préréglages</span>
+        <div class="presets-grid" id="sbPresets"></div>
+      </aside>
+      <div class="main-area">
+        <div class="sb-demo-wrap">
+          <div class="sb-scroll-container" id="sbScrollDemo">
+            <div class="sb-demo-content">
+              <p>Faites défiler cette zone pour voir votre barre de défilement personnalisée en action. Ajustez les réglages à gauche pour modifier la largeur, la couleur, le rayon et l'opacité du curseur et de la piste de la barre de défilement.</p>
+              <p>Les barres de défilement CSS se stylent avec deux API : l’approche par pseudo-éléments WebKit (<code>::-webkit-scrollbar</code>) pour Chrome, Edge et Safari, et les propriétés standard W3C <code>scrollbar-color</code> et <code>scrollbar-width</code> pour Firefox.</p>
+              <p>Les deux API sont fournies ci-dessous — copiez les deux blocs et incluez-les dans votre feuille de style pour une compatibilité maximale entre navigateurs.</p>
+              <p>Les barres de défilement fines aux couleurs discrètes conviennent le mieux à la plupart des interfaces. Les barres plus larges améliorent l'accessibilité : les WCAG recommandent que les cibles interactives mesurent au moins 24px.</p>
+              <p>Les navigateurs mobiles ignorent généralement les styles de barre de défilement personnalisés. C'est avant tout une fonctionnalité de bureau.</p>
+              <p>Sur macOS, les barres de défilement sont masquées par défaut et n'apparaissent qu'au défilement. Sous Windows, elles occupent toujours de la place dans la mise en page.</p>
+              <p>Continuez à faire défiler pour tester le comportement sur toute la plage de défilement.</p>
+            </div>
+          </div>
+        </div>
+        <div class="code-output">
+          <div class="code-header">
+            <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">CSS généré</span>
+            <button class="copy-btn" id="copyBtn" onclick="copySb()">Copier le code</button>
+          </div>
+          <div class="code-block" id="sbCode"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Style des barres de défilement CSS — Référence complète</h2>
+      <p>Les barres de défilement des navigateurs comptent parmi les éléments d’interface par défaut les plus constamment laids du web, et elles varient considérablement d’un système d’exploitation à l’autre. Sous Windows, ce sont de larges barres grises et plates qui occupent de la place même inutilisées. Sous macOS, elles sont fines et n’apparaissent que pendant le défilement. Sous Linux, elles varient selon l’environnement de bureau et le thème GTK. Le style de barre de défilement en CSS permet de remplacer ces valeurs par défaut pour créer des barres cohérentes avec votre design system — ou de les masquer entièrement tout en gardant le contenu défilable.</p>
+
+      <h3>Deux API concurrentes à connaître</h3>
+      <p>Il existe actuellement deux spécifications CSS distinctes pour le style des barres de défilement, prises en charge par des navigateurs différents. L'API de pseudo-éléments WebKit utilise une famille de pseudo-éléments <code>::-webkit-scrollbar</code> et fonctionne dans Chrome, Edge et Safari. Elle offre un contrôle précis sur chaque aspect de l'apparence de la barre de défilement. La spécification CSS Scrollbars Level 1 du W3C utilise les propriétés <code>scrollbar-color</code> et <code>scrollbar-width</code> et suit la voie de la standardisation : Firefox la prend en charge depuis la version 64, et Chrome et Edge l'ont adoptée à partir de la version 121.</p>
+
+      <p>Comme les deux API ont une couverture de navigateurs proche mais non identique, la bonne approche en production est d’inclure les deux. Les propriétés W3C font office de déclaration de référence dans Firefox, et les pseudo-éléments WebKit s’appliquent dans les navigateurs basés sur Chromium et dans Safari. Quand les deux sont présents, chaque navigateur n’utilise que ce qu’il comprend et ignore le reste.</p>
+
+      <h3>La famille de pseudo-éléments WebKit</h3>
+      <p>L'approche WebKit consiste à exposer les sous-composants de la barre de défilement sous forme de pseudo-éléments stylables. Le pseudo-élément <code>::-webkit-scrollbar</code> cible l'ensemble de la barre de défilement et c'est lui qui sert à définir la <code>width</code> (pour les barres verticales) et la <code>height</code> (pour les barres horizontales). Pour supprimer les boutons fléchés par défaut, ce que font la plupart des designs modernes, il faut définir <code>::-webkit-scrollbar-button { display: none; }</code>. Le pseudo-élément <code>::-webkit-scrollbar-thumb</code> stylise la poignée déplaçable. <code>::-webkit-scrollbar-track</code> stylise la piste située derrière la poignée. <code>::-webkit-scrollbar-corner</code> stylise le petit carré où se rejoignent une barre verticale et une barre horizontale, que l'on règle généralement sur la couleur de la piste.</p>
+
+      <p>Une nuance importante : pour que le style de barre de défilement WebKit s'applique à un élément, celui-ci doit réellement avoir une barre de défilement. L'élément a besoin de <code>overflow: auto</code> ou <code>overflow: scroll</code> et d'un contenu qui dépasse ses dimensions. Sans cela, les pseudo-éléments ne correspondent à rien. De plus, définir <code>::-webkit-scrollbar { width: 0 }</code> masque complètement la barre de défilement tout en gardant le contenu défilable, mais <code>scrollbar-width: none</code> est une approche plus propre et compatible avec tous les navigateurs pour ce cas.</p>
+
+      <h3>La propriété scrollbar-color du W3C</h3>
+      <p>La propriété <code>scrollbar-color</code> prend exactement deux valeurs de couleur : d'abord celle de la poignée, puis celle de la piste. Elle n'accepte pas les dégradés, la transparence peut ne pas fonctionner comme prévu dans certains navigateurs, et vous ne pouvez contrôler ni les états au survol ni le border-radius. Ce qu'elle perd en contrôle, elle le gagne en simplicité et en conformité aux standards. Pour un simple changement de couleur, comme une barre de défilement en mode sombre sur un fond sombre, c'est la solution la plus concise. Pour tout ce qui est plus décoratif, l'approche WebKit est nécessaire.</p>
+
+      <h3>La propriété scrollbar-width</h3>
+      <p>La propriété <code>scrollbar-width</code> accepte trois valeurs. <code>auto</code> utilise la valeur par défaut de la plateforme, généralement environ 15-17px sous Windows et 8px sous macOS. <code>thin</code> produit une barre de défilement plus étroite, d'environ 8px dans la plupart des implémentations. <code>none</code> masque complètement la barre de défilement tout en gardant le contenu défilable : l'élément réagit toujours à la molette de la souris, au clavier et aux gestes tactiles, mais aucune barre de défilement n'apparaît. Notez que <code>scrollbar-width: none</code> ne désactive pas le défilement : pour cela, il faut utiliser <code>overflow: hidden</code>.</p>
+
+      <h3>Limiter la portée des styles de barre de défilement</h3>
+      <p>Les styles de barre de défilement déclarés sans sélecteur de portée s'appliquent globalement à tous les éléments défilables de la page, y compris la barre de défilement principale du document. Pour limiter un style à un élément précis, comme un bloc de code ou une navigation latérale, préfixez le pseudo-élément avec le sélecteur de l'élément : <code>.code-block::-webkit-scrollbar { width: 4px; }</code>. C'est particulièrement utile pour obtenir une barre de défilement personnalisée discrète sur des conteneurs défilables imbriqués tout en laissant la barre de défilement principale de la page à sa taille par défaut.</p>
+
+      <h3>Style de la barre de défilement horizontale</h3>
+      <p>Les barres de défilement horizontales utilisent <code>height</code> au lieu de <code>width</code> sur le pseudo-élément <code>::-webkit-scrollbar</code>. Tout le reste fonctionne comme pour les barres verticales. Les conteneurs à défilement horizontal ont généralement besoin de <code>overflow-x: auto; overflow-y: hidden; white-space: nowrap</code> ou équivalent pour empêcher le retour à la ligne du contenu. Un schéma courant est une liste d’étiquettes ou un bloc de code à défilement horizontal, avec une barre personnalisée de 4 à 5px en bas.</p>
+
+      <h3>Concevoir des barres de défilement accessibles</h3>
+      <p>La considération d'accessibilité la plus importante est la visibilité et la taille de la barre de défilement. Les barres de défilement très fines, de 2 à 3px de large, peuvent être presque invisibles et difficiles à saisir à la souris, en particulier pour les personnes ayant des troubles moteurs. Le critère de succès 2.5.5 des WCAG 2.1 recommande que les cibles interactives mesurent au moins 44×44 pixels CSS ; pour les barres de défilement, une largeur de 8 à 10px est généralement considérée comme le minimum pratique. Pour les applications à défilement intensif (tableaux de données, éditeurs de code, visionneuses de documents), privilégiez des barres de défilement plus larges. Le motif de barre de défilement masquée (<code>scrollbar-width: none</code>) ne doit être utilisé que lorsqu'un autre mécanisme de défilement existe (boutons fléchés ou gestes de balayage) ou lorsque le contenu défilable est assez court pour que les utilisateurs en voient toujours l'étendue complète.</p>
+
+      <h3>Comportement macOS et Windows</h3>
+      <p>macOS masque les barres de défilement par défaut et ne les affiche en surcouche que pendant le défilement actif. La barre n'occupe donc pas d'espace dans la mise en page, et les styles personnalisés n'apparaissent que ponctuellement. Sous Windows, la barre de défilement traditionnelle occupe en permanence de l'espace à côté du contenu — votre largeur personnalisée est toujours visible et réduit la zone de contenu. Cette différence a des conséquences concrètes sur la mise en page : un élément stylé à exactement 300px de large sur macOS aura 300px de contenu ; sous Windows avec une barre de 10px, seuls 290px de largeur de contenu sont disponibles. Utilisez <code>scrollbar-gutter: stable</code> pour réserver de l'espace à la barre de défilement sur macOS même quand elle n'est pas visible, ce qui évite les décalages de mise en page quand le comportement de défilement change.</p>
+
+      <h3>Comportement de la barre de défilement sur mobile</h3>
+      <p>iOS Safari et Android Chrome gèrent les barres de défilement comme des surcouches qui apparaissent brièvement pendant le défilement puis disparaissent. Le CSS de barre de défilement personnalisée n'a pratiquement aucun effet sur mobile — la plateforme affiche son propre indicateur de défilement quel que soit votre CSS. C'est voulu : les interfaces tactiles n'ont pas besoin de barres déplaçables car on fait défiler avec le doigt directement sur le contenu. La personnalisation de la barre de défilement est donc une amélioration purement bureau, qui se dégrade proprement vers le comportement par défaut de la plateforme sur mobile.</p>
+
+      <h3>Utiliser les variables CSS pour des barres de défilement thématisées</h3>
+      <p>L'une des applications les plus pratiques des barres de défilement personnalisées est de les intégrer au thème d'un design system. En utilisant des propriétés personnalisées CSS pour les couleurs du curseur et de la piste, vous obtenez un basculement automatique entre mode clair et sombre sans JavaScript. Définissez les couleurs de la barre de défilement comme des variables CSS à côté de vos autres tokens de thème, et la barre de défilement change automatiquement de couleurs dès que la classe de thème ou la media query <code>prefers-color-scheme</code> modifie les valeurs des variables. Le style de votre barre de défilement reste ainsi synchronisé avec le reste de votre design system, sans maintenance supplémentaire.</p>
+
+      <div class="faq-list">
+        <details class="faq-item"><summary>Les barres de défilement personnalisées fonctionnent-elles dans Firefox ?</summary><div class="faq-body"><p>Firefox prend en charge les propriétés <code>scrollbar-color</code> et <code>scrollbar-width</code> depuis la version 64, ce qui couvre toutes les versions de Firefox actuellement prises en charge. Il ne prend pas en charge les pseudo-éléments <code>::-webkit-scrollbar</code>. Pour couvrir Firefox, incluez toujours les propriétés W3C en plus des pseudo-éléments WebKit : Firefox utilisera ce qu’il comprend et ignorera le reste.</p></div></details>
+        <details class="faq-item"><summary>Pourquoi mon style ::-webkit-scrollbar ne fonctionne-t-il pas ?</summary><div class="faq-body"><p>L'élément doit avoir une barre de défilement pour pouvoir la styliser. Vérifiez que l'élément a <code>overflow: auto</code> ou <code>overflow: scroll</code> et que son contenu dépasse réellement ses dimensions. Vérifiez aussi que vous ne stylisez pas le pseudo-élément sur un élément dont la barre de défilement est fournie par le body du document : pour la barre de défilement principale de la page, appliquez les styles à l'élément <code>html</code> ou <code>body</code>, ou utilisez un sélecteur global.</p></div></details>
+        <details class="faq-item"><summary>Puis-je utiliser des dégradés pour scrollbar-color ?</summary><div class="faq-body"><p>La propriété <code>scrollbar-color</code> n'accepte que deux couleurs unies. Les dégradés ne sont pas pris en charge par la spécification du W3C. Il est possible d'obtenir des poignées en dégradé avec <code>::-webkit-scrollbar-thumb { background: linear-gradient(...) }</code>, mais uniquement dans les navigateurs WebKit : cela fonctionnera donc dans Chrome, Edge et Safari, mais pas dans Firefox.</p></div></details>
+        <details class="faq-item"><summary>Comment masquer la barre de défilement d’un conteneur de style mobile ?</summary><div class="faq-body"><p>Utilisez <code>scrollbar-width: none</code> pour Firefox et <code>::-webkit-scrollbar { display: none }</code> pour les navigateurs WebKit. Ajoutez aussi <code>-ms-overflow-style: none</code> pour la prise en charge d'anciens IE et Edge. L'élément reste défilable — tous les événements de défilement, de molette et tactiles fonctionnent normalement. Seuls la piste et le curseur visuels de la barre de défilement sont masqués.</p></div></details>
+        <details class="faq-item"><summary>Qu'est-ce que scrollbar-gutter et quand l'utiliser ?</summary><div class="faq-body"><p><code>scrollbar-gutter</code> détermine si de l'espace est réservé dans la mise en page pour la barre de défilement même lorsqu'elle n'est pas visible. La valeur <code>stable</code> réserve l'espace en permanence, ce qui évite que la mise en page ne se décale lorsqu'un changement de contenu fait apparaître ou disparaître une barre de défilement. La valeur <code>stable both-edges</code> réserve de l'espace des deux côtés pour l'équilibre. C'est particulièrement utile pour les mises en page centrées, où l'apparition d'une barre de défilement à droite décalerait le contenu vers la gauche.</p></div></details>
+      </div>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-08-21">août 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span class="tool-icon">◈</span><span>Dégradé</span></a></li>
+        <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon">▥</span><span>Bordure dégradée</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon">◑</span><span>Drop Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon">T</span><span>Text Shadow</span></a></li>
+        <li><a href="../css-filter/css-filter.html"><span class="tool-icon">◐</span><span>Filtres CSS</span></a></li>
+        <li><a href="../clip-path/clip-path.html"><span class="tool-icon">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection">🎨 Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog">📝 Blog</a></li>
+        <li><a href="https://csstools.io/privacy">🔒 Confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml">🗺 Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io</span>
+      <div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div>
+    </div>
+  </footer>
+
+
+  <script>
+
+  var SB_PRESETS = [
+    {name:'Minimal',  w:6,  thumb:'#7c6fff', track:'#13131a', op:40, r:6},
+    {name:'Accent',   w:8,  thumb:'#7c6fff', track:'#13131a', op:100,r:8},
+    {name:'Rose',     w:6,  thumb:'#ff6fb0', track:'#13131a', op:60, r:6},
+    {name:'Masquée',   w:0,  thumb:'#000000', track:'#0a0a0f', op:0,  r:0},
+    {name:'Large',     w:14, thumb:'#4a4a6a', track:'#1c1c28', op:100,r:14},
+    {name:'Clair',    w:8,  thumb:'#c0bfcf', track:'#f0f0f5', op:100,r:8},
+    {name:'Pilule',     w:10, thumb:'#7c6fff', track:'#13131a', op:80, r:99},
+    {name:'Or',     w:8,  thumb:'#feca57', track:'#1a1a2e', op:100,r:8},
+    {name:'Subtil',   w:4,  thumb:'#3a3a5c', track:'#0a0a0f', op:80, r:4},
+    {name:'Sombre accent', w:8,  thumb:'#ff6fb0', track:'#0a0a0f', op:100,r:8},
+  ];
+
+  function renderSbPresets() {
+    var grid = document.getElementById('sbPresets');
+    grid.innerHTML = SB_PRESETS.map(function(p, i) {
+      return '<button class="preset-btn" onclick="applySbPreset(' + i + ')">' + p.name + '</button>';
+    }).join('');
+  }
+
+  function applySbPreset(i) {
+    var p = SB_PRESETS[i];
+    document.getElementById('sbWidth').value   = String(p.w);
+    document.getElementById('sbThumb').value   = p.thumb;
+    document.getElementById('sbTrack').value   = p.track;
+    document.getElementById('sbOpacity').value = String(p.op);
+    document.getElementById('sbRadius').value  = String(p.r);
+    updateScrollbar();
+  }
+
+  function hexToRgba(hex, op) {
+    hex = hex.replace('#', '');
+    var r = parseInt(hex.slice(0,2), 16);
+    var g = parseInt(hex.slice(2,4), 16);
+    var b = parseInt(hex.slice(4,6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + (op/100).toFixed(2) + ')';
+  }
+
+  function updateScrollbar() {
+    var w  = parseInt(document.getElementById('sbWidth').value);
+    var th = document.getElementById('sbThumb').value;
+    var tr = document.getElementById('sbTrack').value;
+    var op = parseInt(document.getElementById('sbOpacity').value);
+    var r  = parseInt(document.getElementById('sbRadius').value);
+    document.getElementById('sbWidthVal').textContent   = w + 'px';
+    document.getElementById('sbOpacityVal').textContent = op + '%';
+    document.getElementById('sbRadiusVal').textContent  = r + 'px';
+    var thumbColor = hexToRgba(th, op);
+
+    var styleEl = document.getElementById('sbDynStyle');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'sbDynStyle';
+      document.head.appendChild(styleEl);
+    }
+    styleEl.textContent =
+      '#sbScrollDemo::-webkit-scrollbar { width: ' + w + 'px; }\n' +
+      '#sbScrollDemo::-webkit-scrollbar-track { background: ' + tr + '; }\n' +
+      '#sbScrollDemo::-webkit-scrollbar-thumb { background: ' + thumbColor + '; border-radius: ' + r + 'px; }\n' +
+      '#sbScrollDemo::-webkit-scrollbar-thumb:hover { background: ' + th + '; }\n' +
+      '#sbScrollDemo { scrollbar-color: ' + thumbColor + ' ' + tr + '; scrollbar-width: ' + (w <= 0 ? 'none' : w <= 6 ? 'thin' : 'auto') + '; }';
+
+    document.getElementById('sbCode').textContent =
+      '/* Chrome, Edge, Safari */\n' +
+      '::-webkit-scrollbar { width: ' + w + 'px; }\n' +
+      '::-webkit-scrollbar-track { background: ' + tr + '; }\n' +
+      '::-webkit-scrollbar-thumb {\n  background: ' + thumbColor + ';\n  border-radius: ' + r + 'px;\n}\n' +
+      '::-webkit-scrollbar-thumb:hover { background: ' + th + '; }\n\n' +
+      '/* Firefox */\n' +
+      '* {\n  scrollbar-color: ' + thumbColor + ' ' + tr + ';\n  scrollbar-width: ' + (w <= 0 ? 'none' : w <= 6 ? 'thin' : 'auto') + ';\n}';
+  }
+
+  function copySb() {
+    navigator.clipboard.writeText(document.getElementById('sbCode').textContent).then(function() {
+      var btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copié !'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+
+  renderSbPresets();
+  updateScrollbar();
+  </script>
+    <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

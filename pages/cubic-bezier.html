@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../" data-bureau="../../" data-page="experience">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courbes d’accélération (cubic-bezier)</title>
+<meta name="description" content="Courbes d’accélération (cubic-bezier) : Construisez visuellement des courbes d’accélération cubic-bezier personnalisées avec un canvas en direct. 10 préréglages nommés — spring, bounce, expo. Copiez directement dans votre CSS.">
+<script>
+window.POLICES=[["Calligraphie", "'Segoe Script','Brush Script MT',cursive"], ["Georgia", "Georgia,'Times New Roman',serif"], ["Segoe UI", "'Segoe UI',system-ui,sans-serif"], ["Cambria", "Cambria,Georgia,serif"], ["Palatino Linotype", "'Palatino Linotype',Palatino,serif"], ["Trebuchet MS", "'Trebuchet MS',sans-serif"], ["Garamond", "Garamond,'Times New Roman',serif"], ["Verdana", "Verdana,Geneva,sans-serif"], ["Consolas", "Consolas,'Courier New',monospace"]];
+(function(){var d=document.documentElement,t=null,p=null;try{t=localStorage.getItem('theme');p=localStorage.getItem('police')}catch(x){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';d.setAttribute('data-theme',t);
+for(var i=0;i<POLICES.length;i++)if(POLICES[i][0]===p)d.style.setProperty('--police',POLICES[i][1]);})();
+</script>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<!-- Nos fichiers APRÈS les externes : ils ont le dernier mot -->
+<link rel="stylesheet" href="../_site/site.css">
+<script src="../../11111111/_Bibliotheque_Sites/sites.js" defer></script>
+<script src="../_site/donnees.js" defer></script>
+<script src="../_site/site.js" defer></script>
+<script src="../_site/effets.js" defer></script>
+</head>
+<body>
+<nav class="social-menu" aria-label="Réseaux sociaux">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+<header class="toolbar">
+  <button id="btn-musique" type="button">♫ Musique</button>
+  <button id="btn-police" type="button">Aa Calligraphie</button>
+  <a id="btn-accueil" href="../index.html">⌂ Accueil</a>
+  <button id="btn-themes" type="button" aria-expanded="false" aria-controls="panneau-themes">◐ Thèmes</button>
+  <div id="panneau-themes" hidden></div>
+</header>
+<main id="contenu" data-disposition="serree">
+<section class="entete">
+  <h1>Courbes d’accélération (cubic-bezier)</h1>
+  <p class="sous-titre">Mouvement &amp; animation · 10 fichiers · 380,9 Ko</p>
+  <div class="trait-bezier" aria-hidden="true"><svg viewBox="0 0 560 48" width="560" height="48">
+    <path class="poignee" d="M10 40H190M550 8H370"/><circle class="ctrl" cx="190" cy="40" r="5"/><circle class="ctrl" cx="370" cy="8" r="5"/>
+    <path class="courbe" pathLength="1" d="M10 40C190 40 370 8 550 8"/>
+    <rect class="ancre" x="5" y="35" width="10" height="10"/><rect class="ancre" x="545" y="3" width="10" height="10"/></svg></div>
+</section>
+<section class="bloc fiche" aria-label="L’outil">
+  <figure class="capture-fiche media" id="m-capture"><button type="button" class="vignette capture" data-lb="../_site/captures/cubic-bezier.jpg" data-type="image" data-nom="Courbes d’accélération (cubic-bezier) — capture" data-info="Mouvement &amp; animation · 1280 × 800 px" data-couleurs="#131419,#191924,#0b0a0f" data-loupe="../_site/captures/cubic-bezier.jpg" aria-label="Agrandir la capture de Courbes d’accélération (cubic-bezier)"><img src="../_site/miniatures/captures/cubic-bezier.webp" alt="Capture de l’outil « Courbes d’accélération (cubic-bezier) »" width="384" height="240" decoding="async"></button><figcaption>Capture de l’outil à l’ouverture · 1280 × 800 px · cliquez pour agrandir (<kbd>L</kbd> : loupe)</figcaption></figure>
+  <div class="fiche-texte">
+    <p><a class="famille-puce" href="famille-mouvement.html">🎞 Mouvement &amp; animation</a></p>
+    <p class="fiche-desc">Construisez visuellement des courbes d’accélération cubic-bezier personnalisées avec un canvas en direct. 10 préréglages nommés — spring, bounce, expo. Copiez directement dans votre CSS.</p>
+    <p class="fiche-conseil"><strong>Comment s’en servir ?</strong> Déplacez les deux poignées de la courbe ou partez d’un des 10 préréglages (spring, bounce, expo…), puis copiez la valeur.</p>
+    <p class="etat etat-ok">✔ S’ouvre en double-clic, sans Internet : 0 ressource bloquée, 0 erreur JavaScript (mesuré à l’ouverture).</p>
+    <p class="lancer"><a class="btn-lancer" href="../32_Scripts/cubic-bezier/cubic-bezier.html" target="_blank" rel="noopener"><span>▶ Lancer l’outil</span></a></p>
+    <p class="meta">Page d’entrée : <code>32_Scripts/cubic-bezier/cubic-bezier.html</code> (s’ouvre dans un nouvel onglet ; les liens de sa barre latérale mènent aux 35 autres outils) · 10 fichiers · 380,9 Ko</p>
+    
+  </div>
+</section>
+<nav class="voisins" aria-label="Outils voisins"><a href="animations.html">← Animations CSS (keyframes)</a><a href="css-loader.html">Indicateurs de chargement →</a></nav>
+<h2 class="titre-section">Sous le capot</h2>
+<section class="bloc fichiers" aria-label="Fichiers et code de l’outil">
+  <p>10 fichiers · 380,9 Ko — 6 police · 3 code · 1 image. L’outil tient dans une seule page : son balisage, sa feuille de style et son script sont écrits dedans ;
+  à côté, l’icône d’onglet, les polices DM Mono et Syne (<code>fonts/</code>, <code>fonts.css</code>) et la cloche des nouveautés (<code>notifications.js</code>). Aperçu coloré, lignes très longues coupées.</p>
+  <details class="code" open><summary>‹/› cubic-bezier.html <small>(balisage de l’outil (début du &lt;main&gt;) · 565 lignes)</small></summary><pre class="code-apercu"><code><span class="k-bal">&lt;main</span> <span class="k-att">id</span>=<span class="k-chn">&quot;main-content&quot;</span><span class="k-bal">&gt;</span>
+    <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;app&quot;</span><span class="k-bal">&gt;</span>
+      <span class="k-bal">&lt;aside</span> <span class="k-att">class</span>=<span class="k-chn">&quot;sidebar&quot;</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;h1</span> <span class="k-att">class</span>=<span class="k-chn">&quot;section-label&quot;</span><span class="k-bal">&gt;</span>Générateur de cubic-bezier<span class="k-bal">&lt;/h1</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;sec-label&quot;</span><span class="k-bal">&gt;</span>Point de contrôle P1<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;prop-row&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">style</span>=<span class="k-chn">&quot;font-size:0.7rem;font-weight:700;color:var(--muted);min-width:16px;&quot;</span><span class="k-bal">&gt;</span>X<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;input</span> <span class="k-att">type</span>=<span class="k-chn">&quot;range&quot;</span> <span class="k-att">min</span>=<span class="k-chn">&quot;0&quot;</span> <span class="k-att">max</span>=<span class="k-chn">&quot;100&quot;</span> <span class="k-att">value</span>=<span class="k-chn">&quot;25&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;p1x&quot;</span> <span class="k-att">oninput</span>=<span class="k-chn">&quot;updateBezier()&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;control-val&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;p1xVal&quot;</span><span class="k-bal">&gt;</span>0.25<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;prop-row&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">style</span>=<span class="k-chn">&quot;font-size:0.7rem;font-weight:700;color:var(--muted);min-width:16px;&quot;</span><span class="k-bal">&gt;</span>Y<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;input</span> <span class="k-att">type</span>=<span class="k-chn">&quot;range&quot;</span> <span class="k-att">min</span>=<span class="k-chn">&quot;-50&quot;</span> <span class="k-att">max</span>=<span class="k-chn">&quot;150&quot;</span> <span class="k-att">value</span>=<span class="k-chn">&quot;10&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;p1y&quot;</span> <span class="k-att">oninput</span>=<span class="k-chn">&quot;updateBezier()&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;control-val&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;p1yVal&quot;</span><span class="k-bal">&gt;</span>0.10<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;sec-label&quot;</span><span class="k-bal">&gt;</span>Point de contrôle P2<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;prop-row&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">style</span>=<span class="k-chn">&quot;font-size:0.7rem;font-weight:700;color:var(--muted);min-width:16px;&quot;</span><span class="k-bal">&gt;</span>X<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;input</span> <span class="k-att">type</span>=<span class="k-chn">&quot;range&quot;</span> <span class="k-att">min</span>=<span class="k-chn">&quot;0&quot;</span> <span class="k-att">max</span>=<span class="k-chn">&quot;100&quot;</span> <span class="k-att">value</span>=<span class="k-chn">&quot;25&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;p2x&quot;</span> <span class="k-att">oninput</span>=<span class="k-chn">&quot;updateBezier()&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;control-val&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;p2xVal&quot;</span><span class="k-bal">&gt;</span>0.25<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;prop-row&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">style</span>=<span class="k-chn">&quot;font-size:0.7rem;font-weight:700;color:var(--muted);min-width:16px;&quot;</span><span class="k-bal">&gt;</span>Y<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;input</span> <span class="k-att">type</span>=<span class="k-chn">&quot;range&quot;</span> <span class="k-att">min</span>=<span class="k-chn">&quot;-50&quot;</span> <span class="k-att">max</span>=<span class="k-chn">&quot;150&quot;</span> <span class="k-att">value</span>=<span class="k-chn">&quot;100&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;p2y&quot;</span> <span class="k-att">oninput</span>=<span class="k-chn">&quot;updateBezier()&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;control-val&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;p2yVal&quot;</span><span class="k-bal">&gt;</span>1.00<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;sec-label&quot;</span><span class="k-bal">&gt;</span>Préréglages<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;presets-grid&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;bezierPresets&quot;</span><span class="k-bal">&gt;</span><span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+
+        <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;sec-label&quot;</span><span class="k-bal">&gt;</span>Mode comparaison<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;bez-compare-toggle&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;tt-toggle-label&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;cmpLabel&quot;</span> <span class="k-att">style</span>=<span class="k-chn">&quot;font-size:0.72rem;font-weight:700;color:var(--muted);&quot;</span><span class="k-bal">&gt;</span>Désactivé<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;tt-toggle&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;cmpToggle&quot;</span> <span class="k-att">onclick</span>=<span class="k-chn">&quot;toggleCompare()&quot;</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;tt-toggle-thumb&quot;</span><span class="k-bal">&gt;</span><span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;p</span> <span class="k-att">style</span>=<span class="k-chn">&quot;font-size:0.65rem;color:var(--muted);margin-top:6px;line-height:1.5;&quot;</span><span class="k-bal">&gt;</span>Comparez votre courbe à un second préréglage, côte à côte.<span class="k-bal">&lt;/p</span><span class="k-bal">&gt;</span>
+
+        <span class="k-bal">&lt;div</span> <span class="k-att">id</span>=<span class="k-chn">&quot;cmpPanel&quot;</span> <span class="k-att">style</span>=<span class="k-chn">&quot;display:none;&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;sec-label&quot;</span> <span class="k-att">style</span>=<span class="k-chn">&quot;margin-top:10px;&quot;</span><span class="k-bal">&gt;</span>Comparer avec<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;select</span> <span class="k-att">class</span>=<span class="k-chn">&quot;ctrl-select&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;cmpPreset&quot;</span> <span class="k-att">onchange</span>=<span class="k-chn">&quot;updateCompare()&quot;</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;0&quot;</span><span class="k-bal">&gt;</span>ease<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;1&quot;</span><span class="k-bal">&gt;</span>ease-out<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;2&quot;</span><span class="k-bal">&gt;</span>ease-in<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;3&quot;</span><span class="k-bal">&gt;</span>ease-in-out<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;4&quot;</span><span class="k-bal">&gt;</span>linear<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;5&quot;</span><span class="k-bal">&gt;</span>Ressort<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;6&quot;</span><span class="k-bal">&gt;</span>Expo Out<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;7&quot;</span><span class="k-bal">&gt;</span>Expo In-Out<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;8&quot;</span><span class="k-bal">&gt;</span>Back In-Out<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;option</span> <span class="k-att">value</span>=<span class="k-chn">&quot;9&quot;</span><span class="k-bal">&gt;</span>Vif<span class="k-bal">&lt;/option</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;/select</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+      <span class="k-bal">&lt;/aside</span><span class="k-bal">&gt;</span>
+      <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;main-area&quot;</span><span class="k-bal">&gt;</span>
+        <span class="k-com">&lt;!-- Single canvas (default) --&gt;</span>
+        <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;bezier-wrap&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;singleWrap&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;canvas</span> <span class="k-att">id</span>=<span class="k-chn">&quot;bezierCanvas&quot;</span> <span class="k-att">width</span>=<span class="k-chn">&quot;300&quot;</span> <span class="k-att">height</span>=<span class="k-chn">&quot;300&quot;</span><span class="k-bal">&gt;</span><span class="k-bal">&lt;/canvas</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;curve-val&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;bezierVal&quot;</span><span class="k-bal">&gt;</span>cubic-bezier(0.25, 0.10, 0.25, 1.00)<span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+          <span class="k-com">&lt;!-- Single mode animation preview --&gt;</span>
+… (505 lignes de plus)</code></pre></details><details class="code"><summary>‹/› cubic-bezier.html <small>(feuille de style en ligne (&lt;style&gt;) · 171 lignes)</small></summary><pre class="code-apercu"><code>    *, *::before, *::after { <span class="k-att">box-sizing</span>: border-box; <span class="k-att">margin</span>: <span class="k-nbr">0</span>; <span class="k-att">padding</span>: <span class="k-nbr">0</span>; }
+    :root { <span class="k-att">--bg</span>: #0a0a0f; <span class="k-att">--surface</span>: #13131a; --surface2: #1c1c28; <span class="k-att">--border</span>: #2a2a3d; <span class="k-att">--text</span>: #f0f0ff; <span class="k-att">--muted</span>: #7070a0; <span class="k-att">--accent</span>: #7c6fff; --accent2 …
+    :root.light { <span class="k-att">--bg</span>: #f5f5f8; <span class="k-att">--surface</span>: #ffffff; --surface2: #eeeef2; <span class="k-att">--border</span>: #d8d8e4; <span class="k-att">--text</span>: #1a1a2e; <span class="k-att">--muted</span>: #6a6a8a; <span class="k-att">--accent</span>: #6c5ce7; --a …
+    body { <span class="k-att">background</span>: var(--bg); <span class="k-att">color</span>: var(--text); <span class="k-att">font-family</span>: var(--font); <span class="k-att">min-height</span>: <span class="k-nbr">100vh</span>; <span class="k-att">display</span>: flex; <span class="k-att">flex-direction</span>: column; transition:  …
+    .skip-link { <span class="k-att">position</span>: absolute; <span class="k-att">top</span>: <span class="k-nbr">-40px</span>; <span class="k-att">left</span>: <span class="k-nbr">0</span>; <span class="k-att">background</span>: var(--accent); <span class="k-att">color</span>: #fff; <span class="k-att">padding</span>: <span class="k-nbr">8px</span> <span class="k-nbr">16px</span>; <span class="k-att">text-decoration</span>: none; font-weigh …
+    .skip-link:focus { <span class="k-att">top</span>: <span class="k-nbr">0</span>; }
+
+    .app { <span class="k-att">display</span>: grid; <span class="k-att">grid-template-columns</span>: <span class="k-nbr">290px</span> 1fr; <span class="k-att">gap</span>: <span class="k-nbr">0</span>; <span class="k-att">flex</span>: <span class="k-nbr">1</span>; }
+    .sidebar { <span class="k-att">background</span>: var(--surface); <span class="k-att">border-right</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">padding</span>: <span class="k-nbr">20px</span>; <span class="k-att">overflow-y</span>: auto; <span class="k-att">max-height</span>: <span class="k-nbr">100vh</span>; position: sticky …
+    .main-area { <span class="k-att">padding</span>: <span class="k-nbr">24px</span> <span class="k-nbr">28px</span>; <span class="k-att">display</span>: flex; <span class="k-att">flex-direction</span>: column; <span class="k-att">gap</span>: <span class="k-nbr">18px</span>; }
+    h1.section-label { <span class="k-att">font-size</span>: <span class="k-nbr">0.8rem</span>; <span class="k-att">color</span>: var(--text); <span class="k-att">font-weight</span>: <span class="k-nbr">800</span>; <span class="k-att">letter-spacing</span>: <span class="k-nbr">0.04em</span>; <span class="k-att">margin-bottom</span>: <span class="k-nbr">14px</span>; }
+    .sec-label { <span class="k-att">font-size</span>: <span class="k-nbr">0.63rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">700</span>; <span class="k-att">letter-spacing</span>: <span class="k-nbr">0.1em</span>; <span class="k-att">text-transform</span>: uppercase; <span class="k-att">color</span>: var(--muted); <span class="k-att">margin</span>: <span class="k-nbr">14px</span> <span class="k-nbr">0</span> <span class="k-nbr">8px</span>; disp …
+    .control-val { <span class="k-att">font-family</span>: var(--mono); <span class="k-att">font-size</span>: <span class="k-nbr">0.73rem</span>; <span class="k-att">color</span>: var(--accent); }
+    input[type=<span class="k-chn">&quot;range&quot;</span>] { <span class="k-att">width</span>: <span class="k-nbr">100</span>%; <span class="k-att">accent-color</span>: var(--accent); }
+    input[type=<span class="k-chn">&quot;color&quot;</span>] { <span class="k-att">width</span>: <span class="k-nbr">100</span>%; <span class="k-att">height</span>: <span class="k-nbr">32px</span>; <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">border-radius</span>: <span class="k-nbr">6px</span>; <span class="k-att">cursor</span>: pointer; <span class="k-att">background</span>: none; padding:  …
+    .prop-row { <span class="k-att">display</span>: flex; <span class="k-att">align-items</span>: center; <span class="k-att">gap</span>: <span class="k-nbr">8px</span>; <span class="k-att">margin-bottom</span>: <span class="k-nbr">10px</span>; }
+    select.ctrl-select { <span class="k-att">background</span>: var(--surface2); <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">color</span>: var(--text); <span class="k-att">font-family</span>: var(--font); font-size: <span class="k-nbr">0</span>.75re …
+    select.ctrl-select:focus { <span class="k-att">border-color</span>: var(--accent); }
+    .presets-grid { <span class="k-att">display</span>: grid; <span class="k-att">grid-template-columns</span>: repeat(<span class="k-nbr">2</span>, 1fr); <span class="k-att">gap</span>: <span class="k-nbr">6px</span>; <span class="k-att">margin-top</span>: <span class="k-nbr">4px</span>; }
+    .preset-btn { <span class="k-att">background</span>: var(--surface2); <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">color</span>: var(--text); <span class="k-att">font-family</span>: var(--font); <span class="k-att">font-size</span>: <span class="k-nbr">0.68rem</span>; font …
+    .preset-btn:hover { <span class="k-att">border-color</span>: var(--accent); <span class="k-att">color</span>: var(--accent); }
+    .preview-box { <span class="k-att">background</span>: var(--surface); <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">border-radius</span>: <span class="k-nbr">14px</span>; <span class="k-att">padding</span>: <span class="k-nbr">40px</span>; <span class="k-att">min-height</span>: <span class="k-nbr">280px</span>; <span class="k-att">display</span>: flex;  …
+    .preview-box::before { <span class="k-att">content</span>: <span class="k-chn">&#x27;&#x27;</span>; <span class="k-att">position</span>: absolute; <span class="k-att">inset</span>: <span class="k-nbr">0</span>; background-image: radial-gradient(circle at <span class="k-nbr">20</span>% <span class="k-nbr">50</span>%, rgba(<span class="k-nbr">124</span>,<span class="k-nbr">111</span>,<span class="k-nbr">255</span>,<span class="k-nbr">0.06</span>), tra …
+    .code-output { <span class="k-att">background</span>: var(--surface); <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">border-radius</span>: <span class="k-nbr">12px</span>; <span class="k-att">overflow</span>: hidden; }
+    .code-header { <span class="k-att">display</span>: flex; <span class="k-att">align-items</span>: center; <span class="k-att">justify-content</span>: space-between; <span class="k-att">padding</span>: <span class="k-nbr">8px</span> <span class="k-nbr">12px</span>; <span class="k-att">background</span>: var(--surface2); border-bottom:  …
+    .copy-btn { <span class="k-att">background</span>: var(--accent); <span class="k-att">border</span>: none; <span class="k-att">color</span>: #fff; <span class="k-att">font-family</span>: var(--font); <span class="k-att">font-size</span>: <span class="k-nbr">0.72rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">700</span>; padding: <span class="k-nbr">6px</span> 12p …
+    .copy-btn:hover { <span class="k-att">background</span>: var(--accent2); }
+    .copy-btn.copied { <span class="k-att">background</span>: #2ecc71; }
+    .code-block { <span class="k-att">padding</span>: <span class="k-nbr">14px</span> <span class="k-nbr">16px</span>; <span class="k-att">font-family</span>: var(--mono); <span class="k-att">font-size</span>: <span class="k-nbr">0.78rem</span>; <span class="k-att">color</span>: #a8b8ff; <span class="k-att">white-space</span>: pre-wrap; <span class="k-att">word-break</span>: break-all; line …
+    <span class="k-bal">@media</span> (max-width: <span class="k-nbr">900px</span>) { .app { <span class="k-att">grid-template-columns</span>: 1fr; } .sidebar { <span class="k-att">max-height</span>: none; <span class="k-att">position</span>: static; <span class="k-att">border-right</span>: none; border-bottom: …
+    <span class="k-bal">@media</span> (max-width: <span class="k-nbr">768px</span>) { .main-area { <span class="k-att">padding</span>: <span class="k-nbr">18px</span> <span class="k-nbr">14px</span>; } }
+
+    .info-section { <span class="k-att">background</span>: var(--surface); <span class="k-att">border-top</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">padding</span>: <span class="k-nbr">48px</span> <span class="k-nbr">28px</span>; }
+    .info-inner { <span class="k-att">max-width</span>: <span class="k-nbr">900px</span>; <span class="k-att">margin</span>: <span class="k-nbr">0</span> auto; }
+    .info-inner h2 { <span class="k-att">font-size</span>: <span class="k-nbr">1.4rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">800</span>; <span class="k-att">margin-bottom</span>: <span class="k-nbr">16px</span>; }
+    .info-inner h3 { <span class="k-att">font-size</span>: <span class="k-nbr">1rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">700</span>; <span class="k-att">margin</span>: <span class="k-nbr">28px</span> <span class="k-nbr">0</span> <span class="k-nbr">10px</span>; }
+    .info-inner h4 { <span class="k-att">font-size</span>: <span class="k-nbr">0.88rem</span>; <span class="k-att">font-weight</span>: <span class="k-nbr">700</span>; <span class="k-att">margin</span>: <span class="k-nbr">20px</span> <span class="k-nbr">0</span> <span class="k-nbr">8px</span>; <span class="k-att">color</span>: var(--text); }
+    .info-inner p { <span class="k-att">font-size</span>: <span class="k-nbr">0.88rem</span>; <span class="k-att">color</span>: var(--muted); <span class="k-att">line-height</span>: <span class="k-nbr">1.8</span>; <span class="k-att">max-width</span>: <span class="k-nbr">760px</span>; <span class="k-att">margin-bottom</span>: <span class="k-nbr">14px</span>; }
+    .info-inner a { <span class="k-att">color</span>: var(--accent); <span class="k-att">text-decoration</span>: underline; <span class="k-att">text-underline-offset</span>: <span class="k-nbr">3px</span>; }
+    .info-inner code { <span class="k-att">font-family</span>: var(--mono); <span class="k-att">background</span>: var(--surface2); <span class="k-att">padding</span>: <span class="k-nbr">2px</span> <span class="k-nbr">6px</span>; <span class="k-att">border-radius</span>: <span class="k-nbr">4px</span>; <span class="k-att">font-size</span>: <span class="k-nbr">0.85em</span>; color: var(--ac …
+… (131 lignes de plus)</code></pre></details><details class="code"><summary>‹/› cubic-bezier.html <small>(script de l’outil (&lt;script&gt; en ligne) · 324 lignes)</small></summary><pre class="code-apercu"><code>  <span class="k-mot">var</span> BEZ_PRESETS = [
+    {name:<span class="k-chn">&#x27;ease&#x27;</span>,        x1:<span class="k-nbr">25</span>, y1:<span class="k-nbr">10</span>,  x2:<span class="k-nbr">25</span>, y2:<span class="k-nbr">100</span>},
+    {name:<span class="k-chn">&#x27;ease-out&#x27;</span>,    x1:<span class="k-nbr">0</span>,  y1:<span class="k-nbr">0</span>,   x2:<span class="k-nbr">58</span>, y2:<span class="k-nbr">100</span>},
+    {name:<span class="k-chn">&#x27;ease-in&#x27;</span>,     x1:<span class="k-nbr">42</span>, y1:<span class="k-nbr">0</span>,   x2:<span class="k-nbr">100</span>,y2:<span class="k-nbr">100</span>},
+    {name:<span class="k-chn">&#x27;ease-in-out&#x27;</span>, x1:<span class="k-nbr">42</span>, y1:<span class="k-nbr">0</span>,   x2:<span class="k-nbr">58</span>, y2:<span class="k-nbr">100</span>},
+    {name:<span class="k-chn">&#x27;linear&#x27;</span>,      x1:<span class="k-nbr">0</span>,  y1:<span class="k-nbr">0</span>,   x2:<span class="k-nbr">100</span>,y2:<span class="k-nbr">100</span>},
+    {name:<span class="k-chn">&#x27;Ressort&#x27;</span>,      x1:<span class="k-nbr">34</span>, y1:<span class="k-nbr">156</span>, x2:<span class="k-nbr">64</span>, y2:<span class="k-nbr">100</span>},
+    {name:<span class="k-chn">&#x27;Expo Out&#x27;</span>,    x1:<span class="k-nbr">16</span>, y1:<span class="k-nbr">100</span>, x2:<span class="k-nbr">30</span>, y2:<span class="k-nbr">100</span>},
+    {name:<span class="k-chn">&#x27;Expo In-Out&#x27;</span>, x1:<span class="k-nbr">87</span>, y1:<span class="k-nbr">0</span>,   x2:<span class="k-nbr">13</span>, y2:<span class="k-nbr">100</span>},
+    {name:<span class="k-chn">&#x27;Back In-Out&#x27;</span>, x1:<span class="k-nbr">68</span>, y1:-<span class="k-nbr">60</span>, x2:<span class="k-nbr">32</span>, y2:<span class="k-nbr">160</span>},
+    {name:<span class="k-chn">&#x27;Vif&#x27;</span>,      x1:<span class="k-nbr">0</span>,  y1:<span class="k-nbr">0</span>,   x2:<span class="k-nbr">10</span>, y2:<span class="k-nbr">100</span>},
+  ];
+
+  <span class="k-com">// Curve A — your curve (linked to sliders)</span>
+  <span class="k-mot">var</span> bx1=<span class="k-nbr">0.25</span>, by1=<span class="k-nbr">0.10</span>, bx2=<span class="k-nbr">0.25</span>, by2=<span class="k-nbr">1.00</span>;
+
+  <span class="k-com">// Curve B — compare curve (independent)</span>
+  <span class="k-mot">var</span> cx1=<span class="k-nbr">0.25</span>, cy1=<span class="k-nbr">0.10</span>, cx2=<span class="k-nbr">0.58</span>, cy2=<span class="k-nbr">1.00</span>;
+
+  <span class="k-mot">var</span> PAD = <span class="k-nbr">36</span>;
+  <span class="k-mot">var</span> compareOn = <span class="k-mot">false</span>;
+
+  <span class="k-com">// ── Presets ───────────────────────────────────────────────────────────</span>
+  <span class="k-mot">function</span> renderBezierPresets() {
+    <span class="k-mot">var</span> grid = document.getElementById(<span class="k-chn">&#x27;bezierPresets&#x27;</span>);
+    grid.innerHTML = BEZ_PRESETS.map(<span class="k-mot">function</span>(p, i) {
+      <span class="k-mot">return</span> <span class="k-chn">&#x27;&lt;button class=&quot;preset-btn&quot; onclick=&quot;applyBezierPreset(&#x27;</span> + i + <span class="k-chn">&#x27;)&quot;&gt;&#x27;</span> + p.name + <span class="k-chn">&#x27;&lt;/button&gt;&#x27;</span>;
+    }).join(<span class="k-chn">&#x27;&#x27;</span>);
+  }
+
+  <span class="k-mot">function</span> applyBezierPreset(i) {
+    <span class="k-mot">var</span> p = BEZ_PRESETS[i];
+    bx1 = p.x1/<span class="k-nbr">100</span>; by1 = p.y1/<span class="k-nbr">100</span>;
+    bx2 = p.x2/<span class="k-nbr">100</span>; by2 = p.y2/<span class="k-nbr">100</span>;
+    syncSliders();
+    redrawAll();
+  }
+
+  <span class="k-mot">function</span> syncSliders() {
+    document.getElementById(<span class="k-chn">&#x27;p1x&#x27;</span>).value = Math.round(bx1*<span class="k-nbr">100</span>);
+… (284 lignes de plus)</code></pre></details>
+  <details class="arbre"><summary>📂 Les 10 fichiers du dossier « 32_Scripts/cubic-bezier »</summary><ul class="arbre-liste"><li class="f-dossier"><span class="f-titre">📁 racine <small>(4 fichiers · 87,2 Ko)</small></span><ul><li><span class="f-nom">cubic-bezier.html</span><span class="f-type">code</span><span class="f-taille">63,8 Ko</span></li><li><span class="f-nom">favicon.svg</span><span class="f-type">image</span><span class="f-taille">557 o</span></li><li><span class="f-nom">fonts.css</span><span class="f-type">code</span><span class="f-taille">1,0 Ko</span></li><li><span class="f-nom">notifications.js</span><span class="f-type">code</span><span class="f-taille">21,8 Ko</span></li></ul></li><li class="f-dossier"><span class="f-titre">📁 fonts <small>(6 fichiers · 293,8 Ko)</small></span><ul><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_3fvj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,5 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_3mvj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,5 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_04uT6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,1 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_24vj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,6 Ko</span></li><li><span class="f-nom">aFTR7PB1QTsUX8KYvumzIYQ.ttf</span><span class="f-type">police</span><span class="f-taille">44,2 Ko</span></li><li><span class="f-nom">aFTU7PB1QTsUX8KYhh0.ttf</span><span class="f-type">police</span><span class="f-taille">43,7 Ko</span></li></ul></li></ul></details>
+</section>
+</main>
+</body>
+</html>

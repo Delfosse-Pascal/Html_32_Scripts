@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de boutons CSS — Styles, survol et dégradés</title>
+    <meta name="description" content="Concevez visuellement des boutons CSS : choisissez le style, la couleur, la bordure, les effets au survol et les ombres. Génère un code CSS et HTML de bouton propre, prêt à intégrer à n’importe quel projet.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="button-generator.html">
+  <link rel="alternate" hreflang="x-default" href="button-generator.html">
+  <link rel="alternate" hreflang="en" href="button-generator.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/button-generator">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/button-generator">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/button-generator">
+                                                    <meta property="og:title" content="Générateur de boutons CSS — Styles, survol et dégradés">
+    <meta property="og:description" content="Concevez visuellement des boutons CSS : choisissez le style, la couleur, la bordure, les effets au survol et les ombres. Génère un code CSS et HTML de bouton propre.">
+    <meta property="og:image" content="https://csstools.io/OgImage.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csstools.io/button-generator">
+    <meta property="og:site_name" content="CSSTools.io">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Générateur de boutons CSS — Styles, survol et dégradés">
+    <meta name="twitter:description" content="Concevez visuellement des boutons CSS : choisissez le style, la couleur, la bordure, les effets au survol et les ombres. Génère un code CSS et HTML de bouton propre.">
+    <meta name="twitter:image" content="https://csstools.io/OgImage.png">
+    <link href="fonts.css" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CSSTools.io",
+      "url": "https://csstools.io/",
+      "description": "Online CSS tools for developers and designers."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CSS Button Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "CSS button generator. Design custom buttons with gradients, shadows, hover effects and rounded corners. Copy the CSS and HTML instantly.",
+      "url": "https://csstools.io/button-generator"
+    }
+    </script>
+    <meta name="keywords" content="css button generator, button css generator, custom button css, css button styles, button hover effect generator, css button design">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root { --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0; --font: "Syne", sans-serif; --mono: "DM Mono", monospace; }
+      :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+      :root.light header { background: rgba(255,255,255,0.88); }
+      .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; flex-shrink: 0; margin-left: 8px; }
+      .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+      .theme-toggle .icon-sun { display: none; } .theme-toggle .icon-moon { display: block; }
+      :root.light .theme-toggle .icon-sun { display: block; } :root.light .theme-toggle .icon-moon { display: none; }
+      body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; }
+      .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; transition: top 0.2s; }
+      .skip-link:focus { top: 0; }
+      header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+      .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      nav { display: flex; gap: 6px; }
+      .nav-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.18s; letter-spacing: 0.04em; font-family: var(--font); }
+      .nav-link:hover { color: var(--text); border-color: var(--accent); }
+      .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+      main { flex: 1; display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
+      .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
+      .section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+      .control-group { display: flex; flex-direction: column; gap: 12px; }
+      .control-row { display: flex; align-items: center; gap: 10px; }
+      .control-name { font-size: 0.72rem; font-weight: 600; color: var(--muted); min-width: 78px; }
+      .control-val { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); min-width: 38px; text-align: right; }
+      input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 4px; background: var(--border); outline: none; cursor: pointer; }
+      input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 2px solid #fff; box-shadow: 0 2px 8px rgba(124,111,255,0.4); cursor: pointer; transition: transform 0.1s; }
+      input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+      .color-row { display: flex; align-items: center; gap: 10px; }
+      .color-swatch { width: 34px; height: 34px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.1); cursor: pointer; overflow: hidden; position: relative; flex-shrink: 0; }
+      .color-swatch input[type="color"] { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); opacity: 0; cursor: pointer; border: none; }
+      .swatch-fill { position: absolute; inset: 0; border-radius: 6px; pointer-events: none; }
+      .color-hex { font-family: var(--mono); font-size: 0.78rem; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; outline: none; width: 100%; }
+      .toggle-row { display: flex; align-items: center; justify-content: space-between; }
+      .toggle-label { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+      .toggle { position: relative; width: 40px; height: 22px; }
+      .toggle input { opacity: 0; width: 0; height: 0; }
+      .toggle-slider { position: absolute; inset: 0; background: var(--border); border-radius: 22px; cursor: pointer; transition: 0.2s; }
+      .toggle-slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: 0.2s; }
+      .toggle input:checked + .toggle-slider { background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+      .toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+      .opt-grid { display: grid; gap: 6px; }
+      .opt-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .opt-grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .opt-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.68rem; font-weight: 700; padding: 8px 6px; border-radius: 8px; cursor: pointer; transition: all 0.15s; text-align: center; letter-spacing: 0.02em; }
+      .opt-btn:hover { color: var(--text); border-color: var(--accent); }
+      .opt-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+      .text-input { font-family: var(--font); font-size: 0.82rem; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; outline: none; width: 100%; transition: border-color 0.15s; }
+      .text-input:focus { border-color: var(--accent); }
+
+      /* Preview */
+      .preview-panel { display: flex; flex-direction: column; }
+      .preview-box { flex: 1; min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; position: relative; background: #1a1a2e; }
+      .preview-bg-btns { position: absolute; top: 16px; right: 16px; display: flex; gap: 6px; }
+      .bg-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; transition: transform 0.15s; }
+      .bg-btn:hover { transform: scale(1.15); border-color: white; }
+      .preview-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.2); position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+      .preview-state-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+      #previewBtn { cursor: default; }
+
+      /* Code tabs */
+      .code-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+      .code-tab { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.68rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+      .code-tab:hover { color: var(--text); }
+      .code-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+
+      .code-section { background: var(--surface); border-top: 1px solid var(--border); padding: 18px 24px; }
+      .code-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .copy-btn { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-family: var(--font); font-size: 0.75rem; font-weight: 700; border: none; padding: 8px 18px; border-radius: 8px; cursor: pointer; transition: all 0.18s; }
+      .copy-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+      .copy-btn.copied { background: #22c55e; }
+      .code-block { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-family: var(--mono); font-size: 0.76rem; color: #a8b8ff; line-height: 1.7; overflow-x: auto; white-space: pre; }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+      .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 32px; }
+      .info-inner { max-width: 1100px; margin: 0 auto; }
+      .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+      .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+      .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; color: var(--text); }
+      footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; }
+      .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+      .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+      .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+      .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+      .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+      .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+      .footer-links a:hover { opacity: 1; }
+      .tool-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+      .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+      .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+      .footer-legal { display: flex; gap: 16px; }
+      .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+      .footer-legal a:hover { color: var(--text); }
+      .last-updated-badge { text-align: center; padding: 8px; font-size: 0.68rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; border-top: 1px solid var(--border); }
+      .last-updated-badge time { color: var(--accent); font-weight: 600; }
+      .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+      .howto-list li { margin-bottom: 6px; }
+      .howto-list strong { color: var(--text); }
+      .faq-list { max-width: 760px; margin: 8px 0 24px; }
+      .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+      .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; }
+      .faq-item[open] summary::after { content: '−'; }
+      .faq-item summary:hover { color: var(--accent); }
+      .faq-body { padding: 0 18px 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+      .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+
+      @media (max-width: 900px) { main { grid-template-columns: 1fr; min-height: auto; } .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px; } .preview-panel { min-height: 50vh; } .preview-box { min-height: 250px; } .code-section { padding: 16px; } .code-block { font-size: 0.72rem; padding: 14px; } }
+      @media (max-width: 768px) { header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; } .logo { font-size: 1.05rem; } nav { gap: 4px; flex-wrap: wrap; width: 100%; order: 3; } .nav-link { font-size: 0.62rem; padding: 5px 9px; border-radius: 6px; } .badge { display: none; } .theme-toggle { width: 32px; height: 32px; font-size: 0.9rem; } .sidebar { padding: 16px; gap: 16px; } .preview-box { min-height: 220px; } .code-header { flex-direction: column; align-items: flex-start; gap: 10px; } .code-tabs { flex-wrap: wrap; } .copy-btn { width: 100%; text-align: center; justify-content: center; } .info-section { padding: 36px 16px; } .footer-grid { grid-template-columns: 1fr; gap: 24px; } .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; } }
+      @media (max-width: 480px) { nav { gap: 3px; } .nav-link { font-size: 0.58rem; padding: 4px 7px; } .opt-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+
+      .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+      .nav-hamburger:hover { border-color: var(--accent); }
+      .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+      .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+      .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+      @media (max-width: 860px) { header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; } .nav-hamburger { display: flex; } nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; } nav.mobile-open { max-height: 80vh; overflow-y: auto; } nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; } nav .nav-link:last-of-type { border-bottom: none !important; } nav .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; } .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; } }
+
+      :root { --sb-w: 240px; }
+      #navSidebar { position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important; height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important; background: var(--surface) !important; border-right: 1px solid var(--border) !important; border-bottom: none !important; padding: 0 !important; display: flex !important; flex-direction: column !important; z-index: 200; transform: translateX(calc(-1 * var(--sb-w))); transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important; }
+      body.sb-open #navSidebar { transform: translateX(0); }
+      #sbTab { position: fixed; top: 16px; right: 16px; z-index: 201; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; width: 44px; height: 44px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; transition: background .15s, border-color .15s, box-shadow .15s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+      #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+      #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+      body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+      body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+      .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+      .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+      .sb-body::-webkit-scrollbar { width: 3px; }
+      .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+      .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+      .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+      .sb-link:hover { color: var(--text); background: var(--surface2); }
+      .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+      .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+      .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+      .sb-link:hover .sb-icon { background: var(--border); }
+      .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+      .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+      .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+      .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+      .sb-theme-btn .icon-sun { display: none; } .sb-theme-btn .icon-moon { display: inline; }
+      :root.light .sb-theme-btn .icon-sun { display: inline; } :root.light .sb-theme-btn .icon-moon { display: none; }
+      #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+      #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+      :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+      .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      .sbtb-right { display: flex; gap: 8px; align-items: center; }
+      .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+      .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+      body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+      body.sb-open { padding-left: var(--sb-w); }
+      @media (max-width: 768px) { body, body.sb-open { padding-left: 0 !important; } #sbTopBar { display: flex; } #sbTab { display: none; } #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; } body.sb-open #navSidebar { transform: translateX(0) !important; } }
+    </style>
+  
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+  <body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="button-generator.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/button-generator" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/button-generator" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/button-generator" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <aside class="sidebar" aria-label="Contrôles du générateur de boutons">
+      <h1 class="section-label" style="font-size: 0.8rem; color: var(--text); margin-top: 0;">Générateur de boutons CSS</h1>
+
+      <!-- Button text -->
+      <div>
+        <div class="section-label">Texte du bouton</div>
+        <input type="text" class="text-input" id="btnText" value="Get Started" oninput="updatePreview()" maxlength="40">
+      </div>
+
+      <!-- Style -->
+      <div>
+        <div class="section-label">Style de bouton</div>
+        <div class="opt-grid opt-grid-3" id="styleGrid">
+          <button class="opt-btn active" onclick="setStyle('solid')">Solid</button>
+          <button class="opt-btn" onclick="setStyle('outline')">Outline</button>
+          <button class="opt-btn" onclick="setStyle('ghost')">Ghost</button>
+          <button class="opt-btn" onclick="setStyle('gradient')">Gradient</button>
+          <button class="opt-btn" onclick="setStyle('soft')">Soft</button>
+          <button class="opt-btn" onclick="setStyle('glow')">Glow</button>
+        </div>
+      </div>
+
+      <!-- Size -->
+      <div>
+        <div class="section-label">Taille</div>
+        <div class="opt-grid opt-grid-4" id="sizeGrid">
+          <button class="opt-btn" onclick="setSize('xs')">XS</button>
+          <button class="opt-btn" onclick="setSize('sm')">SM</button>
+          <button class="opt-btn active" onclick="setSize('md')">MD</button>
+          <button class="opt-btn" onclick="setSize('lg')">LG</button>
+        </div>
+      </div>
+
+      <!-- Colors -->
+      <div>
+        <div class="section-label">Couleur d’arrière-plan</div>
+        <div class="color-row">
+          <div class="color-swatch">
+            <div class="swatch-fill" id="bgFill" style="background:#7c6fff"></div>
+            <input type="color" value="#7c6fff" id="bgPicker" oninput="onBgPick(this.value)">
+          </div>
+          <input class="color-hex" type="text" id="bgHex" value="#7c6fff" maxlength="7" oninput="onBgHex(this.value)">
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Couleur du texte</div>
+        <div class="color-row">
+          <div class="color-swatch">
+            <div class="swatch-fill" id="txtFill" style="background:#ffffff"></div>
+            <input type="color" value="#ffffff" id="txtPicker" oninput="onTxtPick(this.value)">
+          </div>
+          <input class="color-hex" type="text" id="txtHex" value="#ffffff" maxlength="7" oninput="onTxtHex(this.value)">
+        </div>
+      </div>
+
+      <!-- Border radius -->
+      <div>
+        <div class="section-label">Border Radius</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">Rayon</span> <input type="range" min="0" max="50" value="8" id="btnRadius" oninput="updatePreview()"> <span class="control-val" id="btnRadiusVal">8px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shadow -->
+      <div>
+        <div class="section-label">Ombre</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">Intensité</span> <input type="range" min="0" max="5" value="2" id="shadowLevel" oninput="updatePreview()"> <span class="control-val" id="shadowLevelVal">2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Border width (for outline/ghost) -->
+      <div>
+        <div class="section-label">Épaisseur de bordure</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">Largeur</span> <input type="range" min="1" max="4" value="2" id="borderWidth" oninput="updatePreview()"> <span class="control-val" id="borderWidthVal">2px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transition -->
+      <div>
+        <div class="toggle-row">
+          <span class="toggle-label">Transition au survol</span>
+          <label class="toggle">
+            <input type="checkbox" id="useTransition" checked="" onchange="updatePreview()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <div class="preview-panel">
+      <div class="preview-box" id="previewBox">
+        <div class="preview-bg-btns">
+          <div class="bg-btn" style="background:#1a1a2e" onclick="setBg('#1a1a2e')"></div>
+          <div class="bg-btn" style="background:#f0f0f5" onclick="setBg('#f0f0f5')"></div>
+          <div class="bg-btn" style="background:#ffffff" onclick="setBg('#ffffff')"></div>
+          <div class="bg-btn" style="background:#111827" onclick="setBg('#111827')"></div>
+        </div>
+        <div>
+          <div class="preview-state-label" style="margin-bottom:12px;text-align:center">Normal</div>
+          <button id="previewBtn">Commencer</button>
+        </div>
+        <div>
+          <div class="preview-state-label" style="margin-bottom:12px;text-align:center">Survol</div>
+          <button id="previewBtnHover">Commencer</button>
+        </div>
+        <div class="preview-label">Aperçu du bouton</div>
+      </div>
+      <div class="code-section">
+        <div class="code-header">
+          <div class="code-tabs">
+            <button class="code-tab active" onclick="setCodeTab('css')">CSS</button>
+            <button class="code-tab" onclick="setCodeTab('html')">HTML</button>
+          </div>
+          <span style="display:inline-flex;gap:8px;align-items:center;"><button class="copy-btn" id="copyBtn" onclick="copyCode()">Copier le code</button> <a href="../html-viewer/html-viewer.html" class="copy-btn" id="viewerBtn" onclick="return openInViewer(event)" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);text-decoration:none;display:inline-flex;align-items:center;" title="Ouvrir ce CSS dans une page de test en direct">&#9654; Tester dans le visualiseur HTML</a></span>
+        </div>
+        <div class="code-block" id="codeBlock"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var btnStyle = 'solid', btnSize = 'md', bgColor = '#7c6fff', txtColor = '#ffffff', codeTab = 'css';
+    var sizes = { xs: { fontSize: '0.72rem', paddingV: '6px', paddingH: '14px', fontWeight: '600' }, sm: { fontSize: '0.82rem', paddingV: '8px', paddingH: '18px', fontWeight: '600' }, md: { fontSize: '0.9rem', paddingV: '11px', paddingH: '24px', fontWeight: '700' }, lg: { fontSize: '1rem', paddingV: '14px', paddingH: '32px', fontWeight: '700' } };
+    var shadowLevels = ['none', '0 1px 3px rgba(0,0,0,0.15)', '0 2px 8px rgba(0,0,0,0.18)', '0 4px 16px rgba(0,0,0,0.22)', '0 6px 24px rgba(0,0,0,0.28)', '0 8px 32px rgba(0,0,0,0.35)'];
+
+    function hexToRgb(hex) { var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16); return {r:r,g:g,b:b}; }
+    function setStyle(s) { btnStyle = s; document.getElementById('styleGrid').querySelectorAll('.opt-btn').forEach(function(b,i) { b.classList.toggle('active', ['solid','outline','ghost','gradient','soft','glow'][i] === s); }); updatePreview(); }
+    function setSize(s) { btnSize = s; document.getElementById('sizeGrid').querySelectorAll('.opt-btn').forEach(function(b,i) { b.classList.toggle('active', ['xs','sm','md','lg'][i] === s); }); updatePreview(); }
+    function onBgPick(v) { bgColor = v; document.getElementById('bgFill').style.background = v; document.getElementById('bgHex').value = v; updatePreview(); }
+    function onBgHex(v) { if (/^#[0-9a-fA-F]{6}$/.test(v)) { bgColor = v; document.getElementById('bgFill').style.background = v; document.getElementById('bgPicker').value = v; updatePreview(); } }
+    function onTxtPick(v) { txtColor = v; document.getElementById('txtFill').style.background = v; document.getElementById('txtHex').value = v; updatePreview(); }
+    function onTxtHex(v) { if (/^#[0-9a-fA-F]{6}$/.test(v)) { txtColor = v; document.getElementById('txtFill').style.background = v; document.getElementById('txtPicker').value = v; updatePreview(); } }
+    function setCodeTab(t) { codeTab = t; document.querySelectorAll('.code-tab').forEach(function(b) { b.classList.toggle('active', b.textContent.toLowerCase() === t); }); updatePreview(); }
+    function setBg(bg) { document.getElementById('previewBox').style.background = bg; }
+
+    function buildStyles() {
+      var sz = sizes[btnSize];
+      var radius = document.getElementById('btnRadius').value;
+      var shadowIdx = parseInt(document.getElementById('shadowLevel').value);
+      var bw = document.getElementById('borderWidth').value;
+      var useTransition = document.getElementById('useTransition').checked;
+      var rgb = hexToRgb(bgColor);
+      var shadow = shadowLevels[shadowIdx];
+      if (shadowIdx > 0 && (btnStyle === 'solid' || btnStyle === 'gradient' || btnStyle === 'glow')) {
+        shadow = '0 ' + (shadowIdx * 3) + 'px ' + (shadowIdx * 8) + 'px rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.35)';
+      }
+      var normal = {}, hover = {};
+      normal.fontSize = sz.fontSize; normal.fontWeight = sz.fontWeight; normal.padding = sz.paddingV + ' ' + sz.paddingH; normal.borderRadius = radius + 'px'; normal.cursor = 'pointer'; normal.border = 'none'; normal.display = 'inline-flex'; normal.alignItems = 'center'; normal.justifyContent = 'center'; normal.lineHeight = '1';
+      if (useTransition) normal.transition = 'all 0.2s ease';
+      if (btnStyle === 'solid') {
+        normal.background = bgColor; normal.color = txtColor; normal.border = 'none'; if (shadow !== 'none') normal.boxShadow = shadow;
+        hover.opacity = '0.88'; hover.transform = 'translateY(-2px)'; if (shadow !== 'none') hover.boxShadow = '0 ' + (shadowIdx * 4) + 'px ' + (shadowIdx * 12) + 'px rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.45)';
+      } else if (btnStyle === 'outline') {
+        normal.background = 'transparent'; normal.color = bgColor; normal.border = bw + 'px solid ' + bgColor;
+        hover.background = bgColor; hover.color = txtColor;
+      } else if (btnStyle === 'ghost') {
+        normal.background = 'transparent'; normal.color = bgColor; normal.border = 'none';
+        hover.background = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.1)';
+      } else if (btnStyle === 'gradient') {
+        var rgb2 = { r: Math.min(255, rgb.r + 60), g: Math.max(0, rgb.g - 30), b: Math.min(255, rgb.b + 80) };
+        var c2 = '#' + ('0' + rgb2.r.toString(16)).slice(-2) + ('0' + rgb2.g.toString(16)).slice(-2) + ('0' + rgb2.b.toString(16)).slice(-2);
+        normal.background = 'linear-gradient(135deg, ' + bgColor + ', ' + c2 + ')'; normal.color = txtColor; normal.border = 'none'; if (shadow !== 'none') normal.boxShadow = shadow;
+        hover.opacity = '0.9'; hover.transform = 'translateY(-2px)';
+      } else if (btnStyle === 'soft') {
+        normal.background = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.15)'; normal.color = bgColor; normal.border = 'none';
+        hover.background = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.25)';
+      } else if (btnStyle === 'glow') {
+        normal.background = bgColor; normal.color = txtColor; normal.border = 'none'; normal.boxShadow = '0 0 0 0 rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.5)';
+        hover.boxShadow = '0 0 20px 4px rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.5)'; hover.transform = 'translateY(-1px)';
+      }
+      return { normal: normal, hover: hover };
+    }
+
+    function applyStylesToEl(el, styles) {
+      Object.keys(styles).forEach(function(k) { el.style[k] = styles[k]; });
+    }
+
+    function updatePreview() {
+      var text = document.getElementById('btnText').value || 'Button';
+      var styles = buildStyles();
+      var btn = document.getElementById('previewBtn');
+      var btnH = document.getElementById('previewBtnHover');
+      btn.textContent = text; btnH.textContent = text;
+      // Reset inline styles
+      btn.removeAttribute('style'); btnH.removeAttribute('style');
+      applyStylesToEl(btn, styles.normal);
+      applyStylesToEl(btnH, styles.normal);
+      applyStylesToEl(btnH, styles.hover);
+      // Update value displays
+      document.getElementById('btnRadiusVal').textContent = document.getElementById('btnRadius').value + 'px';
+      document.getElementById('shadowLevelVal').textContent = document.getElementById('shadowLevel').value;
+      document.getElementById('borderWidthVal').textContent = document.getElementById('borderWidth').value + 'px';
+      // Generate code
+      if (codeTab === 'css') {
+        var lines = ['.btn {'];
+        var s = styles.normal;
+        var propMap = { fontSize: 'font-size', fontWeight: 'font-weight', padding: 'padding', borderRadius: 'border-radius', cursor: 'cursor', border: 'border', display: 'display', alignItems: 'align-items', justifyContent: 'justify-content', lineHeight: 'line-height', transition: 'transition', background: 'background', color: 'color', boxShadow: 'box-shadow', opacity: 'opacity', transform: 'transform' };
+        Object.keys(s).forEach(function(k) { if (propMap[k]) lines.push('  ' + propMap[k] + ': ' + s[k] + ';'); });
+        lines.push('}', '.btn:hover {');
+        var h = styles.hover;
+        Object.keys(h).forEach(function(k) { if (propMap[k]) lines.push('  ' + propMap[k] + ': ' + h[k] + ';'); });
+        lines.push('}');
+        document.getElementById('codeBlock').textContent = lines.join('\n');
+      } else {
+        document.getElementById('codeBlock').textContent = '<button class="btn">\n  ' + (document.getElementById('btnText').value || 'Button') + '\n</button>';
+      }
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(document.getElementById('codeBlock').textContent).then(function() {
+        var btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copié !'; btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+
+    updatePreview();
+  </script>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Générateur de boutons CSS</h2>
+      <p>Les boutons sont les éléments les plus cliqués de toute page web. Un bouton bien stylé communique la hiérarchie, l’intention et la marque — instantanément. Ce générateur de boutons CSS couvre tous les styles dont vous avez besoin : pleins, contours, fantômes, dégradés, teintés doux et variantes lumineuses. Contrôlez la taille, la couleur, le rayon des coins, l’ombre et la transition au survol, puis copiez le CSS et le HTML prêts pour votre projet.</p>
+      <p>L’état normal et l’état de survol sont prévisualisés côte à côte pour que vous puissiez juger l’effet de transition avant de copier — sans tâtonnements ni allers-retours entre l’éditeur et le navigateur.</p>
+
+      <h3>Comment utiliser ce générateur de boutons</h3>
+      <ol class="howto-list">
+        <li><strong>Choisissez un style de bouton</strong> — Plein pour les CTA principaux, Contour pour les actions secondaires, Fantôme pour les boutons minimalistes ou tertiaires, Dégradé pour les sections héros, Doux pour les filtres en forme de puces, Lueur pour les boutons promotionnels à fort impact.</li>
+        <li><strong>Saisissez le texte de votre bouton</strong> — tapez n'importe quel libellé pour voir le rendu du bouton avec un contenu réel à différentes tailles.</li>
+        <li><strong>Choisissez les couleurs</strong> — utilisez le sélecteur de couleur d'arrière-plan pour définir la couleur principale. L'outil en déduit automatiquement l'état de survol. Définissez la couleur du texte séparément pour le contraste.</li>
+        <li><strong>Choisissez une taille</strong> — XS pour les barres d’outils compactes, SM pour les actions secondaires, MD pour les appels à l’action standard, LG pour les boutons de bannière d’accueil.</li>
+        <li><strong>Ajustez le border radius</strong> — de 0 (angles vifs) à 50px+ (pilule). Faites glisser le curseur et la forme se met à jour instantanément.</li>
+        <li><strong>Réglez l’intensité de l’ombre</strong> — de nulle à forte. Les ombres colorées reprennent la couleur du bouton pour un rendu surélevé moderne.</li>
+        <li><strong>Copiez le CSS ou le HTML</strong> — basculez entre les onglets CSS et HTML. L'onglet CSS fournit les règles <code>.btn</code> et <code>.btn:hover</code> complètes. L'onglet HTML fournit le balisage à associer.</li>
+      </ol>
+
+      <h3>Référence de la syntaxe des boutons CSS</h3>
+      <p>Un bouton de qualité production a besoin de bien plus qu’une couleur de fond. Voici les propriétés essentielles et pourquoi chacune compte :</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">.btn {
+  /* Layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;              /* space between icon and text */
+
+  /* Sizing */
+  padding: 10px 24px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;        /* prevents padding inconsistency */
+
+  /* Appearance */
+  background: #7c6fff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(124, 111, 255, 0.35);
+
+  /* Behaviour */
+  cursor: pointer;
+  text-decoration: none; /* when using &lt;a&gt; as button */
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124, 111, 255, 0.45);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Accessibility focus ring */
+.btn:focus-visible {
+  outline: 2px solid #7c6fff;
+  outline-offset: 3px;
+}</pre>
+
+      <h3>Modèles de styles de bouton</h3>
+      <p>Voici les six motifs de boutons les plus courants dans les design systems d'interface modernes. Chacun répond à un besoin différent dans la hiérarchie visuelle :</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Solid — primary action, highest emphasis */
+.btn-solid { background: #7c6fff; color: #fff; border: none; }
+
+/* Outline — secondary action, medium emphasis */
+.btn-outline { background: transparent; color: #7c6fff; border: 2px solid #7c6fff; }
+.btn-outline:hover { background: #7c6fff; color: #fff; }
+
+/* Ghost — tertiary action, minimal emphasis */
+.btn-ghost { background: transparent; color: #7c6fff; border: none; }
+.btn-ghost:hover { background: rgba(124, 111, 255, 0.1); }
+
+/* Gradient — hero/promotional, high energy */
+.btn-gradient { background: linear-gradient(135deg, #7c6fff, #ff6fb0); color: #fff; border: none; }
+
+/* Soft — chip/filter style, background matches brand */
+.btn-soft { background: rgba(124, 111, 255, 0.15); color: #7c6fff; border: none; }
+.btn-soft:hover { background: rgba(124, 111, 255, 0.25); }
+
+/* Glow — attention-grabbing, use sparingly */
+.btn-glow { background: #7c6fff; color: #fff; border: none; }
+.btn-glow:hover { box-shadow: 0 0 20px 4px rgba(124, 111, 255, 0.5); }</pre>
+
+      <h3>Tailles de bouton</h3>
+      <p>Une taille cohérente dans votre design system évite le bruit visuel. Utilisez une échelle de tailles définie et appliquez-la uniformément :</p>
+      <table class="info-table">
+        <thead><tr><th>Taille</th><th>Padding</th><th>Taille de police</th><th>Cas d'usage</th></tr></thead>
+        <tbody>
+          <tr><td>XS</td><td>6px 14px</td><td>0.72rem</td><td>Barres d’outils compactes, étiquettes, actions en ligne</td></tr>
+          <tr><td>SM</td><td>8px 18px</td><td>0.82rem</td><td>Actions secondaires, lignes de tableau, éléments de liste</td></tr>
+          <tr><td>MD</td><td>11px 24px</td><td>0.9rem</td><td>CTA standards, envois de formulaires, cartes</td></tr>
+          <tr><td>LG</td><td>14px 32px</td><td>1rem</td><td>Sections de bannière, pages d’atterrissage, appels à l’action principaux</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Bonnes pratiques d’accessibilité</h3>
+      <p>Des boutons bien stylés doivent aussi être accessibles. Ces règles sont non négociables pour du code en production :</p>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">/* Never remove outline entirely — use :focus-visible instead */
+.btn:focus { outline: none; }          /* BAD — keyboard users lose focus indicator */
+.btn:focus-visible {                   /* GOOD — only shows for keyboard navigation */
+  outline: 2px solid #7c6fff;
+  outline-offset: 3px;
+}
+
+/* Disabled state */
+.btn:disabled, .btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Minimum touch target size (WCAG 2.5.5) */
+.btn { min-height: 44px; min-width: 44px; }</pre>
+
+      <h3>Compatibilité des navigateurs</h3>
+      <p>Toutes les propriétés CSS utilisées par ces styles de boutons sont prises en charge par tous les navigateurs. Aucun préfixe navigateur n’est nécessaire.</p>
+      <table class="info-table">
+        <thead><tr><th>Propriété</th><th>Chrome</th><th>Firefox</th><th>Safari</th><th>Edge</th></tr></thead>
+        <tbody>
+          <tr><td>Transitions CSS</td><td>26+</td><td>16+</td><td>7+</td><td>12+</td></tr>
+          <tr><td>border-radius</td><td>4+</td><td>4+</td><td>5+</td><td>12+</td></tr>
+          <tr><td>box-shadow</td><td>10+</td><td>4+</td><td>5.1+</td><td>12+</td></tr>
+          <tr><td>Dégradés CSS</td><td>26+</td><td>16+</td><td>7+</td><td>12+</td></tr>
+          <tr><td>:focus-visible</td><td>86+</td><td>85+</td><td>15.4+</td><td>86+</td></tr>
+          <tr><td>display: inline-flex</td><td>29+</td><td>28+</td><td>9+</td><td>12+</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Foire aux questions</h3>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Comment ajouter un effet au survol à un bouton CSS ?</summary><div class="faq-body"><p>Utilisez la pseudo-classe CSS <code>:hover</code> et placez la propriété <code>transition</code> sur l'état de base — pas sur la règle de survol. Ainsi, l'animation se joue à l'entrée comme à la sortie de la souris. Les effets de survol courants sont <code>opacity: 0.88</code>, <code>transform: translateY(-2px)</code> pour un effet de soulèvement, un <code>box-shadow</code> renforcé et des changements de <code>background-color</code>.</p></div></details>
+        <details class="faq-item"><summary>Quelle est la différence entre un élément button et un lien stylé comme un bouton ?</summary><div class="faq-body"><p>Utilisez <code>&lt;button&gt;</code> pour les actions sur la page courante : envoyer un formulaire, ouvrir une fenêtre modale, déclencher du JavaScript. Utilisez <code>&lt;a href="..."&gt;</code> stylé comme un bouton pour naviguer vers une autre URL ou page. La distinction compte pour les lecteurs d'écran (qui annoncent « bouton » ou « lien »), pour la navigation au clavier (Entrée active les liens, Espace ou Entrée active les boutons) et pour l'historique du navigateur.</p></div></details>
+        <details class="faq-item"><summary>Comment créer un bouton pleine largeur ?</summary><div class="faq-body"><p>Ajoutez <code>width: 100%</code> au bouton. Si le bouton utilise <code>display: inline-flex</code>, passez aussi à <code>display: flex</code> pour la version pleine largeur. Une classe utilitaire comme <code>.btn-block { display: flex; width: 100%; }</code> appliquée en plus de votre classe de base <code>.btn</code> est une approche propre et composable.</p></div></details>
+        <details class="faq-item"><summary>Comment supprimer les styles par défaut des boutons dans tous les navigateurs ?</summary><div class="faq-body"><p>Au minimum : <code>border: none; background: none; padding: 0; cursor: pointer; font: inherit;</code>. La partie <code>font: inherit</code> est souvent oubliée — par défaut, les boutons héritent de la police du système, pas de la pile de polices du document. Définissez aussi <code>-webkit-appearance: none; appearance: none;</code> pour Safari afin qu’aucun style natif ne transparaisse.</p></div></details>
+        <details class="faq-item"><summary>Quelle valeur de border-radius choisir pour un bouton ?</summary><div class="faq-body"><p>4–6px donne un rendu professionnel et sobre (entreprise, finance, outils pour développeurs). 8–12px est le standard moderne pour les SaaS et les produits grand public. 999px donne une pilule complète — idéal pour les filtres, les tags et les CTA promotionnels. L'essentiel est la cohérence — quelle que soit la valeur choisie, appliquez-la à tous les boutons et éléments interactifs de votre design system.</p></div></details>
+        <details class="faq-item"><summary>Comment styliser l’état de chargement d’un bouton ?</summary><div class="faq-body"><p>Ajoutez un spinner CSS avec un pseudo-élément <code>::after</code> doté d’une bordure en rotation : définissez <code>pointer-events: none</code> et <code>opacity: 0.7</code> sur le bouton, masquez le texte et affichez le spinner. Utilisez l’attribut <code>aria-busy="true"</code> et un message de chargement masqué visuellement pour l’accessibilité des lecteurs d’écran.</p></div></details>
+        <details class="faq-item"><summary>Faut-il utiliser padding ou min-height pour dimensionner un bouton ?</summary><div class="faq-body"><p>Utilisez les deux. Le padding détermine la taille visuelle et s'adapte à la taille de police. Définissez <code>min-height: 44px</code> et <code>min-width: 44px</code> séparément pour respecter les consignes WCAG 2.5.5 sur les cibles tactiles — les petits boutons icône avec peu de padding ont besoin d'une zone de toucher minimale même si l'élément visuel est plus petit. C'est particulièrement important sur mobile.</p></div></details>
+        <details class="faq-item"><summary>Comment créer un groupe de boutons dont les boutons partagent leurs bordures ?</summary><div class="faq-body"><p>Utilisez des marges négatives ou un conteneur flex avec <code>gap: 0</code>. Définissez <code>border-radius: 0</code> sur les boutons du milieu, et n'appliquez le rayon qu'au first-child et au last-child : <code>.group .btn:first-child { border-radius: 8px 0 0 8px; } .group .btn:last-child { border-radius: 0 8px 8px 0; }</code>. Utilisez <code>border-right: none</code> sur tous sauf le dernier pour éviter les doubles bordures.</p></div></details>
+      </div>
+
+      <h3>Outils CSS associés</h3>
+      <p>Les boutons existent rarement isolément. Ces outils de CSSTools.io vous aident à construire le composant complet :</p>
+      <ul class="howto-list">
+        <li><a href="../border-radius/border-radius.html" style="color:var(--accent)">Générateur de border-radius</a> — Ajustez l'arrondi des coins de façon cohérente sur tous vos composants d'interface.</li>
+        <li><a href="../box-shadow/box-shadow.html" style="color:var(--accent)">Générateur de box-shadow</a> — Créez l'ombre d'élévation qui rend les boutons cliquables et réalistes.</li>
+        <li><a href="../gradient/gradient.html" style="color:var(--accent)">Générateur de dégradés</a> — Créez le fond en dégradé des boutons de type dégradé.</li>
+        <li><a href="../css-filter/css-filter.html" style="color:var(--accent)">Générateur de filtres CSS</a> — Appliquez des effets de filtre aux icônes et images des boutons.</li>
+        <li><a href="../animations/animations.html" style="color:var(--accent)">Générateur d'animations CSS</a> — Ajoutez des animations keyframes aux états de chargement et aux interactions des boutons.</li>
+      </ul>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-05-29">mai 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">CSSTools.io</div>
+        <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../gradient/gradient.html"><span class="tool-icon" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon" aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+          <li><a href="../border-radius/border-radius.html"><span class="tool-icon" aria-hidden="true">▢</span><span>Border Radius</span></a></li>
+          <li><a href="../flexbox/flexbox.html"><span class="tool-icon" aria-hidden="true">⇔</span><span>Flexbox</span></a></li>
+          <li><a href="button-generator.html"><span class="tool-icon" aria-hidden="true">⬜</span><span>Générateur de boutons</span></a></li>
+          <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon" aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/about"><span aria-hidden="true">ℹ</span> À propos</a></li>
+          <li><a href="https://csstools.io/contact"><span aria-hidden="true">✉</span> Contact</a></li>
+          <li><a href="https://csstools.io/terms"><span aria-hidden="true">📄</span> Conditions d'utilisation</a></li>
+          <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+          <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+      <div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div>
+    
+      <div class="related-posts" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <h3 style="font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:1rem;">Guides associés</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="https://csstools.io/blog/css-button-design" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ Techniques de design de boutons CSS</a> <a href="https://csstools.io/blog/css-transitions-guide" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ Guide complet des transitions CSS</a> <a href="https://csstools.io/blog/css-border-radius-guide" style="color:var(--accent);font-size:0.9rem;text-decoration:none;">→ Guide complet de border-radius en CSS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},{"@type":"ListItem","position":2,"name":"Button Generator","item":"https://csstools.io/button-generator"}]}</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"How do I add a hover effect to a CSS button?","acceptedAnswer":{"@type":"Answer","text":"Use the :hover pseudo-class and place the transition property on the base state, not the hover rule. Common effects: opacity, transform: translateY(-2px), box-shadow changes."}},
+      {"@type":"Question","name":"What is the difference between a button element and an anchor styled as a button?","acceptedAnswer":{"@type":"Answer","text":"Use button for on-page actions (submit, modal, JS). Use anchor a href for navigation. Screen readers announce them differently and keyboard behaviour differs."}},
+      {"@type":"Question","name":"How do I make a full-width button?","acceptedAnswer":{"@type":"Answer","text":"Add width: 100% to the button. If using display: inline-flex, also switch to display: flex for the full-width version."}},
+      {"@type":"Question","name":"How do I remove the default button styles across all browsers?","acceptedAnswer":{"@type":"Answer","text":"Set border: none; background: none; padding: 0; cursor: pointer; font: inherit; -webkit-appearance: none; appearance: none;"}},
+      {"@type":"Question","name":"What is a good button border-radius value?","acceptedAnswer":{"@type":"Answer","text":"4–6px for conservative professional styles. 8–12px for modern SaaS products. 999px for a full pill shape. Consistency across your design system matters most."}},
+      {"@type":"Question","name":"How do I style a loading state for a button?","acceptedAnswer":{"@type":"Answer","text":"Add a CSS spinner via ::after pseudo-element. Set pointer-events: none and opacity: 0.7 on the button. Use aria-busy='true' for accessibility."}},
+      {"@type":"Question","name":"Should I use padding or min-height for button sizing?","acceptedAnswer":{"@type":"Answer","text":"Use both. Padding drives visual size. Set min-height: 44px and min-width: 44px to meet WCAG 2.5.5 touch target guidelines."}},
+      {"@type":"Question","name":"How do I create a button group where buttons share borders?","acceptedAnswer":{"@type":"Answer","text":"Use a flex container with gap: 0. Apply border-radius only to first-child and last-child corners. Remove border-right on all but the last to avoid double borders."}}
+    ]
+  }
+  </script>
+
+  <script>
+  (function() {
+    var root = document.documentElement, body = document.body;
+    var sidebar = document.getElementById('navSidebar'), overlay = document.getElementById('sbOverlay');
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+    function toggleTheme() { var light = root.classList.toggle('light'); localStorage.setItem('csstools-theme', light ? 'light' : 'dark'); localStorage.setItem('theme', light ? 'light' : 'dark'); }
+    var btn1 = document.getElementById('sbThemeBtn'), btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+    var isOpen = false;
+    function set(open) { isOpen = open; if (sidebar) sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); if (overlay) overlay.style.display = open ? 'block' : 'none'; body.classList.toggle('sb-open', open); }
+    window.sbToggle = function() { set(!isOpen); }; window.sbOpen = function() { set(true); }; window.sbClose = function() { set(false); };
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) { var dp = a.getAttribute('data-path').replace(/\/+$/, ''); if (path === dp || (dp !== '/' && path.startsWith(dp))) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); } });
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+
+  <script>
+  /* ── Test in HTML Viewer ───────────────────────────────────── */
+  (function(){
+    var TOOL = "CSS Button Generator";
+    function b64u(s){var b=new TextEncoder().encode(s),bin='';for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    function page(base, css, html, bodyCss){
+      return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + TOOL + ' test</title>\n  <style>\n'
+        + '    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; ' + bodyCss + ' }\n'
+        + '    /* Demo styles: change or remove these */\n' + base.replace(/^/gm,'    ') + '\n\n'
+        + '    /* Your CSS from the ' + TOOL + ' */\n' + css.trim().replace(/^/gm,'    ') + '\n  </style>\n</head>\n<body>\n'
+        + html.replace(/^/gm,'  ') + '\n</body>\n</html>';
+    }
+    function build(){ return page('', document.getElementById('codeBlock').textContent, '<button class="btn">Click me</button>', 'background: #f4f4f8;'); }
+    window.openInViewer = function(e){
+      if(e) e.preventDefault();
+      var url = '/html-viewer#code=' + b64u(build()) + '&from=' + encodeURIComponent(TOOL);
+      window.open(url, '_blank', 'noopener');
+      return false;
+    };
+  })();
+  </script>
+</body>
+</html>

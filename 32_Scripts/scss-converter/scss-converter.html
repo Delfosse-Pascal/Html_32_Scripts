@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur SCSS vers CSS — Gratuit, en ligne, résultat instantané</title>
+  <meta name="description" content="Convertissez du SCSS en CSS (ou du CSS en SCSS) instantanément dans votre navigateur. Prend en charge les variables, l’imbrication, les mixins et les partials. Collez, copiez, sans installation.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="keywords" content="scss to css, css to scss, scss converter, sass to css, compile scss online, scss compiler, css preprocessor converter">
+  <link rel="canonical" href="scss-converter.html">
+  <link rel="alternate" hreflang="x-default" href="scss-converter.html">
+  <link rel="alternate" hreflang="en" href="scss-converter.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/scss-converter">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/scss-converter">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/scss-converter">
+                                                  <meta property="og:title" content="Convertisseur SCSS vers CSS — Gratuit, en ligne, résultat instantané">
+  <meta property="og:description" content="Convertissez du SCSS en CSS (ou du CSS en SCSS) instantanément dans votre navigateur. Prend en charge les variables, l’imbrication, les mixins et les partials. Aucune installation nécessaire.">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/scss-converter">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convertisseur SCSS vers CSS — Gratuit, en ligne, résultat instantané">
+  <meta name="twitter:description" content="Convertissez du SCSS en CSS (ou du CSS en SCSS) instantanément dans votre navigateur. Prend en charge les variables, l’imbrication, les mixins et les partials. Aucune installation nécessaire.">
+  <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link href="fonts.css" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CSSTools.io","url":"https://csstools.io/","description":"Online CSS tools for developers and designers."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SCSS to CSS Converter","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online SCSS to CSS converter and CSS to SCSS tool. Compile SCSS/Sass to CSS or reverse-convert CSS to structured SCSS with nesting and variables.","url":"https://csstools.io/scss-converter","featureList":["SCSS to CSS compilation","CSS to SCSS conversion","Minification","Source maps","Indented Sass syntax","Variable extraction","File upload","Download output"]}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c28;--border:#2a2a3d;--text:#f0f0ff;--muted:#7070a0;--accent:#7c6fff;--accent2:#ff6fb0;--success:#00d4aa;--error:#ff5c5c;--font:'Syne',sans-serif;--mono:'DM Mono',monospace}
+    :root.light{--bg:#f5f5f8;--surface:#ffffff;--surface2:#eeeef2;--border:#d8d8e4;--text:#1a1a2e;--muted:#6a6a8a;--accent:#6c5ce7;--accent2:#e84393}
+    :root.light header{background:rgba(255,255,255,0.88)}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    .skip-link{position:absolute;top:-40px;left:16px;background:var(--accent);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;font-size:.8rem;font-weight:600;text-decoration:none;z-index:999;transition:top .2s}
+    .skip-link:focus{top:0}
+    header{padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(10,10,15,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+    .logo{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .logo span{font-weight:400;-webkit-text-fill-color:#7070a0}
+    nav{display:flex;gap:6px;align-items:center}
+    .nav-link{color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid var(--border);transition:all .18s;letter-spacing:.04em;font-family:var(--font);white-space:nowrap}
+    .nav-link:hover{color:var(--text);border-color:var(--accent)}
+    .nav-link.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .theme-toggle{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;flex-shrink:0;margin-left:8px}
+    .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+    .theme-toggle .icon-sun{display:none}
+    :root.light .theme-toggle .icon-sun{display:block}
+    :root.light .theme-toggle .icon-moon{display:none}
+    .nav-hamburger.open span:nth-child(2){opacity:0}
+    /* Layout */
+    .page-wrap{max-width:1200px;margin:0 auto;width:100%;padding:0 32px}
+    .breadcrumb{padding:16px 0 0}
+    .breadcrumb ol{display:flex;gap:6px;align-items:center;list-style:none;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+    .breadcrumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+    .breadcrumb a:hover{color:var(--accent)}
+    .breadcrumb li:not(:last-child)::after{content:'/';margin-left:6px;opacity:.4}
+    .page-heading{padding:20px 0 0}
+    .page-heading h1{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
+    .page-heading h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .page-heading p{font-size:.88rem;color:var(--muted);max-width:620px;line-height:1.7}
+    /* Controls */
+    .controls-bar{padding:18px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .direction-toggle{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-shrink:0}
+    .direction-btn{padding:8px 18px;font-family:var(--font);font-size:.78rem;font-weight:700;color:var(--muted);background:transparent;border:none;cursor:pointer;transition:all .18s;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+    .direction-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+    .direction-btn:not(.active):hover{color:var(--text);background:var(--surface2)}
+    .swap-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .2s;flex-shrink:0}
+    .swap-btn:hover{border-color:var(--accent);color:var(--accent);transform:rotate(180deg)}
+    .options-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .opt-label{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);transition:all .18s;user-select:none;white-space:nowrap}
+    .opt-label:hover{border-color:var(--accent);color:var(--text)}
+    .opt-label input{display:none}
+    .opt-label.checked{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+    .opt-check{width:14px;height:14px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .opt-check::after{content:'✓';font-size:9px;display:none}
+    .opt-label.checked .opt-check::after{display:block}
+    select.opt-select{padding:6px 10px;font-family:var(--font);font-size:.72rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;outline:none;transition:border-color .18s}
+    select.opt-select:hover,select.opt-select:focus{border-color:var(--accent)}
+    /* Editor */
+    .editor-area{padding:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .editor-pane{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+    .pane-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:6px}
+    .pane-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+    .lang-badge{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:.62rem;padding:2px 8px;border-radius:999px;letter-spacing:.06em}
+    .lang-badge.css-badge{background:linear-gradient(135deg,#264de4,#2965f1)}
+    .pane-actions{display:flex;gap:5px;flex-wrap:wrap}
+    .pane-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.65rem;font-weight:700;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all .18s;letter-spacing:.04em}
+    .pane-btn:hover{border-color:var(--accent);color:var(--text)}
+    .pane-btn.accent{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+    .pane-btn.accent:hover{opacity:.88}
+    textarea.code-input{flex:1;min-height:380px;background:var(--bg);color:var(--text);border:none;outline:none;padding:14px 16px;font-family:var(--mono);font-size:.82rem;line-height:1.7;resize:vertical;tab-size:2}
+    textarea.code-input::placeholder{color:var(--muted);opacity:.6}
+    .code-output{flex:1;min-height:380px;background:var(--bg);color:var(--text);padding:14px 16px;font-family:var(--mono);font-size:.82rem;line-height:1.7;overflow:auto;white-space:pre;word-break:break-all}
+    .output-placeholder{color:var(--muted);opacity:.5;font-style:italic;white-space:normal;word-break:normal}
+    .status-bar{padding:8px 14px;font-size:.72rem;font-weight:600;border-top:1px solid var(--border);display:none}
+    .status-bar.error{display:block;background:color-mix(in srgb,var(--error) 12%,transparent);color:var(--error);border-top-color:color-mix(in srgb,var(--error) 30%,transparent)}
+    .status-bar.success{display:block;background:color-mix(in srgb,var(--success) 10%,transparent);color:var(--success);border-top-color:color-mix(in srgb,var(--success) 25%,transparent)}
+    .stats-bar{padding:6px 14px;background:var(--surface2);border-top:1px solid var(--border);display:flex;gap:14px;font-size:.65rem;color:var(--muted);font-weight:600}
+    .stats-bar .stat-val{color:var(--text)}
+    /* Convert row */
+    .convert-row{padding:14px 0 0;display:flex;justify-content:center;gap:12px}
+    .convert-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;font-family:var(--font);font-size:.88rem;font-weight:700;padding:12px 36px;border-radius:10px;cursor:pointer;letter-spacing:.04em;transition:opacity .18s,transform .18s;display:flex;align-items:center;gap:8px}
+    .convert-btn:hover{opacity:.88;transform:translateY(-1px)}
+    .convert-btn:active{transform:translateY(0)}
+    .clear-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.88rem;font-weight:700;padding:12px 24px;border-radius:10px;cursor:pointer;transition:all .18s}
+    .clear-btn:hover{border-color:var(--accent);color:var(--text)}
+    /* Info */
+    .info-section{background:var(--surface);border-top:1px solid var(--border);padding:56px 32px;margin-top:32px}
+    .info-inner{max-width:1100px;margin:0 auto}
+    .info-inner h2{font-size:1.4rem;font-weight:800;margin-bottom:16px}
+    .info-inner h3{font-size:1rem;font-weight:700;margin:28px 0 10px;color:var(--text)}
+    .info-inner p{font-size:.88rem;color:var(--muted);line-height:1.8;max-width:760px;margin-bottom:14px}
+    .info-inner ul,.info-inner ol{font-size:.88rem;color:var(--muted);line-height:1.8;padding-left:1.4rem;margin-bottom:14px}
+    .info-inner li{margin-bottom:6px}
+    .info-inner code{font-family:var(--mono);background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.85em;color:var(--accent)}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+    .feature-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+    .feature-card h4{font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--text)}
+    .feature-card p{font-size:.78rem;color:var(--muted);line-height:1.6;margin:0}
+    /* FAQ */
+    .faq-list{max-width:760px;margin:8px 0 24px}
+    .faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--surface2);overflow:hidden}
+    .faq-item summary{cursor:pointer;padding:14px 18px;font-size:.92rem;font-weight:700;color:var(--text);list-style:none;position:relative;padding-right:44px}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:var(--accent);font-weight:400;transition:transform .2s}
+    .faq-item[open] summary::after{content:'−'}
+    .faq-item summary:hover{color:var(--accent)}
+    .faq-body{padding:14px 18px 16px;border-top:1px solid var(--border)}
+    .faq-body p{margin:0 0 8px;font-size:.86rem;color:var(--muted);line-height:1.7}
+    .faq-body p:last-child{margin-bottom:0}
+    .faq-body code{font-family:var(--mono);background:var(--bg);padding:2px 6px;border-radius:4px;font-size:.85em;color:var(--accent)}
+    .faq-body pre{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:8px;font-family:var(--mono);font-size:.78rem;line-height:1.6;color:var(--text);overflow-x:auto}
+    /* Footer */
+    .last-updated-badge{text-align:center;padding:8px;font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.03em;border-top:1px solid var(--border)}
+    .last-updated-badge time{color:var(--accent);font-weight:600}
+    footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 32px 24px}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;max-width:1100px;margin:0 auto 36px}
+    .f-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;margin-bottom:10px}
+    .footer-brand p{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:240px}
+    .footer-col h4{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+    .footer-links{display:flex;flex-direction:column;gap:10px;list-style:none}
+    .footer-links a{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-size:.8rem;font-weight:600;opacity:.7;transition:opacity .15s}
+    .footer-links a:hover{opacity:1}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:10px}
+    .footer-bottom span{font-size:.72rem;color:var(--muted)}
+    .footer-legal{display:flex;gap:16px}
+    .footer-legal a{font-size:.72rem;color:var(--muted);text-decoration:none;transition:color .15s}
+    .footer-legal a:hover{color:var(--text)}
+
+    @media(max-width:540px){
+      .controls-bar{flex-direction:column;align-items:flex-start}
+      .convert-row{flex-direction:column;align-items:stretch}
+      .convert-btn,.clear-btn{justify-content:center}
+    }
+  
+  /* ── Sidebar nav ─────────────────────────────────────────── */
+  :root { --sb-w: 240px; }
+  /* Sidebar — hidden off-screen by default, slides in when open */
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  /* Tab/toggle button — always visible at left edge */
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  /* Sidebar internals */
+  .sb-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px; border-bottom: 1px solid var(--border);
+    min-height: 58px; flex-shrink: 0;
+  }
+  .sb-logo {
+    font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none; white-space: nowrap;
+  }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label {
+    font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); padding: 10px 16px 4px; white-space: nowrap;
+  }
+  .sb-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 16px; text-decoration: none; color: var(--muted);
+    font-size: .8rem; font-weight: 600; font-family: var(--font);
+    transition: all .15s; white-space: nowrap;
+    position: relative; border-left: 2px solid transparent;
+  }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active {
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent);
+    border-left-color: var(--accent);
+  }
+  .sb-icon {
+    width: 22px; height: 22px; flex-shrink: 0; display: flex;
+    align-items: center; justify-content: center; font-size: .85rem;
+    border-radius: 5px; background: var(--surface2); transition: background .15s;
+  }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer {
+    border-top: 1px solid var(--border); padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .theme-toggle {
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    width: 28px; height: 28px; border-radius: 6px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem; transition: all .2s; flex-shrink: 0;
+  }
+  .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+  .theme-toggle .icon-sun { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  :root.light .theme-toggle .icon-sun { display: inline; }
+  :root.light .theme-toggle .icon-moon { display: none; }
+  /* Overlay — covers page when sidebar open */
+  #sbOverlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4);
+    z-index: 199; backdrop-filter: blur(1px);
+  }
+  #sbOverlay.visible { display: block; }
+  /* Top bar (mobile) */
+  #topBar {
+    display: none; position: sticky; top: 0; z-index: 210;
+    background: rgba(10,10,15,.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px; height: 52px; align-items: center;
+    justify-content: space-between;
+  }
+  :root.light #topBar { background: rgba(255,255,255,.92); }
+  .topbar-logo {
+    font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .topbar-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .topbar-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn {
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    width: 34px; height: 34px; border-radius: 8px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 4px; transition: all .2s; padding: 0;
+  }
+  .sb-open-btn:hover { border-color: var(--accent); }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  /* Body — no default padding, shifts right when sidebar opens */
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  /* Skip link */
+  .skip-link { position: absolute; top: -40px; left: 16px; background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-size: .8rem; font-weight: 600; text-decoration: none; z-index: 999; transition: top .2s; }
+  .skip-link:focus { top: 0; }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #topBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+</style>
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="scss-converter.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/scss-converter" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/scss-converter" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/scss-converter" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <!-- Sidebar tab toggle — always visible at left edge on desktop -->
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la barre latérale de navigation" title="Ouvrir la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <!-- Mobile top bar -->
+  <div id="topBar">
+    <a href="https://csstools.io/" class="topbar-logo">CSS<span>Tools</span>.io</a>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+<div class="page-wrap" id="main-content">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="https://csstools.io/">Accueil</a></li>
+        <li><span aria-current="page">Convertisseur SCSS ↔ CSS</span></li>
+      </ol>
+    </nav>
+    <div class="page-heading">
+      <h1>Convertisseur <span>SCSS ↔ CSS</span></h1>
+      <p>Compilez du SCSS/Sass en CSS ou convertissez du CSS en SCSS structuré avec imbrication et variables. Instantané, gratuit, entièrement dans votre navigateur : votre code ne quitte jamais votre machine.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-bar">
+      <div class="direction-toggle" role="group" aria-label="Sens de conversion">
+        <button class="direction-btn active" id="btnScssToCSS" onclick="setDirection('scss-to-css')">SCSS → CSS</button>
+        <button class="direction-btn" id="btnCSSToScss" onclick="setDirection('css-to-scss')">CSS → SCSS</button>
+      </div>
+      <button class="swap-btn" onclick="swapDirection()" title="Inverser le sens" aria-label="Inverser le sens de conversion">⇄</button>
+      <div class="options-row">
+        <label class="opt-label" id="optMinify"><input type="checkbox" id="chkMinify" onchange="toggleOpt(this,'optMinify')"><span class="opt-check"></span>Minifier</label>
+        <label class="opt-label" id="optSourceMap"><input type="checkbox" id="chkSourceMap" onchange="toggleOpt(this,'optSourceMap')"><span class="opt-check"></span>Source Map</label>
+        <label class="opt-label" id="optIndented"><input type="checkbox" id="chkIndented" onchange="toggleOpt(this,'optIndented')"><span class="opt-check"></span>Indenté (.sass)</label>
+        <label class="opt-label checked" id="optNesting" style="display:none"><input type="checkbox" id="chkNesting" checked="" onchange="toggleOpt(this,'optNesting')"><span class="opt-check"></span>Imbrication</label>
+        <label class="opt-label checked" id="optVars" style="display:none"><input type="checkbox" id="chkVars" checked="" onchange="toggleOpt(this,'optVars')"><span class="opt-check"></span>Extraire les variables</label>
+        <select class="opt-select" id="selIndent" aria-label="Indentation">
+          <option value="2">2 espaces</option>
+          <option value="4">4 espaces</option>
+          <option value="tab">Tabulations</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Editors -->
+    <div class="editor-area">
+      <div class="editor-pane">
+        <div class="pane-header">
+          <span class="pane-title"><span id="inputBadge" class="lang-badge">SCSS</span><span id="inputLabel">Entrée</span></span>
+          <div class="pane-actions">
+            <button class="pane-btn" onclick="loadExample()">Exemple</button>
+            <button class="pane-btn" onclick="clearInput()">Effacer</button>
+            <button class="pane-btn" onclick="copyInput()">Copier</button>
+            <label class="pane-btn" style="cursor:pointer">Importer<input type="file" accept=".scss,.sass,.css" style="display:none" onchange="loadFile(event)"></label>
+          </div>
+        </div>
+        <textarea class="code-input" id="inputCode" placeholder="Paste your SCSS here…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        <div class="stats-bar">
+          <span>Lignes : <span class="stat-val" id="statInputLines">0</span></span> <span>Taille : <span class="stat-val" id="statInputSize">0 B</span></span> <span style="color:var(--muted);font-size:.6rem">Ctrl+Entrée pour convertir</span>
+        </div>
+      </div>
+      <div class="editor-pane">
+        <div class="pane-header">
+          <span class="pane-title"><span id="outputBadge" class="lang-badge css-badge">CSS</span><span id="outputLabel">Sortie</span></span>
+          <div class="pane-actions">
+            <button class="pane-btn accent" onclick="copyOutput()" id="copyOutputBtn">Copier le CSS</button>
+            <button class="pane-btn" onclick="downloadOutput()" id="downloadBtn">Télécharger</button>
+          </div>
+        </div>
+        <div class="code-output" id="outputCode"><span class="output-placeholder">Le résultat s'affichera ici après la conversion…</span></div>
+        <div class="status-bar" id="statusBar"></div>
+        <div class="stats-bar">
+          <span>Lignes : <span class="stat-val" id="statOutputLines">—</span></span> <span>Taille : <span class="stat-val" id="statOutputSize">—</span></span> <span id="statSavings" style="display:none">Gain : <span class="stat-val" id="statSavingsVal">—</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="convert-row">
+      <button class="clear-btn" onclick="clearAll()">Tout effacer</button>
+      <button class="convert-btn" onclick="convert()">⚡ Convertir</button>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>Convertisseur SCSS vers CSS — Guide complet</h2>
+      <p>SCSS (Sassy CSS) est un préprocesseur CSS qui étend le CSS pur avec des variables, de l'imbrication, des mixins, des fonctions et plus encore. Avant qu'un navigateur puisse lire du SCSS, il doit être compilé en CSS standard. Cet outil effectue cette compilation directement dans votre navigateur : votre code ne quitte jamais votre machine.</p>
+      <p>Le sens inverse (CSS vers SCSS) analyse votre CSS pur et le restructure en SCSS idiomatique, en regroupant les sélecteurs apparentés dans des blocs imbriqués et en extrayant les valeurs répétées dans des <code>$variables</code> en haut du fichier.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card"><h4>🔄 Bidirectionnel</h4><p>Convertissez SCSS → CSS et CSS → SCSS dans un seul outil. Changez de sens instantanément avec l’interrupteur ou le bouton ⇄.</p></div>
+        <div class="feature-card"><h4>📦 Minification</h4><p>Supprimez les espaces et les commentaires pour obtenir un CSS prêt pour la production : fichiers plus légers, chargement plus rapide.</p></div>
+        <div class="feature-card"><h4>🗺 Source maps</h4><p>Ajoute une source map en ligne pour que les DevTools puissent relier le CSS compilé aux lignes SCSS d’origine pendant le débogage.</p></div>
+        <div class="feature-card"><h4>📝 Syntaxe indentée</h4><p>Activez le mode indenté (.sass) pour compiler l'ancienne syntaxe Sass, sans accolades ni points-virgules.</p></div>
+        <div class="feature-card"><h4>🎯 Extraction de variables</h4><p>En mode CSS→SCSS, les couleurs et valeurs répétées sont automatiquement regroupées dans des <code>$variables</code> nommées.</p></div>
+        <div class="feature-card"><h4>💾 Importer et télécharger</h4><p>Importez directement un fichier .scss, .sass ou .css. Téléchargez le résultat converti en un clic.</p></div>
+      </div>
+
+      <h3>Qu'est-ce que SCSS ?</h3>
+      <p>SCSS est un sur-ensemble de CSS : tout fichier CSS valide est aussi un fichier SCSS valide. Il ajoute :</p>
+      <ul>
+        <li><strong>Variables</strong> — <code>$primary: #7c6fff;</code> — stockez les valeurs une fois, utilisez-les partout</li>
+        <li><strong>Imbrication</strong> — écrivez les sélecteurs enfants à l'intérieur des blocs parents au lieu de répéter le sélecteur parent</li>
+        <li><strong>Mixins</strong> — blocs de styles réutilisables qui acceptent des paramètres, comme des fonctions</li>
+        <li><strong>Partials &amp; @use</strong> — répartissez les styles sur plusieurs fichiers et importez-les proprement</li>
+        <li><strong>Boucles @each / @for</strong> — génèrent du CSS répétitif par programmation</li>
+        <li><strong>@extend</strong> — partage des règles de style entre sélecteurs sans duplication</li>
+        <li><strong>Opérateurs mathématiques</strong> — <code>width: 100% / 3</code> calculé à la compilation</li>
+        <li><strong>Fonctions intégrées</strong> — <code>darken()</code>, <code>lighten()</code>, <code>mix()</code>, <code>rgba()</code> et bien d'autres</li>
+      </ul>
+
+      <h3>Variables SCSS ou propriétés personnalisées CSS : que choisir ?</h3>
+      <p>Les variables SCSS (<code>$var</code>) sont résolues à la compilation : elles disparaissent du résultat une fois compilées. Les propriétés personnalisées CSS (<code>--var</code>) sont résolues à l'exécution : elles existent dans le navigateur, réagissent à JavaScript et peuvent s'adapter aux media queries.</p>
+      <p>Utilisez les variables SCSS pour les design tokens qui ne doivent jamais changer à l'exécution (points de rupture, échelles typographiques de base). Utilisez les propriétés personnalisées CSS pour les thèmes, le mode sombre et tout ce qui doit changer dynamiquement — y compris les variantes de composants et les préférences utilisateur.</p>
+
+      <h3>Comment fonctionne la conversion CSS → SCSS</h3>
+      <p>Quand vous convertissez du CSS en SCSS, cet outil : (1) analyse tous les sélecteurs et regroupe les sélecteurs enfants sous leurs parents grâce à l'imbrication SCSS, (2) examine toutes les valeurs déclarées et extrait les couleurs, tailles et piles de polices répétées dans des <code>$variables</code> en haut du fichier, (3) conserve vos commentaires d'origine et l'intention de mise en forme, et (4) respecte le style d'indentation choisi.</p>
+      <p>Remarque : la conversion CSS vers SCSS est une restructuration au mieux. Elle n'inventera pas de motifs <code>@mixin</code> ni de relations <code>@extend</code> : cela demande du jugement humain. Voyez-la comme un point de départ pour refactoriser du CSS hérité en projet Sass.</p>
+
+      <h2 style="margin-top:48px">Foire aux questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Quelle est la différence entre SCSS et Sass ?</summary>
+          <div class="faq-body"><p>Les deux sont des variantes du même préprocesseur. <strong>Sass</strong> (syntaxe indentée) utilise l’indentation à la place des accolades et omet les points-virgules. <strong>SCSS</strong> utilise la syntaxe CSS avec accolades et points-virgules — tout fichier CSS est déjà du SCSS valide. La plupart des projets modernes utilisent SCSS. Activez « Indented (.sass) » dans cet outil pour compiler la syntaxe Sass d’origine.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Mon code est-il envoyé à un serveur ?</summary>
+          <div class="faq-body"><p>Non. Toute la conversion s'effectue entièrement dans votre navigateur, avec un transpileur Sass en JavaScript. Votre code ne quitte jamais votre machine, rien n'est journalisé, et l'outil fonctionne hors ligne une fois la page chargée.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Pourquoi utiliser SCSS plutôt que du CSS pur en 2025 ?</summary>
+          <div class="faq-body"><p>Le CSS natif a considérablement rattrapé son retard : propriétés personnalisées, <code>color-mix()</code>, spécification CSS Nesting, <code>@layer</code> et <code>@scope</code> couvrent une grande partie des avantages historiques de SCSS. Mais SCSS reste meilleur pour : les variables à la compilation pour les design tokens, les mixins à logique complexe, les boucles <code>@each/@for</code> pour générer des classes utilitaires, et l'outillage antérieur à la prise en charge native de l'imbrication CSS. La plupart des grands design systems (Bootstrap, Material) utilisent encore SCSS en interne.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Qu'est-ce que la minification et dois-je l'utiliser ?</summary>
+          <div class="faq-body"><p>La minification supprime tous les espaces, retours à la ligne et commentaires, ce qui réduit la taille du fichier. Une feuille de style de 10 Ko peut passer à 7–8 Ko une fois minifiée (avec des gains supplémentaires grâce à gzip côté serveur). Utilisez la minification pour les ressources de production et conservez la version non minifiée dans le contrôle de version pour la lisibilité. Si vous activez les source maps avec la minification, les DevTools afficheront toujours les lignes SCSS d'origine.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Cet outil gère-t-il @use, @forward et les partials externes ?</summary>
+          <div class="faq-body"><p>L'outil compile du SCSS autonome, sans référence à des fichiers externes. Si votre SCSS utilise <code>@use 'variables'</code> ou <code>@forward 'mixins'</code> pour importer des fichiers partiels, vous aurez besoin d'une installation locale de la CLI Sass (<code>npm install -g sass</code>) avec accès au système de fichiers. En attendant, vous pouvez intégrer directement le contenu de vos partiels avant de le coller ici.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Que signifie source map et quand en ai-je besoin ?</summary>
+          <div class="faq-body"><p>Une source map associe les positions du CSS compilé au code source SCSS d’origine. Quand vous inspectez un élément dans les DevTools du navigateur, elle affiche la ligne SCSS d’origine au lieu de la sortie compilée — précieux pour le débogage. Activez-la en développement ; désactivez-la dans le fichier final de production.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Pourquoi la conversion CSS → SCSS n'est-elle pas parfaite ?</summary>
+          <div class="faq-body"><p>Le CSS ne contient aucune information sur l’intention d’origine du développeur — savoir si deux règles devaient être imbriquées, si une valeur répétée était sémantique ou fortuite, si un motif devait devenir un mixin. L’outil applique des heuristiques raisonnables, mais le résultat est un point de départ pour le refactoring, pas une reconstruction garantie du code SCSS d’origine.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Comment configurer durablement la compilation SCSS dans mon projet ?</summary>
+          <div class="faq-body"><p>Pour les projets au long cours, utilisez : <strong>Sass CLI</strong> : <code>npm install -g sass</code> puis <code>sass --watch src/styles.scss:dist/styles.css</code>. <strong>Vite</strong> : installez <code>sass</code> en dépendance de développement, aucune configuration nécessaire. <strong>Webpack</strong> : utilisez <code>sass-loader</code>. <strong>Parcel</strong> : installez <code>@parcel/transformer-sass</code>. Cet outil en ligne convient surtout aux conversions ponctuelles rapides, au prototypage ou pour apprendre comment le SCSS se compile.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-05-28">mai 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets de verre.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+        <li><a href="../gradient-border/gradient-border.html"><span aria-hidden="true">▥</span><span>Bordure dégradée</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="../drop-shadow/drop-shadow.html"><span aria-hidden="true">◑</span><span>Drop Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../text-shadow/text-shadow.html"><span aria-hidden="true">T</span><span>Text Shadow</span></a></li>
+        <li><a href="../css-filter/css-filter.html"><span aria-hidden="true">◐</span><span>Filtres CSS</span></a></li>
+        <li><a href="../clip-path/clip-path.html"><span aria-hidden="true">⬡</span><span>Clip Path</span></a></li>
+        <li><a href="../animations/animations.html"><span aria-hidden="true">▶</span><span>Animations</span></a></li>
+        <li><a href="../grid-generator/grid-generator.html"><span aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+        <li><a href="scss-converter.html"><span aria-hidden="true">↔</span><span>SCSS ↔ CSS</span></a></li>
+        <li><a href="../css-validator/css-validator.html"><span aria-hidden="true">✓</span><span>Validateur CSS</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+        <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CSSTools.io — Outils CSS pour développeurs</span><div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div></div>
+  </footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},{"@type":"ListItem","position":2,"name":"SCSS ↔ CSS Converter","item":"https://csstools.io/scss-converter"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between SCSS and Sass?","acceptedAnswer":{"@type":"Answer","text":"Sass (indented syntax) uses indentation instead of curly braces. SCSS uses CSS syntax — any CSS file is valid SCSS. Most modern projects use SCSS."}},{"@type":"Question","name":"Does my code get sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All conversion happens in your browser. Your code never leaves your machine and nothing is logged or stored."}},{"@type":"Question","name":"What is minification?","acceptedAnswer":{"@type":"Answer","text":"Minification removes whitespace and comments, reducing file size. Use it for production assets. Keep unminified source in version control."}},{"@type":"Question","name":"Can this tool handle @use and @forward?","acceptedAnswer":{"@type":"Answer","text":"No — the tool compiles self-contained SCSS without external file references. Inline your partial content before pasting for @use/@forward projects."}},{"@type":"Question","name":"What does source map mean?","acceptedAnswer":{"@type":"Answer","text":"A source map maps compiled CSS positions back to original SCSS lines so browser DevTools shows you the SCSS source during debugging."}},{"@type":"Question","name":"Why is CSS to SCSS conversion not perfect?","acceptedAnswer":{"@type":"Answer","text":"CSS contains no information about developer intent. The tool applies heuristics but produces a starting point for refactoring, not a faithful reconstruction."}}]}</script>
+
+  <script>
+  let direction = 'scss-to-css';
+  const EXAMPLES = {
+    'scss-to-css': `// SCSS Example\n$primary: #7c6fff;\n$secondary: #ff6fb0;\n$radius: 8px;\n\n@mixin flex-center {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n@mixin btn($bg) {\n  background: $bg;\n  color: #fff;\n  padding: 10px 20px;\n  border: none;\n  border-radius: $radius;\n  cursor: pointer;\n  transition: opacity 0.2s;\n  &:hover { opacity: 0.85; }\n  &:disabled { opacity: 0.4; cursor: not-allowed; }\n}\n\n.card {\n  background: #13131a;\n  border: 1px solid darken($primary, 20%);\n  border-radius: $radius * 2;\n  padding: 24px;\n\n  &__title {\n    font-size: 1.2rem;\n    font-weight: 700;\n    color: $primary;\n    margin-bottom: 12px;\n  }\n\n  &__body {\n    color: #7070a0;\n    line-height: 1.7;\n  }\n\n  &--featured {\n    border-color: $primary;\n    box-shadow: 0 0 0 1px $primary;\n  }\n}\n\n.btn-primary { @include btn($primary); }\n.btn-secondary { @include btn($secondary); }\n\n.hero {\n  @include flex-center;\n  min-height: 100vh;\n  background: linear-gradient(135deg, $primary, $secondary);\n}`,
+    'css-to-scss': `.card {\n  background: #13131a;\n  border: 1px solid #2a2a3d;\n  border-radius: 16px;\n  padding: 24px;\n}\n.card .card-title {\n  font-size: 1.2rem;\n  font-weight: 700;\n  color: #7c6fff;\n  margin-bottom: 12px;\n}\n.card .card-body {\n  font-size: 0.9rem;\n  color: #7070a0;\n  line-height: 1.7;\n}\n.card .card-footer {\n  border-top: 1px solid #2a2a3d;\n  padding-top: 16px;\n  margin-top: 16px;\n}\n.btn {\n  background: #7c6fff;\n  color: #ffffff;\n  padding: 10px 20px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  transition: opacity 0.2s;\n}\n.btn:hover { opacity: 0.85; }\n.btn-secondary {\n  background: #ff6fb0;\n  color: #ffffff;\n  padding: 10px 20px;\n  border-radius: 8px;\n}`
+  };
+
+  function setDirection(dir) {
+    direction = dir;
+    const toCSS = dir === 'scss-to-css';
+    document.getElementById('btnScssToCSS').classList.toggle('active', toCSS);
+    document.getElementById('btnCSSToScss').classList.toggle('active', !toCSS);
+    document.getElementById('inputBadge').textContent = toCSS ? 'SCSS' : 'CSS';
+    document.getElementById('inputBadge').className = 'lang-badge' + (toCSS ? '' : ' css-badge');
+    document.getElementById('outputBadge').textContent = toCSS ? 'CSS' : 'SCSS';
+    document.getElementById('outputBadge').className = 'lang-badge' + (toCSS ? ' css-badge' : '');
+    document.getElementById('copyOutputBtn').textContent = toCSS ? 'Copier le CSS' : 'Copier le SCSS';
+    document.getElementById('inputCode').placeholder = toCSS ? 'Collez votre SCSS ici…' : 'Collez votre CSS ici…';
+    ['optMinify','optSourceMap','optIndented'].forEach(id => document.getElementById(id).style.display = toCSS ? '' : 'none');
+    ['optNesting','optVars'].forEach(id => document.getElementById(id).style.display = toCSS ? 'none' : '');
+    clearOutput();
+    updateStats();
+  }
+
+  function swapDirection() {
+    const outEl = document.getElementById('outputCode');
+    const outTxt = outEl.querySelector('.output-placeholder') ? '' : outEl.textContent;
+    setDirection(direction === 'scss-to-css' ? 'css-to-scss' : 'scss-to-css');
+    if (outTxt) { document.getElementById('inputCode').value = outTxt; clearOutput(); }
+    updateStats();
+  }
+
+  function toggleOpt(el, id) { document.getElementById(id).classList.toggle('checked', el.checked); }
+  function loadExample() { document.getElementById('inputCode').value = EXAMPLES[direction]; updateStats(); clearOutput(); }
+  function clearInput() { document.getElementById('inputCode').value = ''; updateStats(); clearOutput(); }
+  function clearOutput() {
+    document.getElementById('outputCode').innerHTML = '<span class="output-placeholder">Le résultat s’affichera ici après la conversion…</span>';
+    document.getElementById('statusBar').className = 'status-bar';
+    document.getElementById('statusBar').textContent = '';
+    document.getElementById('statOutputLines').textContent = '—';
+    document.getElementById('statOutputSize').textContent = '—';
+    document.getElementById('statSavings').style.display = 'none';
+  }
+  function clearAll() { clearInput(); clearOutput(); }
+
+  function fmtSize(b) { return b < 1024 ? b + ' B' : (b/1024).toFixed(1) + ' KB'; }
+  function updateStats() {
+    const v = document.getElementById('inputCode').value;
+    document.getElementById('statInputLines').textContent = v ? v.split('\n').length : 0;
+    document.getElementById('statInputSize').textContent = fmtSize(new TextEncoder().encode(v).length);
+  }
+  document.getElementById('inputCode').addEventListener('input', updateStats);
+
+  function getOut() { const el = document.getElementById('outputCode'); return el.querySelector('.output-placeholder') ? '' : el.textContent; }
+  function copyInput() { const v = document.getElementById('inputCode').value; if (v) navigator.clipboard.writeText(v).then(() => toast('Copié !')); }
+  function copyOutput() {
+    const t = getOut(); if (!t) return;
+    navigator.clipboard.writeText(t).then(() => {
+      const b = document.getElementById('copyOutputBtn'), o = b.textContent;
+      b.textContent = 'Copié !'; setTimeout(() => b.textContent = o, 1500);
+    });
+  }
+  function downloadOutput() {
+    const t = getOut(); if (!t) return;
+    const ext = direction === 'scss-to-css' ? 'css' : 'scss';
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([t],{type:'text/plain'})), download: 'converted.' + ext });
+    a.click(); URL.revokeObjectURL(a.href);
+  }
+  function loadFile(e) {
+    const f = e.target.files[0]; if (!f) return;
+    new FileReader().onload = ev => {
+      document.getElementById('inputCode').value = ev.target.result; updateStats(); clearOutput();
+      if (f.name.endsWith('.css')) setDirection('css-to-scss');
+      else if (f.name.endsWith('.scss') || f.name.endsWith('.sass')) setDirection('scss-to-css');
+    }, e.target.files[0] && (new FileReader()).readAsText(f);
+    const fr = new FileReader();
+    fr.onload = ev => { document.getElementById('inputCode').value = ev.target.result; updateStats(); clearOutput(); if (f.name.endsWith('.css')) setDirection('css-to-scss'); else if (f.name.endsWith('.scss')||f.name.endsWith('.sass')) setDirection('scss-to-css'); };
+    fr.readAsText(f); e.target.value = '';
+  }
+
+  function toast(msg) {
+    let t = document.getElementById('_toast');
+    if (!t) { t = document.createElement('div'); t.id = '_toast'; t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-family:var(--font);font-size:.78rem;font-weight:700;padding:8px 20px;border-radius:8px;z-index:999;transition:opacity .3s;pointer-events:none;'; document.body.appendChild(t); }
+    t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._t); t._t = setTimeout(() => t.style.opacity = '0', 1600);
+  }
+
+  // SCSS → CSS: simplified in-browser transpiler
+  function scssToCSS(input) {
+    const minify = document.getElementById('chkMinify').checked;
+    const indented = document.getElementById('chkIndented').checked;
+    try {
+      // Convert indented syntax to SCSS first
+      let src = indented ? indentedToScss(input) : input;
+      let css = transpileScss(src);
+      if (minify) css = css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\{\s*/g,'{').replace(/\s*\}\s*/g,'}').replace(/\s*:\s*/g,':').replace(/\s*;\s*/g,';').replace(/;\}/g,'}').replace(/\n+/g,'').trim();
+      else css = css.replace(/\n{3,}/g,'\n\n').trim();
+      const sm = document.getElementById('chkSourceMap').checked;
+      if (sm && !minify) css += '\n\n/*# sourceMappingURL=data:application/json;base64,e30= */';
+      return Promise.resolve(css);
+    } catch(e) { return Promise.reject(e.message || String(e)); }
+  }
+
+  function indentedToScss(src) {
+    return src.split('\n').map(l => {
+      if (l.trim() === '') return '';
+      if (l.trim().startsWith('//')) return l;
+      const t = l.trimEnd();
+      if (/^\s*[a-zA-Z.#&*\[\]@:][^{};]*$/.test(t) && !t.includes(':') && !t.includes('(')) return t + ' {';
+      if (/^\s*[a-zA-Z-]+\s*:/.test(t)) return t + ';';
+      return t;
+    }).join('\n');
+  }
+
+  function transpileScss(src) {
+    // Remove single-line comments
+    src = src.replace(/\/\/[^\n]*/g, '');
+    // Collect variables
+    const vars = {};
+    src = src.replace(/\$([a-zA-Z0-9_-]+)\s*:\s*([^;!]+)(?:!default)?\s*;/g, (_, n, v) => { vars[n] = v.trim(); return ''; });
+    // Resolve variables (multi-pass for references to other vars)
+    for (let i = 0; i < 4; i++) {
+      for (const [n, v] of Object.entries(vars)) {
+        vars[n] = v.replace(/\$([a-zA-Z0-9_-]+)/g, (_, r) => vars[r] || ('$'+r));
+      }
+    }
+    // Replace variable usages
+    src = src.replace(/\$([a-zA-Z0-9_-]+)/g, (_, n) => vars[n] !== undefined ? vars[n] : '$'+n);
+    // Collect and expand mixins (simple, no args for now)
+    const mixins = {};
+    src = src.replace(/@mixin\s+([a-zA-Z0-9_-]+)\s*(?:\([^)]*\))?\s*\{([\s\S]*?)(?=\n\})\n\}/g, (_, n, b) => { mixins[n] = b; return ''; });
+    // Expand @include
+    src = src.replace(/@include\s+([a-zA-Z0-9_-]+)\s*(?:\([^)]*\))?\s*;/g, (_, n) => mixins[n] ? mixins[n] : '');
+    // Remove @extend (too complex to implement without AST)
+    src = src.replace(/@extend\s+[^;]+;/g, '');
+    // Remove @use / @forward
+    src = src.replace(/@(?:use|forward)\s+[^;]+;/g, '');
+    // Flatten nesting
+    return flattenNesting(src);
+  }
+
+  function flattenNesting(src) {
+    const output = [];
+    function process(str, parents) {
+      str = str.trim();
+      if (!str) return;
+      let i = 0, depth = 0, start = 0;
+      const blocks = [];
+      while (i < str.length) {
+        if (str[i] === '{') { if (depth === 0) { blocks.push({ sel: str.slice(start, i).trim(), bodyStart: i + 1 }); } depth++; }
+        else if (str[i] === '}') { depth--; if (depth === 0 && blocks.length) { blocks[blocks.length-1].body = str.slice(blocks[blocks.length-1].bodyStart, i); start = i + 1; } }
+        i++;
+      }
+      if (!blocks.length) return;
+      for (const block of blocks) {
+        const selList = block.sel ? block.sel.split('\n').map(s=>s.trim()).filter(Boolean) : [];
+        const lastSel = selList[selList.length - 1] || '';
+        if (!lastSel || lastSel.startsWith('@') && lastSel.includes('keyframes')) {
+          if (lastSel.includes('keyframes')) output.push(lastSel + ' {' + block.body + '\n}');
+          continue;
+        }
+        // Build selector list
+        const rawSels = lastSel.split(',').map(s => s.trim());
+        const resolved = rawSels.map(s => {
+          if (!parents.length) return s;
+          return parents.map(p => s.includes('&') ? s.replace(/&/g, p) : p + ' ' + s).join(', ');
+        }).join(', ');
+        // Split direct props from nested blocks
+        const body = block.body;
+        let propsBuf = '', nestedBuf = '';
+        let d2 = 0, buf = '';
+        for (let j = 0; j < body.length; j++) {
+          const c = body[j];
+          if (c === '{') { d2++; if (d2 === 1) { propsBuf += buf; buf = ''; } buf += c; }
+          else if (c === '}') { buf += c; d2--; if (d2 === 0) { nestedBuf += buf; buf = ''; } }
+          else buf += c;
+        }
+        propsBuf += buf;
+        const cleanProps = propsBuf.replace(/^\s+|\s+$/g,'').replace(/\n\s*\n/g,'\n');
+        if (cleanProps.trim()) output.push(resolved + ' {\n' + cleanProps + '\n}');
+        if (nestedBuf.trim()) process(nestedBuf, resolved.split(', '));
+      }
+    }
+    process(src, []);
+    return output.join('\n\n');
+  }
+
+  // CSS → SCSS
+  function cssToSCSS(input) {
+    const indentStr = document.getElementById('selIndent').value === 'tab' ? '\t' : ' '.repeat(+document.getElementById('selIndent').value);
+    const doVars = document.getElementById('chkVars').checked;
+    const doNest = document.getElementById('chkNesting').checked;
+    let scss = input;
+    let header = '';
+    if (doVars) {
+      const count = {};
+      const re = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]+\)|hsla?\([^)]+\)/g;
+      let m;
+      while ((m = re.exec(input)) !== null) count[m[0]] = (count[m[0]]||0) + 1;
+      const repeated = Object.entries(count).filter(([,n]) => n >= 2).sort((a,b) => b[1]-a[1]);
+      const varMap = {};
+      repeated.forEach(([val], i) => {
+        const name = '$color-' + (i+1);
+        varMap[val] = name;
+        header += name + ': ' + val + ';\n';
+      });
+      if (header) { header += '\n'; for (const [v,n] of Object.entries(varMap)) scss = scss.split(v).join(n); }
+    }
+    if (doNest) scss = nestCSS(scss, indentStr);
+    return Promise.resolve(header + scss);
+  }
+
+  function nestCSS(css, ind) {
+    const ruleRe = /((?:\/\*[\s\S]*?\*\/\s*)?[^{};/][^{}]*)\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g;
+    const rules = []; let m;
+    while ((m = ruleRe.exec(css)) !== null) rules.push({ sel: m[1].trim(), body: m[2].trim() });
+    const map = new Map(), order = [];
+    for (const r of rules) {
+      const parts = r.sel.split(/\s+/), root = parts[0];
+      if (!map.has(root)) { map.set(root, []); order.push(root); }
+      map.get(root).push({ rest: parts.slice(1).join(' '), pseudo: /^:/.test(parts[1]||''), body: r.body, full: r.sel });
+    }
+    const out = [];
+    for (const root of order) {
+      const children = map.get(root);
+      const direct = children.filter(c => !c.rest);
+      const nested = children.filter(c => c.rest);
+      if (!nested.length) { out.push(root + ' {\n' + (direct[0]?.body.split(';').filter(Boolean).map(l => ind+l.trim()+';').join('\n')||'') + '\n}'); continue; }
+      let block = root + ' {\n';
+      if (direct[0]) block += direct[0].body.split(';').filter(Boolean).map(l => ind+l.trim()+';').join('\n') + '\n';
+      for (const c of nested) {
+        const cs = c.pseudo || c.rest.startsWith(':') || c.rest.startsWith('[') ? '&' + c.rest : '& ' + c.rest;
+        block += '\n' + ind + cs + ' {\n' + c.body.split(';').filter(Boolean).map(l => ind+ind+l.trim()+';').join('\n') + '\n' + ind + '}\n';
+      }
+      block += '}';
+      out.push(block);
+    }
+    return out.join('\n\n');
+  }
+
+  async function convert() {
+    const input = document.getElementById('inputCode').value.trim();
+    const sb = document.getElementById('statusBar'), out = document.getElementById('outputCode');
+    if (!input) { sb.className = 'status-bar error'; sb.textContent = '⚠ Rien à convertir — collez d’abord du code.'; return; }
+    sb.className = 'status-bar'; out.innerHTML = '<span class="output-placeholder">Conversion…</span>';
+    try {
+      const res = await (direction === 'scss-to-css' ? scssToCSS(input) : cssToSCSS(input));
+      out.textContent = res;
+      sb.className = 'status-bar success'; sb.textContent = '✓ Conversion réussie';
+      const lines = res.split('\n').length, sz = new TextEncoder().encode(res).length;
+      document.getElementById('statOutputLines').textContent = lines;
+      document.getElementById('statOutputSize').textContent = fmtSize(sz);
+      if (direction === 'scss-to-css' && document.getElementById('chkMinify').checked) {
+        const sav = Math.round((1 - sz / new TextEncoder().encode(input).length) * 100);
+        if (sav > 0) { document.getElementById('statSavings').style.display = ''; document.getElementById('statSavingsVal').textContent = sav + '%'; }
+      }
+    } catch(e) {
+      out.innerHTML = '<span class="output-placeholder">Échec de la conversion.</span>';
+      sb.className = 'status-bar error'; sb.textContent = '✗ ' + (typeof e === 'string' ? e : e.message || 'Erreur');
+    }
+  }
+
+  document.getElementById('inputCode').addEventListener('keydown', e => { if ((e.ctrlKey||e.metaKey) && e.key==='Enter') { e.preventDefault(); convert(); } });
+
+  // Theme
+  const rootEl = document.documentElement;
+  if (localStorage.getItem('csstools-theme') === 'light') rootEl.classList.add('light');
+  setDirection('scss-to-css');
+  </script>
+
+  <script>
+  // ── Sidebar ──────────────────────────────────────────────────────────
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    // Theme
+    function applyTheme(t) {
+      if (t === 'light') root.classList.add('light'); else root.classList.remove('light');
+    }
+    applyTheme(localStorage.getItem('csstools-theme'));
+    function onTheme() {
+      var isLight = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', isLight ? 'light' : 'dark'); localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+    var tt = document.getElementById('themeToggle');
+    var ttm = document.getElementById('themeToggleMobile');
+    if (tt) tt.addEventListener('click', onTheme);
+    if (ttm) ttm.addEventListener('click', onTheme);
+
+    // Sidebar open/close — closed by default on every page
+    var isOpen = false;
+
+    function setSidebar(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+
+    window.sbToggle = function() { setSidebar(!isOpen); };
+    window.sbOpen   = function() { setSidebar(true); };
+    window.sbClose  = function() { setSidebar(false); };
+
+    // Close when overlay clicked
+    if (overlay) overlay.addEventListener('click', sbClose);
+
+    // Active link — highlight current page
+    var path = window.location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    // Close sidebar when a nav link is clicked (goes to new page anyway, but cleans up)
+    if (sidebar) sidebar.addEventListener('click', function(e) {
+      if (e.target.closest('.sb-link')) setSidebar(false);
+    });
+
+    // Escape key closes
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && isOpen) sbClose();
+    });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de transitions CSS et guide complet | CSSTools.io</title>
+  <meta name="description" content="Générez visuellement des transitions CSS. Guide complet sur les fonctions de temporisation, 10 motifs concrets et des conseils de performance.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="css-transition.html">
+  <link rel="alternate" hreflang="x-default" href="css-transition.html">
+  <link rel="alternate" hreflang="en" href="css-transition.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/css-transition">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/css-transition">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/css-transition">
+  <meta property="og:title" content="Générateur de transitions CSS et guide complet | CSSTools.io">
+  <meta property="og:description" content="Générez visuellement des transitions CSS. Guide complet sur les fonctions de temporisation, 10 motifs concrets et des conseils de performance.">
+  <meta property="og:image" content="https://csstools.io/OgImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/css-transition">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="css transitions, css transition generator, transition timing function, css hover transition, ease-in-out css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="fonts.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0; --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace; }
+    :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; }
+    .skip-link:focus { top: 0; }
+
+    .app { display: grid; grid-template-columns: 290px 1fr; gap: 0; flex: 1; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+    .main-area { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+    h1.section-label { font-size: 0.8rem; color: var(--text); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .sec-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; display: block; }
+    .control-val { font-family: var(--mono); font-size: 0.73rem; color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="color"] { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: none; padding: 0; }
+    .prop-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    select.ctrl-select { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.75rem; padding: 6px 8px; border-radius: 7px; outline: none; cursor: pointer; width: 100%; margin-bottom: 10px; }
+    select.ctrl-select:focus { border-color: var(--accent); }
+    .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 4px; }
+    .preset-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.68rem; font-weight: 600; padding: 10px 8px; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .preview-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 40px; min-height: 280px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+    .preview-box::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(124,111,255,0.06), transparent 50%), radial-gradient(circle at 80% 30%, rgba(255,111,176,0.06), transparent 50%); pointer-events: none; }
+    .code-output { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .copy-btn { background: var(--accent); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .copy-btn:hover { background: var(--accent2); }
+    .copy-btn.copied { background: #2ecc71; }
+    .code-block { padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; color: #a8b8ff; white-space: pre-wrap; word-break: break-all; line-height: 1.6; background: var(--bg); min-height: 80px; }
+    @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { max-height: none; position: static; border-right: none; border-bottom: 1px solid var(--border); } }
+    @media (max-width: 768px) { .main-area { padding: 18px 14px; } }
+
+    .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 28px; }
+    .info-inner { max-width: 900px; margin: 0 auto; }
+    .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+    .info-inner h4 { font-size: 0.88rem; font-weight: 700; margin: 20px 0 8px; color: var(--text); }
+    .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+    .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .info-inner pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; white-space: pre; }
+    .info-inner ul, .info-inner ol { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; padding-left: 22px; margin-bottom: 20px; }
+    .info-inner li { margin-bottom: 6px; }
+    .info-inner strong { color: var(--text); }
+    .info-inner table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+    .info-inner th { text-align: left; padding: 9px 12px; background: var(--surface2); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--border); }
+    .info-inner td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text); }
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; }
+    .faq-item[open] summary::after { content: '-'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .last-updated-badge { text-align: center; padding: 10px; font-size: 0.7rem; color: var(--muted); font-weight: 500; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+    .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-size: 0.8rem; transition: color 0.15s; display: flex; align-items: center; gap: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--text); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+    .preview-el { width:80px; height:80px; border-radius:12px; background:var(--accent); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:0.75rem; cursor:pointer; position:relative; z-index:1; user-select:none; }
+    /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+    <div class="sb-body">
+      <div class="sb-section-label">Outils</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <a href="css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">⌒</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊡</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">↕</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+      <a href="https://csstools.io/privacy" class="sb-link" data-path="/privacy"><span class="sb-icon">🔒</span><span>Confidentialité</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="section-label">Générateur de transitions CSS</h1>
+        <span class="sec-label">Propriété</span>
+        <select class="ctrl-select" id="tProp" onchange="updateTransition()">
+          <option value="transform">transform</option>
+          <option value="opacity">opacity</option>
+          <option value="background-color">background-color</option>
+          <option value="box-shadow">box-shadow</option>
+          <option value="border-radius">border-radius</option>
+          <option value="filter">filter</option>
+        </select>
+        <span class="sec-label">Durée</span>
+        <div class="prop-row">
+          <input type="range" min="50" max="2000" value="300" id="tDuration" oninput="updateTransition()">
+          <span class="control-val" id="tDurationVal">300ms</span>
+        </div>
+        <span class="sec-label">Fonction de temporisation</span>
+        <select class="ctrl-select" id="tEasing" onchange="updateTransition()">
+          <option value="ease">ease</option>
+          <option value="ease-in">ease-in</option>
+          <option value="ease-out">ease-out</option>
+          <option value="ease-in-out">ease-in-out</option>
+          <option value="linear">linear</option>
+          <option value="cubic-bezier(0.34, 1.56, 0.64, 1)">Ressort</option>
+          <option value="cubic-bezier(0.16, 1, 0.3, 1)">Expo Out</option>
+          <option value="cubic-bezier(0.87, 0, 0.13, 1)">Expo In-Out</option>
+          <option value="cubic-bezier(0.68, -0.55, 0.265, 1.55)">Back In-Out</option>
+          <option value="steps(5, end)">Étapes (5)</option>
+        </select>
+        <span class="sec-label">Délai</span>
+        <div class="prop-row">
+          <input type="range" min="0" max="1000" value="0" id="tDelay" oninput="updateTransition()">
+          <span class="control-val" id="tDelayVal">0ms</span>
+        </div>
+        <span class="sec-label">Préréglages</span>
+        <div class="presets-grid" id="transPresets"></div>
+      </aside>
+      <div class="main-area">
+        <div class="preview-box" id="transPreviewBox">
+          <div class="preview-el" id="transEl">Survolez-moi</div>
+        </div>
+        <div class="code-output">
+          <div class="code-header">
+            <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">CSS généré</span>
+            <button class="copy-btn" id="copyBtn" onclick="copyTrans()">Copier le code</button>
+          </div>
+          <div class="code-block" id="transCode"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Transitions CSS — Guide de référence complet</h2>
+      <p>Une transition CSS est l’un des outils les plus puissants de la boîte à outils d’un développeur front-end. Quand la valeur d’une propriété CSS change — parce que l’utilisateur a survolé un élément, qu’une classe a été basculée en JavaScript ou qu’un champ a reçu le focus —, le navigateur applique normalement ce changement instantanément. Une transition intercepte ce changement et anime le passage de l’ancienne valeur à la nouvelle sur une durée définie, pour un retour visuel fluide et professionnel sans une seule ligne de JavaScript d’animation.</p>
+
+      <p>Le modèle mental est simple : vous déclarez sur un élément quelles propriétés doivent s'animer, combien de temps l'animation doit durer, quelle courbe d'accélération elle doit suivre et s'il doit y avoir un délai avant son démarrage. Le navigateur gère automatiquement toute l'interpolation image par image, en s'appuyant sur le GPU pour les propriétés composées comme transform et opacity, ce qui explique pourquoi ces deux propriétés sont la référence en matière d'animation performante.</p>
+
+      <h3>Comment fonctionne la propriété transition</h3>
+      <p>La propriété raccourcie <code>transition</code> regroupe quatre sous-propriétés en une seule déclaration. Vous pouvez cibler plusieurs propriétés en les séparant par des virgules, et chaque valeur séparée par une virgule peut avoir sa propre durée, sa propre courbe d'accélération et son propre délai. C'est bien préférable à <code>transition: all</code>, qui oblige le navigateur à vérifier chaque propriété CSS à chaque image : un piège de performance qui provoque un travail de rendu inutile, même pour des propriétés que vous ne modifiez jamais.</p>
+
+      <p>Les quatre sous-propriétés sont <code>transition-property</code> (la valeur CSS à animer), <code>transition-duration</code> (la durée), <code>transition-timing-function</code> (la courbe d'accélération) et <code>transition-delay</code> (le temps d'attente avant le démarrage). Le délai est particulièrement utile pour décaler des effets : vous pouvez faire apparaître les éléments d'une liste les uns après les autres en donnant à chacun un délai progressivement plus long, tout en utilisant la même classe CSS de base.</p>
+
+      <h3>La fonction de temporisation fait toute la personnalité</h3>
+      <p>Si la durée détermine le temps que dure une animation, la fonction de timing détermine son ressenti. Deux animations de même durée mais avec des fonctions de timing différentes donnent une impression totalement différente. <code>ease-out</code> — qui démarre vite puis ralentit — imite le comportement physique d'un objet qui arrive et se stabilise, ce qui paraît naturel pour des éléments qui entrent à l'écran. <code>ease-in</code> — qui démarre lentement puis accélère — reproduit un objet qui prend de l'élan avant de partir, ce qui convient aux sorties. <code>ease-in-out</code> est symétrique et fonctionne bien pour les transitions entre deux états équivalents, comme l'ouverture d'un panneau. <code>linear</code> paraît mécanique et robotique, ce qui est justement ce qu'il faut pour des barres de progression qui représentent une progression réelle mesurée plutôt qu'un effet de mouvement.</p>
+
+      <p>Les raccourcis par mot-clé ne sont que des alias pratiques de valeurs <code>cubic-bezier()</code>. Toute la puissance apparaît lorsque vous définissez votre propre courbe : un dépassement de type ressort avec une valeur Y supérieure à 1.0, ou un effet d'anticipation avec une valeur Y négative. L'<a href="../cubic-bezier/cubic-bezier.html">outil Cubic Bezier</a> de ce site vous permet de construire et de prévisualiser n'importe quelle courbe personnalisée.</p>
+
+      <h3>Quelles propriétés peut-on réellement animer en transition ?</h3>
+      <p>Toutes les propriétés CSS ne prennent pas en charge l'interpolation. Une propriété doit avoir des valeurs entre lesquelles le navigateur peut calculer des étapes intermédiaires. Les valeurs numériques, les couleurs, les longueurs et les pourcentages sont interpolables. Les valeurs discrètes comme <code>display</code>, <code>visibility</code> (en partie) et <code>font-family</code> ne le sont pas : le navigateur ne peut pas calculer de valeur intermédiaire entre <code>block</code> et <code>none</code>, par exemple.</p>
+
+      <p>La performance compte autant que la compatibilité. Le pipeline de rendu du navigateur comporte trois étapes : mise en page (layout), peinture (paint) et composition (composite). Déclencher un recalcul de la mise en page à chaque image, ce qui arrive quand on anime <code>width</code>, <code>height</code>, <code>top</code> ou <code>left</code>, coûte cher et provoque des saccades sur les appareils peu puissants. Déclencher la peinture, comme avec <code>background-color</code>, <code>box-shadow</code> ou <code>border-color</code>, est acceptable mais reste plus lourd que l'idéal. Seuls <code>transform</code> et <code>opacity</code> sont entièrement gérés par la couche de composition du GPU, ce qui signifie qu'ils s'animent à pleine fréquence d'images sans aucun impact sur la mise en page ni la peinture. C'est pourquoi les bonnes pratiques d'animation consistent presque toujours à exprimer le mouvement avec <code>transform: translate()</code> plutôt qu'avec des propriétés de position, et l'apparition ou la disparition avec <code>opacity</code> plutôt qu'avec <code>display</code>.</p>
+
+      <h3>L'astuce de la visibilité pour masquer des éléments</h3>
+      <p>L'un des défis les plus courants des transitions est de faire disparaître un élément en douceur. Définir <code>display: none</code> le retire instantanément du document : on ne peut pas faire de transition depuis ou vers cette valeur. La solution consiste à combiner <code>opacity</code> et <code>visibility</code>. La propriété <code>visibility</code> accepte un délai de transition, ce qui permet de garder l'élément visuellement opaque jusqu'à la fin du fondu, puis de le rendre non interactif. À l'affichage, les deux transitions se déclenchent immédiatement, sans délai. Au masquage, la transition d'opacité s'exécute d'abord, et le changement de visibilité ne se produit qu'une fois celle-ci terminée.</p>
+
+      <h3>Décalage en cascade avec transition-delay</h3>
+      <p>Le décalage en cascade (staggering), qui consiste à animer plusieurs éléments l'un après l'autre plutôt que tous en même temps, rend une interface plus dynamique et plus vivante. La technique est simple : appliquez la même transition de base à un ensemble d'éléments, puis donnez à chacun un <code>transition-delay</code> de plus en plus long à l'aide de sélecteurs <code>:nth-child</code>. Lorsque la classe du parent est basculée, les enfants s'animent les uns après les autres. L'astuce essentielle est que le délai dans le sens inverse (masquage) doit généralement suivre l'ordre inverse : le dernier élément doit partir en premier. Cela nécessite soit d'inverser les délais dans l'état fermé, soit d'utiliser JavaScript pour retirer la classe et laisser le navigateur inverser naturellement.</p>
+
+      <h3>Délai négatif — démarrer au milieu de l'animation</h3>
+      <p>Une valeur négative de <code>transition-delay</code> indique au navigateur de démarrer la transition comme si elle tournait déjà depuis cette durée. Une valeur de <code>-300ms</code> signifie que l’animation démarre à la marque des 300ms plutôt qu’à 0. C’est utile pour les états de chargement, quand vous voulez qu’un élément apparaisse déjà en mouvement, ou pour donner l’impression qu’une séquence a commencé avant le chargement de la page.</p>
+
+      <h3>La technique FLIP</h3>
+      <p>FLIP (First, Last, Invert, Play) est un schéma pour animer des changements de mise en page qui nécessiteraient sinon d’appliquer une transition à des propriétés coûteuses. Vous enregistrez la position de l’élément avant le changement (First), appliquez le changement (Last), calculez la différence et appliquez son inverse sous forme de transformation (Invert), puis retirez cet inverse pour que le navigateur anime jusqu’à la position finale (Play). Le résultat est une animation de transformation fluide, composée par le GPU, même si la mise en page sous-jacente a changé. C’est ainsi que des frameworks comme React Spring et Framer Motion obtiennent des animations fluides de réorganisation de listes.</p>
+
+      <h3>Performances et will-change</h3>
+      <p>La propriété <code>will-change</code> est une indication donnée au navigateur qu'un élément est sur le point d'être animé, ce qui lui permet de promouvoir cet élément dans sa propre couche de composition GPU avant le début de l'animation. Cela élimine le délai de promotion qui peut faire apparaître la première image d'une animation avec un léger retard. Cette propriété doit être utilisée avec parcimonie : chaque couche promue consomme de la mémoire GPU, et tout promouvoir va à l'encontre du but recherché. Appliquez-la uniquement aux éléments qui s'animent fréquemment ou lors d'une interaction de l'utilisateur, et retirez-la par programmation une fois l'animation terminée, via un écouteur d'événement <code>transitionend</code>.</p>
+
+      <h3>Accessibilité et prefers-reduced-motion</h3>
+      <p>Les personnes souffrant de troubles vestibulaires, de migraines ou d'une sensibilité au mouvement peuvent ressentir une véritable gêne physique face aux animations à l'écran. Les systèmes d'exploitation exposent un réglage d'accessibilité « Réduire les animations », interrogeable via la media query <code>prefers-reduced-motion</code>. Le critère de succès WCAG 2.1 2.3.3 exige que le mouvement déclenché par une interaction puisse être désactivé. L'implémentation la plus simple consiste à mettre à zéro toutes les durées de transition et d'animation pour les utilisateurs qui préfèrent un mouvement réduit, ce qui rend les changements instantanés. Des implémentations plus réfléchies conservent les transitions d'opacité subtiles (que la plupart de ces utilisateurs tolèrent) tout en supprimant le mouvement spatial.</p>
+
+      <h3>Transitions et animations CSS</h3>
+      <p>Les transitions et les animations CSS résolvent des problèmes différents. Les transitions sont toujours déclenchées par un changement d'état et animent entre exactement deux états : la valeur initiale et la valeur finale. Elles s'inversent automatiquement lorsque le changement d'état s'inverse. Elles ne nécessitent aucune déclaration <code>@keyframes</code>. Les animations CSS, en revanche, peuvent boucler, définir plusieurs keyframes intermédiaires, s'exécuter automatiquement au chargement de la page sans aucun déclencheur d'interaction, et utiliser <code>animation-fill-mode</code> pour conserver l'état final une fois terminées. La règle pratique : utilisez les transitions pour le retour d'état de l'interface (effets au survol, anneaux de focus, états de bascule, ouverture de tiroirs) et les animations CSS pour tout ce qui doit s'exécuter automatiquement, boucler ou passer par plus de deux états.</p>
+
+      <div class="faq-list">
+        <details class="faq-item"><summary>Pourquoi ma transition CSS ne fonctionne-t-elle pas ?</summary><div class="faq-body"><p>Les quatre causes les plus courantes : (1) la déclaration <code>transition</code> se trouve sur l'état hover/active plutôt que sur l'élément de base : c'est l'élément de base qui doit déclarer la transition pour qu'elle s'inverse en douceur. (2) La propriété n'est pas interpolable : <code>display</code>, <code>z-index</code> sur des éléments non positionnés et les valeurs de <code>background-image</code> en dégradé ne peuvent pas faire l'objet d'une transition. (3) Les deux états ont des valeurs calculées identiques. (4) La <code>transition-duration</code> est absente ou vaut 0s par défaut.</p></div></details>
+        <details class="faq-item"><summary>Quelle est la différence entre transition-delay et animation-delay ?</summary><div class="faq-body"><p>Les deux retardent le début de l’animation, mais <code>transition-delay</code> retarde le déclenchement de la transition (par ex. du survol jusqu’au début de l’animation), tandis que <code>animation-delay</code> retarde le début de l’animation par keyframes à partir du chargement de l’élément ou de l’application de la classe. Les valeurs négatives fonctionnent dans les deux cas — un <code>transition-delay</code> négatif démarre la transition en cours de route, et un <code>animation-delay</code> négatif démarre l’animation comme si elle tournait déjà depuis cette durée.</p></div></details>
+        <details class="faq-item"><summary>Puis-je appliquer une transition à des dégradés en background-image ?</summary><div class="faq-body"><p>Non — les valeurs de dégradé CSS sont techniquement des valeurs de <code>background-image</code>, et les images ne sont pas interpolables. Le navigateur ne peut pas calculer un point intermédiaire entre deux déclarations de dégradé. La solution de contournement : superposer un pseudo-élément avec le nouveau dégradé derrière ou au-dessus de l'arrière-plan actuel, et faire passer son opacité de 0 à 1. Cela donne visuellement l'effet d'une transition de dégradé sans interpoler réellement les valeurs du dégradé.</p></div></details>
+        <details class="faq-item"><summary>Comment faire passer un élément de display:none à visible avec une transition ?</summary><div class="faq-body"><p>Impossible — les changements de display sont instantanés. Utilisez le schéma opacity et visibility : définissez <code>opacity: 0; visibility: hidden</code> et animez les deux, avec un délai correspondant sur visibility pour le sens de masquage, afin que l'élément ne devienne non interactif qu'après son fondu de sortie. Pour un repli en hauteur, utilisez <code>max-height: 0</code> en transition vers une max-height supérieure au contenu.</p></div></details>
+        <details class="faq-item"><summary>Quelle durée utiliser ?</summary><div class="faq-body"><p>Les recommandations de Material Design 3 de Google préconisent 100 à 200 ms pour les petits changements d’état de composants (appuis de boutons, interrupteurs, anneaux de focus), 250 à 400 ms pour les transitions moyennes (cartes qui se déploient, panneaux qui glissent) et 400 à 600 ms pour les transitions plein écran. En dessous de 100 ms, c’est imperceptible. Au-delà de 500 ms, cela devient lent pour les interactions répétées, comme survoler plusieurs boutons à la suite. Testez toujours avec la réduction des animations activée, pour les utilisateurs qui en ont besoin.</p></div></details>
+        <details class="faq-item"><summary>Faut-il utiliser des transitions ou des bibliothèques d'animation JavaScript ?</summary><div class="faq-body"><p>Les transitions CSS sont idéales pour les changements d’état discrets déclenchés par un changement de classe ou d’attribut : effets au survol, anneaux de focus, interrupteurs, tiroirs coulissants, ouverture de modales. Les bibliothèques d’animation JavaScript comme GSAP ou Motion One sont préférables quand il faut séquencer plusieurs éléments, simuler de la physique, orchestrer des animations complexes ou lier l’animation au défilement. Pour la plupart des finitions d’interface, les transitions CSS sont plus simples, plus performantes et ne demandent aucune dépendance.</p></div></details>
+      </div>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-08-21">août 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span class="tool-icon">◈</span><span>Dégradé</span></a></li>
+        <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon">▥</span><span>Bordure dégradée</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon">◑</span><span>Drop Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon">T</span><span>Text Shadow</span></a></li>
+        <li><a href="../css-filter/css-filter.html"><span class="tool-icon">◐</span><span>Filtres CSS</span></a></li>
+        <li><a href="../clip-path/clip-path.html"><span class="tool-icon">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection">🎨 Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog">📝 Blog</a></li>
+        <li><a href="https://csstools.io/privacy">🔒 Confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml">🗺 Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io</span>
+      <div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div>
+    </div>
+  </footer>
+
+
+  <script>
+
+  var TRANS_PRESETS = [
+    {name:'Bouton surélevé',  prop:'transform',       dur:160, ease:'ease-out',                            delay:0},
+    {name:'Fondu',         prop:'opacity',          dur:250, ease:'ease',                                delay:0},
+    {name:'Glissement doux', prop:'transform',        dur:320, ease:'cubic-bezier(0.4, 0, 0.2, 1)',       delay:0},
+    {name:'Rebond élastique',   prop:'transform',        dur:400, ease:'cubic-bezier(0.34, 1.56, 0.64, 1)',  delay:0},
+    {name:'Changement de couleur',   prop:'background-color', dur:200, ease:'ease',                                delay:0},
+    {name:'Apparition lente',  prop:'opacity',          dur:600, ease:'ease-in-out',                         delay:100},
+    {name:'Vif',       prop:'transform',        dur:100, ease:'cubic-bezier(0, 0, 0.1, 1)',          delay:0},
+    {name:'Expo Out',     prop:'transform',        dur:500, ease:'cubic-bezier(0.16, 1, 0.3, 1)',       delay:0},
+    {name:'Rebondissant',       prop:'transform',        dur:400, ease:'cubic-bezier(0.68, -0.55, 0.265, 1.55)', delay:0},
+    {name:'Fondu retardé', prop:'opacity',          dur:300, ease:'ease',                                delay:200},
+  ];
+
+  function renderTransPresets() {
+    var grid = document.getElementById('transPresets');
+    grid.innerHTML = TRANS_PRESETS.map(function(p, i) {
+      return '<button class="preset-btn" onclick="applyTransPreset(' + i + ')">' + p.name + '</button>';
+    }).join('');
+  }
+
+  function applyTransPreset(i) {
+    var p = TRANS_PRESETS[i];
+    document.getElementById('tProp').value    = p.prop;
+    document.getElementById('tDuration').value = String(p.dur);
+    document.getElementById('tDelay').value   = String(p.delay);
+    document.getElementById('tEasing').value  = p.ease;
+    updateTransition();
+  }
+
+  function updateTransition() {
+    var prop  = document.getElementById('tProp').value;
+    var dur   = document.getElementById('tDuration').value;
+    var ease  = document.getElementById('tEasing').value;
+    var delay = document.getElementById('tDelay').value;
+    document.getElementById('tDurationVal').textContent = dur + 'ms';
+    document.getElementById('tDelayVal').textContent    = delay + 'ms';
+    var el = document.getElementById('transEl');
+    el.style.transition = prop + ' ' + dur + 'ms ' + ease + (parseInt(delay) > 0 ? ' ' + delay + 'ms' : '');
+    var delayStr = parseInt(delay) > 0 ? ' ' + delay + 'ms' : '';
+    document.getElementById('transCode').textContent =
+      '.element {\n  transition: ' + prop + ' ' + dur + 'ms ' + ease + delayStr + ';\n}';
+  }
+
+  var transEl = document.getElementById('transEl');
+  transEl.addEventListener('mouseenter', function() {
+    var prop = document.getElementById('tProp').value;
+    if (prop === 'transform')          transEl.style.transform     = 'scale(1.2) translateY(-6px)';
+    else if (prop === 'opacity')       transEl.style.opacity       = '0.2';
+    else if (prop === 'background-color') transEl.style.background = '#ff6fb0';
+    else if (prop === 'border-radius') transEl.style.borderRadius  = '50%';
+    else if (prop === 'box-shadow')    transEl.style.boxShadow     = '0 16px 40px rgba(124,111,255,0.6)';
+    else if (prop === 'filter')        transEl.style.filter        = 'hue-rotate(90deg) brightness(1.3)';
+  });
+  transEl.addEventListener('mouseleave', function() {
+    transEl.style.cssText = '';
+    var dur   = document.getElementById('tDuration').value;
+    var ease  = document.getElementById('tEasing').value;
+    var prop  = document.getElementById('tProp').value;
+    var delay = document.getElementById('tDelay').value;
+    transEl.style.transition = prop + ' ' + dur + 'ms ' + ease + (parseInt(delay) > 0 ? ' ' + delay + 'ms' : '');
+  });
+
+  function copyTrans() {
+    navigator.clipboard.writeText(document.getElementById('transCode').textContent).then(function() {
+      var btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copié !'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+
+  renderTransPresets();
+  updateTransition();
+  </script>
+    <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

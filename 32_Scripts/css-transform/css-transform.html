@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de transformations CSS — Rotation, échelle, inclinaison et 3D</title>
+    <meta name="description" content="Construisez visuellement des valeurs de transform CSS. Combinez rotate, scale, skew, translate et la perspective 3D — génère la chaîne de la propriété transform, prête à copier.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="css-transform.html">
+  <link rel="alternate" hreflang="x-default" href="css-transform.html">
+  <link rel="alternate" hreflang="en" href="css-transform.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/css-transform">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/css-transform">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/css-transform">
+                                                    <meta property="og:title" content="Générateur de transformations CSS — Rotation, échelle, inclinaison et 3D">
+    <meta property="og:description" content="Construisez visuellement des valeurs de transform CSS. Combinez rotate, scale, skew, translate et la perspective 3D — copiez la propriété transform instantanément.">
+    <meta property="og:image" content="https://csstools.io/MetaImage.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csstools.io/css-transform">
+    <meta property="og:site_name" content="CSSTools.io">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Générateur de transformations CSS — Rotation, échelle, inclinaison et 3D">
+    <meta name="twitter:description" content="Construisez visuellement des valeurs de transform CSS. Combinez rotate, scale, skew, translate et la perspective 3D — copiez la propriété transform instantanément.">
+    <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+    <meta name="keywords" content="css transform generator, css rotate, css scale, css skew, css translate, transform property">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="fonts.css" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CSS Transform Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Visual CSS transform generator. Combine rotate, scale, skew and translate with live preview and instant code copy.",
+      "url": "https://csstools.io/css-transform"
+    }
+    </script>
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d;
+        --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0;
+        --font: "Syne", sans-serif; --mono: "DM Mono", monospace;
+      }
+      :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+      :root.light header { background: rgba(255,255,255,0.88); }
+      body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; }
+      .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; transition: top 0.2s; }
+      .skip-link:focus { top: 0; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+      .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      main { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: calc(100vh - 70px); }
+      .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
+      .section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+      .control-group { display: flex; flex-direction: column; gap: 14px; }
+      .control-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .control-name { font-size: 0.75rem; font-weight: 600; color: var(--muted); min-width: 70px; }
+      .control-val { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); min-width: 52px; text-align: right; }
+      input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 4px; background: var(--border); outline: none; cursor: pointer; }
+      input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 2px solid #fff; cursor: pointer; }
+      .reset-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: all 0.18s; letter-spacing: 0.04em; width: 100%; }
+      .reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .origin-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+      .origin-btn { background: var(--surface2); border: 2px solid var(--border); border-radius: 7px; padding: 7px 4px; cursor: pointer; transition: all 0.15s; font-size: 0.62rem; font-weight: 700; color: var(--muted); text-align: center; font-family: var(--font); }
+      .origin-btn:hover { border-color: var(--accent); color: var(--text); }
+      .origin-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+      .preview-panel { display: flex; flex-direction: column; }
+      .preview-box { flex: 1; min-height: 320px; display: flex; align-items: center; justify-content: center; background: var(--bg); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+      .preview-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 40px 40px; opacity: 0.4; }
+      .preview-element { width: 120px; height: 80px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: #fff; letter-spacing: 0.04em; position: relative; z-index: 1; transition: transform 0.15s ease; }
+      .preview-origin { position: absolute; width: 10px; height: 10px; background: var(--accent2); border-radius: 50%; z-index: 2; transform: translate(-50%, -50%); pointer-events: none; }
+      .code-section { background: var(--surface); border-top: 1px solid var(--border); padding: 20px 24px; }
+      .code-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .copy-btn { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 7px 16px; border-radius: 8px; cursor: pointer; transition: opacity 0.15s; letter-spacing: 0.04em; }
+      .copy-btn:hover { opacity: 0.88; }
+      .code-block { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; font-family: var(--mono); font-size: 0.8rem; color: #a8b8ff; white-space: pre; overflow-x: auto; min-height: 80px; line-height: 1.7; }
+      .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 32px; }
+      .info-inner { max-width: 760px; }
+      .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+      .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+      .info-inner p { font-size: 0.86rem; color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+      .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+      .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .info-inner ol, .info-inner ul { padding-left: 1.4em; }
+      .info-inner li { font-size: 0.86rem; color: var(--muted); line-height: 1.8; margin-bottom: 6px; }
+      pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; line-height: 1.7; }
+      .faq-list { max-width: 760px; margin: 8px 0 24px; }
+      .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+      .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; }
+      .faq-item[open] summary::after { content: '−'; }
+      .faq-item summary:hover { color: var(--accent); }
+      .faq-body { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+      .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+      .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+      .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .last-updated-badge { text-align: center; padding: 10px; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); }
+      footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; }
+      .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+      .f-logo { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+      .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+      .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+      .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+      .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+      .footer-links a:hover { opacity: 1; }
+      .tool-icon { font-size: 0.8rem; }
+      .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+      .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+      .footer-legal { display: flex; gap: 16px; }
+      .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+      .footer-legal a:hover { color: var(--text); }
+      /* Sidebar nav */
+      :root { --sb-w: 240px; }
+      #navSidebar { position: fixed; top: 0; left: 0; height: 100vh; width: var(--sb-w); background: var(--surface); border-right: 1px solid var(--border); z-index: 200; display: flex; flex-direction: column; transform: translateX(calc(-1 * var(--sb-w))); transition: transform 0.28s cubic-bezier(.4,0,.2,1); overflow: hidden; }
+      #sbTab { position: fixed; top: 16px; right: 16px; z-index: 201; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; width: 44px; height: 44px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; transition: background .15s, border-color .15s, box-shadow .15s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+      #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+      #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+      body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+      body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .hb { display: block; width: 8px; height: 1.5px; background: currentColor; border-radius: 2px; }
+      .sb-head { padding: 18px 16px 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+      .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sb-body { flex: 1; overflow-y: auto; padding: 8px 0; }
+      .sb-section-label { font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+      .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+      .sb-link:hover { color: var(--text); background: var(--surface2); }
+      .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+      .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); }
+      .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+      .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+      .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+      .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+      .sb-theme-btn .icon-sun { display: none; }
+      .sb-theme-btn .icon-moon { display: inline; }
+      :root.light .sb-theme-btn .icon-sun { display: inline; }
+      :root.light .sb-theme-btn .icon-moon { display: none; }
+      #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+      #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+      :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+      .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      .sbtb-right { display: flex; gap: 8px; align-items: center; }
+      .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+      .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+      body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+      body.sb-open { padding-left: var(--sb-w); }
+      @media (max-width: 768px) {
+        body, body.sb-open { padding-left: 0 !important; }
+        #sbTopBar { display: flex; }
+        #sbTab { display: none; }
+        #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+        body.sb-open #navSidebar { transform: translateX(0) !important; }
+        main { grid-template-columns: 1fr; }
+        .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+        .info-section { padding: 36px 16px; }
+        .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      }
+    </style>
+  
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+</head>
+  <body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="css-transform.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es/css-transform" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br/css-transform" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh/css-transform" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <aside class="sidebar" aria-label="Contrôles de transformation">
+      <div>
+        <h1 class="section-label" style="font-size:0.8rem;color:var(--text); margin-top: 0;">Générateur de transformations CSS</h1>
+
+        <div class="section-label">Rotation</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">rotateX</span>
+            <input type="range" min="-180" max="180" value="0" id="rx" oninput="update()">
+            <span class="control-val" id="rxVal">0°</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">rotateY</span>
+            <input type="range" min="-180" max="180" value="0" id="ry" oninput="update()">
+            <span class="control-val" id="ryVal">0°</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">rotateZ</span>
+            <input type="range" min="-180" max="180" value="0" id="rz" oninput="update()">
+            <span class="control-val" id="rzVal">0°</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Échelle</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">scaleX</span>
+            <input type="range" min="0" max="30" value="10" id="sx" oninput="update()">
+            <span class="control-val" id="sxVal">1.0</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">scaleY</span>
+            <input type="range" min="0" max="30" value="10" id="sy" oninput="update()">
+            <span class="control-val" id="syVal">1.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Translation</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">translateX</span>
+            <input type="range" min="-150" max="150" value="0" id="tx" oninput="update()">
+            <span class="control-val" id="txVal">0px</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">translateY</span>
+            <input type="range" min="-150" max="150" value="0" id="ty" oninput="update()">
+            <span class="control-val" id="tyVal">0px</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Inclinaison</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">skewX</span>
+            <input type="range" min="-60" max="60" value="0" id="skx" oninput="update()">
+            <span class="control-val" id="skxVal">0°</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">skewY</span>
+            <input type="range" min="-60" max="60" value="0" id="sky" oninput="update()">
+            <span class="control-val" id="skyVal">0°</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Origine de la transformation</div>
+        <div class="origin-grid" id="originGrid">
+          <button class="origin-btn" onclick="setOrigin('top left')">↖ Haut gauche</button>
+          <button class="origin-btn" onclick="setOrigin('top center')">↑ Haut</button>
+          <button class="origin-btn" onclick="setOrigin('top right')">↗ Haut droite</button>
+          <button class="origin-btn" onclick="setOrigin('center left')">← Gauche</button>
+          <button class="origin-btn active" onclick="setOrigin('center')">✦ Centrer</button>
+          <button class="origin-btn" onclick="setOrigin('center right')">→ Droite</button>
+          <button class="origin-btn" onclick="setOrigin('bottom left')">↙ Bas g.</button>
+          <button class="origin-btn" onclick="setOrigin('bottom center')">↓ Bas</button>
+          <button class="origin-btn" onclick="setOrigin('bottom right')">↘ Bas dr.</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Perspective (3D)</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">perspective</span>
+            <input type="range" min="100" max="1200" value="600" id="persp" oninput="update()">
+            <span class="control-val" id="perspVal">600px</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="reset-btn" onclick="resetAll()">Réinitialiser toutes les transformations</button>
+    </aside>
+
+    <div class="preview-panel">
+      <div class="preview-box" id="previewBox">
+        <div class="preview-grid"></div>
+        <div class="preview-element" id="previewEl">Élément</div>
+        <div class="preview-origin" id="originDot"></div>
+      </div>
+      <div class="code-section">
+        <div class="code-header">
+          <span class="section-label" style="margin:0">CSS généré</span>
+          <button class="copy-btn" onclick="copyCode()">Copier le code</button>
+        </div>
+        <div class="code-block" id="codeBlock"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var origin = 'center';
+
+    function v(id) { return parseFloat(document.getElementById(id).value); }
+
+    function update() {
+      var rx = v('rx'), ry = v('ry'), rz = v('rz');
+      var sx = v('sx')/10, sy = v('sy')/10;
+      var tx = v('tx'), ty = v('ty');
+      var skx = v('skx'), sky = v('sky');
+      var persp = v('persp');
+
+      document.getElementById('rxVal').textContent = rx + '°';
+      document.getElementById('ryVal').textContent = ry + '°';
+      document.getElementById('rzVal').textContent = rz + '°';
+      document.getElementById('sxVal').textContent = sx.toFixed(1);
+      document.getElementById('syVal').textContent = sy.toFixed(1);
+      document.getElementById('txVal').textContent = tx + 'px';
+      document.getElementById('tyVal').textContent = ty + 'px';
+      document.getElementById('skxVal').textContent = skx + '°';
+      document.getElementById('skyVal').textContent = sky + '°';
+      document.getElementById('perspVal').textContent = persp + 'px';
+
+      var parts = [];
+      if (persp !== 600 || rx !== 0 || ry !== 0) parts.push('perspective(' + persp + 'px)');
+      if (rx !== 0) parts.push('rotateX(' + rx + 'deg)');
+      if (ry !== 0) parts.push('rotateY(' + ry + 'deg)');
+      if (rz !== 0) parts.push('rotateZ(' + rz + 'deg)');
+      if (sx !== 1 || sy !== 1) { if (sx === sy) parts.push('scale(' + sx.toFixed(1) + ')'); else parts.push('scaleX(' + sx.toFixed(1) + ') scaleY(' + sy.toFixed(1) + ')'); }
+      if (tx !== 0 || ty !== 0) parts.push('translate(' + tx + 'px, ' + ty + 'px)');
+      if (skx !== 0 || sky !== 0) parts.push('skew(' + skx + 'deg, ' + sky + 'deg)');
+
+      var transformStr = parts.length ? parts.join('\n    ') : 'none';
+      var el = document.getElementById('previewEl');
+      el.style.transform = parts.length ? parts.join(' ') : 'none';
+      el.style.transformOrigin = origin;
+
+      // origin dot position
+      var box = document.getElementById('previewBox');
+      var originDot = document.getElementById('originDot');
+      var rect = box.getBoundingClientRect();
+      var cx = rect.width / 2, cy = rect.height / 2;
+      var ox = cx, oy = cy;
+      var oParts = origin.split(' ');
+      var xPart = oParts[oParts.length > 1 ? 1 : 0];
+      var yPart = oParts[0];
+      if (xPart === 'left') ox = rect.width * 0.15;
+      else if (xPart === 'right') ox = rect.width * 0.85;
+      else if (xPart === 'center') ox = cx;
+      if (yPart === 'top') oy = rect.height * 0.15;
+      else if (yPart === 'bottom') oy = rect.height * 0.85;
+      else if (yPart === 'center') oy = cy;
+      originDot.style.left = ox + 'px';
+      originDot.style.top = oy + 'px';
+
+      var cssLines = ['.element {'];
+      if (parts.length && (persp !== 600 || rx !== 0 || ry !== 0)) cssLines.push('  perspective: ' + persp + 'px;');
+      if (parts.length) {
+        var pureTransforms = parts.filter(function(p){ return !p.startsWith('perspective'); });
+        if (pureTransforms.length) cssLines.push('  transform: ' + pureTransforms.join('\n    ') + ';');
+      } else {
+        cssLines.push('  transform: none;');
+      }
+      if (origin !== 'center') cssLines.push('  transform-origin: ' + origin + ';');
+      cssLines.push('}');
+      document.getElementById('codeBlock').textContent = cssLines.join('\n');
+    }
+
+    function setOrigin(o) {
+      origin = o;
+      document.querySelectorAll('.origin-btn').forEach(function(b){ b.classList.remove('active'); });
+      event.target.classList.add('active');
+      update();
+    }
+
+    function resetAll() {
+      ['rx','ry','rz'].forEach(function(id){ document.getElementById(id).value = 0; });
+      ['sx','sy'].forEach(function(id){ document.getElementById(id).value = 10; });
+      ['tx','ty','skx','sky'].forEach(function(id){ document.getElementById(id).value = 0; });
+      document.getElementById('persp').value = 600;
+      origin = 'center';
+      document.querySelectorAll('.origin-btn').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelector('.origin-btn:nth-child(5)').classList.add('active');
+      update();
+    }
+
+    function copyCode() {
+      var text = document.getElementById('codeBlock').textContent;
+      navigator.clipboard.writeText(text).then(function() {
+        var btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copié !';
+        setTimeout(function(){ btn.textContent = 'Copier le code'; }, 2000);
+      });
+    }
+
+    update();
+  </script>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>CSS Transform : le guide complet</h2>
+      <p>La propriété CSS <code>transform</code> permet de repositionner, redimensionner, faire pivoter et déformer visuellement des éléments sans affecter le flux du document. Les transformations sont accélérées par le GPU dans tous les navigateurs modernes, ce qui en fait le moyen privilégié de créer des animations et des transitions performantes.</p>
+      <p>Utilisez le générateur ci-dessus pour combiner de façon interactive plusieurs fonctions de transformation. Déplacez les curseurs pour voir l'effet de chaque fonction sur l'élément et copiez le CSS final en un clic.</p>
+
+      <h3>Comment utiliser ce générateur de transformations CSS</h3>
+      <ol>
+        <li><strong>Rotation</strong> — rotateX incline l’élément vers l’avant ou l’arrière (3D), rotateY le fait pivoter vers la gauche ou la droite (3D), rotateZ le fait tourner dans le plan de l’écran (le plus courant).</li>
+        <li><strong>Échelle</strong> — une valeur supérieure à 1.0 agrandit l’élément ; inférieure à 1.0, elle le réduit. Avec scaleX à -1, l’élément est retourné horizontalement (effet miroir).</li>
+        <li><strong>Translation</strong> — déplace l’élément selon les axes X (horizontal) et Y (vertical) sans modifier sa position dans le flux du document.</li>
+        <li><strong>Inclinaison (skew)</strong> — incline l’élément selon les axes X et Y pour créer des effets obliques ou de parallélogramme.</li>
+        <li><strong>Origine de la transformation</strong> — définit le point de pivot. Le centre est la valeur par défaut. Avec Top Left, l’élément pivote ou change d’échelle depuis son coin supérieur gauche.</li>
+        <li><strong>Perspective</strong> — contrôle la profondeur des transformations 3D. Des valeurs plus faibles créent une distorsion 3D plus marquée.</li>
+      </ol>
+
+      <h3>Référence des fonctions de transformation CSS</h3>
+      <p>La propriété <code>transform</code> accepte une ou plusieurs fonctions séparées par des espaces. Les fonctions multiples sont appliquées de droite à gauche :</p>
+      <pre>/* Single function */
+.element { transform: rotate(45deg); }
+
+/* Multiple functions — applied right to left */
+.element { transform: translateX(50px) rotate(45deg) scale(1.2); }
+
+/* 3D transforms require a perspective context */
+.parent { perspective: 600px; }
+.element { transform: rotateX(30deg) rotateY(20deg); }</pre>
+
+      <h3>Rotation</h3>
+      <p><code>rotate()</code> fait pivoter un élément dans le sens horaire. Valeurs positives = sens horaire, négatives = sens antihoraire. <code>rotateX()</code> et <code>rotateY()</code> créent des effets d'inclinaison 3D et nécessitent une valeur <code>perspective</code> sur un élément parent pour un rendu correct :</p>
+      <pre>.spin { transform: rotate(45deg); }
+.flip-h { transform: rotateY(180deg); }
+.tilt-3d { transform: perspective(600px) rotateX(30deg); }</pre>
+
+      <h3>Échelle</h3>
+      <p><code>scale()</code> redimensionne un élément autour de son origine de transformation. Une valeur de <code>1</code> correspond à la taille normale, <code>2</code> au double, <code>0.5</code> à la moitié. Une valeur négative crée un effet miroir — une technique courante pour les boutons d'icône :</p>
+      <pre>.double { transform: scale(2); }
+.half { transform: scale(0.5); }
+.mirror { transform: scaleX(-1); }  /* horizontal flip */
+.flip-v { transform: scaleY(-1); }  /* vertical flip */</pre>
+
+      <h3>Translation</h3>
+      <p><code>translate()</code> déplace un élément sans affecter la mise en page environnante — contrairement à <code>margin</code> ou <code>position</code>, qui décalent les autres éléments. C'est donc la meilleure option pour les effets de soulèvement au survol et les décalages d'animation. Les valeurs en pourcentage sont relatives à la taille de l'élément lui-même, ce qui est utile pour les astuces de centrage :</p>
+      <pre>/* Move right 50px and down 20px */
+.element { transform: translate(50px, 20px); }
+
+/* Classic centering with absolute position */
+.centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}</pre>
+
+      <h3>Inclinaison</h3>
+      <p><code>skew()</code> incline un élément le long de l'axe X et/ou Y. On l'utilise souvent pour les séparateurs de section décoratifs, les formes en parallélogramme et les arrière-plans de titres de héros en style italique :</p>
+      <pre>.parallelogram { transform: skewX(-15deg); }
+.slanted-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: skewY(-3deg);
+  z-index: -1;
+}</pre>
+
+      <h3>Origine de la transformation</h3>
+      <p>La propriété <code>transform-origin</code> définit le point de pivot de toutes les transformations. La valeur par défaut est <code>50% 50%</code> (le centre). Avec <code>top left</code>, les éléments pivotent depuis leur coin, une technique courante pour les menus qui se déplient et les effets de retournement de carte :</p>
+      <pre>.card { transform-origin: top left; }
+.door { transform-origin: left center; }
+.pendulum { transform-origin: top center; }</pre>
+
+      <h3>Combiner transformations et transitions</h3>
+      <p>Les transformations CSS sont les plus puissantes lorsqu’elles sont combinées avec <code>transition</code> pour les effets au survol ou avec <code>@keyframes</code> pour les animations en boucle. Animez toujours <code>transform</code> (et <code>opacity</code>) plutôt que <code>top/left/margin</code> : les transformations sont accélérées par le GPU et ne provoquent pas de recalcul de la mise en page :</p>
+      <pre>/* Hover lift effect */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+}
+
+/* Spin animation */
+.icon {
+  animation: spin 2s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}</pre>
+      <p>Pour en savoir plus sur les transitions et les animations, consultez notre <a href="https://csstools.io/blog/css-transitions-guide">guide des transitions CSS</a> et le <a href="../animations/animations.html">générateur d’animations CSS</a>.</p>
+
+      <h3>Compatibilité des navigateurs</h3>
+      <p>La propriété <code>transform</code> est prise en charge par tous les navigateurs modernes sans préfixe fournisseur. Les transformations 3D utilisant <code>rotateX()</code>, <code>rotateY()</code> et <code>perspective()</code> sont elles aussi prises en charge partout depuis 2015. La syntaxe des propriétés de transformation individuelles (<code>rotate: 45deg</code> au lieu de <code>transform: rotate(45deg)</code>) est plus récente (2022) et il peut être utile de vérifier la compatibilité avec les anciens navigateurs.</p>
+
+      <h3>Foire aux questions</h3>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Une transformation CSS affecte-t-elle la mise en page du document ?</summary><div class="faq-body"><p>Non — les transformations sont purement visuelles. Un élément mis à l'échelle ou déplacé occupe la même place dans la mise en page que s'il n'avait subi aucune transformation. C'est différent d'une modification de <code>width</code>, <code>height</code> ou <code>margin</code>, qui affecte les éléments voisins.</p></div></details>
+        <details class="faq-item"><summary>Pourquoi utiliser transform plutôt que top/left pour les animations ?</summary><div class="faq-body"><p>Animer <code>transform</code> s’exécute sur le thread du compositeur GPU, ce qui évite un recalcul de la mise en page (reflow) à chaque image. Animer <code>top</code>, <code>left</code>, <code>width</code> ou <code>margin</code> déclenche un calcul complet de la mise en page à chaque image, ce qui peut provoquer des saccades à 60fps. Privilégiez toujours <code>transform</code> et <code>opacity</code> pour les animations.</p></div></details>
+        <details class="faq-item"><summary>Comment retourner un élément horizontalement avec CSS ?</summary><div class="faq-body"><p>Utilisez <code>transform: scaleX(-1)</code> — c'est l'approche la plus simple et la plus performante. Elle est très utilisée pour les icônes de flèche « retour », ce qui ne demande qu'un seul SVG. Vous pouvez aussi utiliser <code>rotateY(180deg)</code> pour le même rendu visuel.</p></div></details>
+        <details class="faq-item"><summary>Qu'est-ce que transform-origin et pourquoi est-ce important ?</summary><div class="faq-body"><p><code>transform-origin</code> définit le point d'ancrage de toutes les transformations. Lorsque vous faites pivoter un élément, il tourne autour de ce point. La valeur par défaut est <code>50% 50%</code> (le centre). La définir sur <code>top left</code> fait pivoter l'élément depuis son coin — essentiel pour les menus qui se déplient, les cartes à charnière et les animations de type accordéon.</p></div></details>
+        <details class="faq-item"><summary>Comment centrer un élément avec translate ?</summary><div class="faq-body"><p>La technique classique : <code>position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);</code>. Les pourcentages de <code>translate</code> sont relatifs à la taille de l'élément lui-même, et non à celle du parent : le décalage correspond donc exactement à la moitié de la largeur et de la hauteur de l'élément, ce qui le centre parfaitement quelles que soient ses dimensions.</p></div></details>
+        <details class="faq-item"><summary>Puis-je animer des transformations CSS dans React ou Vue ?</summary><div class="faq-body"><p>Oui — les transformations sont des propriétés CSS et fonctionnent de la même façon dans n'importe quel framework. Dans React, pilotez la transformation via l'état et la prop <code>style</code>. Dans Vue, utilisez la liaison <code>:style</code>. Pour des séquences d'animation complexes, envisagez <code>@keyframes</code> CSS avec basculement de classes, ou la Web Animations API (<code>element.animate()</code>) pour un contrôle piloté par JavaScript. Consultez notre <a href="../animations/animations.html">Générateur d'animations CSS</a> pour des modèles de keyframes.</p></div></details>
+      </div>
+
+      <p>Prêt à animer vos transformations ? Essayez le <a href="../animations/animations.html">générateur d'animations CSS</a> pour un contrôle des keyframes, ou lisez notre <a href="https://csstools.io/blog/css-transitions-guide">guide des transitions CSS</a> pour les schémas de survol et d'interaction.</p>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-06">juin 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">CSSTools.io</div>
+        <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des transformations, des dégradés, des ombres et plus encore.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../animations/animations.html"><span class="tool-icon" aria-hidden="true">▶</span><span>Animations</span></a></li>
+          <li><a href="../css-loader/css-loader.html"><span class="tool-icon" aria-hidden="true">⟳</span><span>Loaders CSS</span></a></li>
+          <li><a href="../gradient/gradient.html"><span class="tool-icon" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon" aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+          <li><a href="../clip-path/clip-path.html"><span class="tool-icon" aria-hidden="true">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../button-generator/button-generator.html"><span class="tool-icon" aria-hidden="true">⬜</span><span>Générateur de boutons</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/blog/css-transitions-guide"><span aria-hidden="true">📝</span> Guide des transitions CSS</a></li>
+          <li><a href="https://csstools.io/blog/css-animation-performance"><span aria-hidden="true">📝</span> Performance des animations</a></li>
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/about"><span aria-hidden="true">ℹ</span> À propos</a></li>
+          <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+      <div class="footer-legal">
+        <a href="https://csstools.io/privacy">Politique de confidentialité</a> <a href="https://csstools.io/terms">Conditions d'utilisation</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://csstools.io/" },
+      { "@type": "ListItem", "position": 2, "name": "CSS Transform Generator", "item": "https://csstools.io/css-transform" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Does CSS transform affect document layout?","acceptedAnswer":{"@type":"Answer","text":"No — transforms are purely visual. A scaled or translated element takes up the same space in the layout as if no transform were applied."}},
+    {"@type":"Question","name":"Why use transform instead of top/left for animations?","acceptedAnswer":{"@type":"Answer","text":"Animating transform runs on the GPU compositor thread and does not cause layout recalculation. Animating top, left, width or margin triggers a full layout pass every frame, causing jank. Always prefer transform and opacity for animations."}},
+    {"@type":"Question","name":"How do I flip an element horizontally with CSS?","acceptedAnswer":{"@type":"Answer","text":"Use transform: scaleX(-1) — the simplest and most performant approach. Widely used for back arrow icons so you only need one SVG asset."}},
+    {"@type":"Question","name":"What is transform-origin and why does it matter?","acceptedAnswer":{"@type":"Answer","text":"transform-origin sets the anchor point for all transforms. When you rotate an element, it rotates around this point. The default is 50% 50% (center). Setting it to top left makes the element rotate from its corner."}},
+    {"@type":"Question","name":"How do I center an element with translate?","acceptedAnswer":{"@type":"Answer","text":"Use position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); The percentage values in translate are relative to the element's own size, centering it regardless of dimensions."}}
+  ]}
+  </script>
+
+  <script>
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+  <script src="notifications.js" defer=""></script>
+</body>
+</html>

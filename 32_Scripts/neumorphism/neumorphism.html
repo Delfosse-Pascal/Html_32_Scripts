@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de Neumorphism CSS — Soft UI et design neumorphique</title>
+  <meta name="description" content="Créez des effets de neumorphisme CSS en ligne. Ajustez la couleur, la distance de l’ombre, le flou et l’intensité : génère du CSS box-shadow pour l’interface douce (soft UI) et les cartes neumorphiques. Outil en ligne gratuit.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="neumorphism.html">
+  <meta property="og:title" content="Générateur de Neumorphism CSS — Soft UI et design neumorphique">
+  <meta property="og:description" content="Créez des effets de neumorphisme CSS. Génère du CSS box-shadow pour l’interface douce (soft UI) et les cartes neumorphiques.">
+  <meta property="og:image" content="https://csstools.io/OgImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/neumorphism">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Générateur de Neumorphism CSS — Soft UI et design neumorphique">
+  <meta name="twitter:description" content="Créez des effets d’interface douce (soft UI) en neumorphisme CSS avec aperçu en direct. Copiez instantanément le CSS box-shadow.">
+  <meta name="twitter:image" content="https://csstools.io/OgImage.png">
+  <meta name="keywords" content="neumorphism generator, neumorphism css, neumorphic css generator, soft ui css, neumorphism design css">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link href="fonts.css" rel="stylesheet">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSS Neumorphism Generator","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate CSS neumorphism soft UI effects with customizable shadows and colors.","url":"https://csstools.io/neumorphism"}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://csstools.io/"},{"@type":"ListItem","position":2,"name":"Neumorphism Generator","item":"https://csstools.io/neumorphism"}]}
+  </script>
+  <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28;
+        --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0;
+        --accent: #7c6fff; --accent2: #ff6fb0;
+        --font: "Syne", sans-serif; --mono: "DM Mono", monospace;
+      }
+      :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+      :root.light header { background: rgba(255,255,255,0.88); }
+      .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; flex-shrink: 0; margin-left: 8px; }
+      .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+      .theme-toggle .icon-sun { display: none; } .theme-toggle .icon-moon { display: block; }
+      :root.light .theme-toggle .icon-sun { display: block; } :root.light .theme-toggle .icon-moon { display: none; }
+      body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; }
+      .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; transition: top 0.2s; }
+      .skip-link:focus { top: 0; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+      .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      nav { display: flex; gap: 6px; }
+      .nav-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.18s; letter-spacing: 0.04em; font-family: var(--font); }
+      .nav-link:hover { color: var(--text); border-color: var(--accent); }
+      .nav-link.active { background: linear-gradient(135deg,var(--accent),var(--accent2)); border-color: transparent; color: #fff; }
+      .badge { background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+      main { flex: 1; display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
+      .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; }
+      .section-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+      .control-group { display: flex; flex-direction: column; gap: 14px; }
+      .control-row { display: flex; align-items: center; gap: 10px; }
+      .control-name { font-size: 0.72rem; font-weight: 600; color: var(--muted); min-width: 80px; }
+      .control-val { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); min-width: 42px; text-align: right; }
+      input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 4px; background: var(--border); outline: none; cursor: pointer; }
+      input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg,var(--accent),var(--accent2)); border: 2px solid #fff; box-shadow: 0 2px 8px rgba(124,111,255,0.4); cursor: pointer; transition: transform 0.1s; }
+      input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+      input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg,var(--accent),var(--accent2)); border: 2px solid #fff; cursor: pointer; }
+      .color-row { display: flex; align-items: center; gap: 10px; }
+      .color-swatch { width: 34px; height: 34px; border-radius: 8px; border: 2px solid var(--border); cursor: pointer; overflow: hidden; position: relative; flex-shrink: 0; }
+      .color-swatch input[type="color"] { position: absolute; inset: -4px; width: calc(100%+8px); height: calc(100%+8px); opacity: 0; cursor: pointer; border: none; }
+      .swatch-fill { position: absolute; inset: 0; border-radius: 6px; pointer-events: none; }
+      .color-hex { font-family: var(--mono); font-size: 0.78rem; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; outline: none; width: 100%; }
+      .color-hex:focus { border-color: var(--accent); }
+      .preview-panel { display: flex; flex-direction: column; }
+      .preview-box { flex: 1; min-height: 380px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+      .code-section { background: var(--surface); border-top: 1px solid var(--border); padding: 18px 24px; }
+      .code-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .code-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+      .copy-btn { background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #fff; font-family: var(--font); font-size: 0.75rem; font-weight: 700; border: none; padding: 8px 18px; border-radius: 8px; cursor: pointer; transition: all 0.18s; }
+      .copy-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+      .copy-btn.copied { background: #22c55e; }
+      .code-block { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-family: var(--mono); font-size: 0.76rem; color: #a8b8ff; line-height: 1.7; overflow-x: auto; white-space: pre; }
+      ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+      .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 32px; }
+      .info-inner { max-width: 1100px; margin: 0 auto; }
+      .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+      .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+      .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; color: var(--text); }
+      .info-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+      .info-table th { text-align: left; padding: 8px 12px; background: var(--surface2); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .info-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); font-family: var(--mono); }
+      footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; }
+      .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+      .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+      .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+      .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+      .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+      .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+      .footer-links a:hover { opacity: 1; }
+      .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+      .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+      .footer-legal { display: flex; gap: 16px; }
+      .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+      .footer-legal a:hover { color: var(--text); }
+      .last-updated-badge { text-align: center; padding: 8px; font-size: 0.68rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; border-top: 1px solid var(--border); }
+      .last-updated-badge time { color: var(--accent); font-weight: 600; }
+      .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+      .howto-list li { margin-bottom: 6px; } .howto-list strong { color: var(--text); }
+      .faq-list { max-width: 760px; margin: 8px 0 24px; }
+      .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+      .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; transition: transform 0.2s; }
+      .faq-item[open] summary::after { content: "−"; }
+      .faq-item summary:hover { color: var(--accent); }
+      .faq-body { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+      .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+      .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+      .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .preset-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 6px; font-family: var(--font); font-size: 0.68rem; font-weight: 700; color: var(--muted); cursor: pointer; transition: all 0.15s; text-align: center; letter-spacing: 0.03em; }
+      .preset-btn:hover { border-color: var(--accent); color: var(--text); }
+      .preset-btn.active { background: linear-gradient(135deg,var(--accent),var(--accent2)); border-color: transparent; color: #fff; }
+      /* Mobile */
+      @media (max-width: 900px) { main { grid-template-columns: 1fr; min-height: auto; } .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px; max-height: none; overflow-y: visible; order: 2; } .preview-panel { order: 1; min-height: 50vh; } .preview-box { min-height: 280px; } .code-section { padding: 16px; } .code-block { font-size: 0.72rem; } }
+      @media (max-width: 768px) { header { padding: 12px 16px; } .logo { font-size: 1.05rem; } nav { gap: 4px; } .nav-link { font-size: 0.62rem; padding: 5px 9px; } .badge { display: none; } .info-section { padding: 36px 16px; } .info-inner h2 { font-size: 1.15rem; } .footer-grid { grid-template-columns: 1fr; gap: 24px; } .footer-bottom { flex-direction: column; align-items: flex-start; } .code-header { flex-direction: column; align-items: flex-start; gap: 10px; } .copy-btn { width: 100%; } }
+      @media (max-width: 480px) { .preset-grid { grid-template-columns: repeat(2,1fr); } }
+      /* Sidebar nav */
+      :root { --sb-w: 240px; }
+      #navSidebar { position: fixed !important; top: 0 !important; left: 0 !important; height: 100vh !important; width: var(--sb-w) !important; background: var(--surface) !important; border-right: 1px solid var(--border) !important; border-bottom: none !important; padding: 0 !important; display: flex !important; flex-direction: column !important; z-index: 200; transform: translateX(calc(-1 * var(--sb-w))); transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important; }
+      body.sb-open #navSidebar { transform: translateX(0); }
+      #sbTab { position: fixed; top: 16px; right: 16px; z-index: 201; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; width: 44px; height: 44px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; transition: background .15s,border-color .15s,box-shadow .15s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+      #sbTab:hover { background: var(--surface); border-color: var(--accent); }
+      #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s,opacity .25s,width .25s; }
+      body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+      body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+      .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+      .sb-body::-webkit-scrollbar { width: 3px; } .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+      .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+      .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+      .sb-link:hover { color: var(--text); background: var(--surface2); }
+      .sb-link.active { color: var(--accent); background: color-mix(in srgb,var(--accent) 10%,transparent); border-left-color: var(--accent); }
+      .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); }
+      .sb-link.active .sb-icon { background: color-mix(in srgb,var(--accent) 20%,transparent); }
+      .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+      .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+      .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+      .sb-theme-btn:hover { border-color: var(--accent); }
+      .sb-theme-btn .icon-sun { display: none; } .sb-theme-btn .icon-moon { display: inline; }
+      :root.light .sb-theme-btn .icon-sun { display: inline; } :root.light .sb-theme-btn .icon-moon { display: none; }
+      #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+      #sbOverlay.visible { display: block; }
+      #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+      :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+      .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+      .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+      .sbtb-right { display: flex; gap: 8px; align-items: center; }
+      .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+      .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+      body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+      body.sb-open { padding-left: var(--sb-w); }
+      @media (max-width: 768px) { body,body.sb-open { padding-left: 0 !important; } #sbTopBar { display: flex; } #sbTab { display: none; } #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; } body.sb-open #navSidebar { transform: translateX(0) !important; } }
+      .lang-switcher { display: flex; align-items: center; gap: 4px; }
+      .lang-opt { font-size: 0.72rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; text-decoration: none; color: var(--muted); border: 1px solid transparent; transition: all 0.15s; font-family: var(--font); }
+      .lang-opt:hover { border-color: var(--border); color: var(--text); }
+      .lang-opt.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .preview-box { transition: background 0.3s; }
+    #neuCard { width: 200px; height: 200px; border-radius: 20px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; transition: all 0.2s; cursor: default; }
+    #neuCard span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.5; }
+    .shape-row { display: flex; gap: 8px; }
+    .shape-btn { flex: 1; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 6px; font-family: var(--font); font-size: 0.7rem; font-weight: 700; color: var(--muted); cursor: pointer; transition: all 0.15s; text-align: center; }
+    .shape-btn:hover { border-color: var(--accent); color: var(--text); }
+    .shape-btn.active { background: linear-gradient(135deg,var(--accent),var(--accent2)); border-color: transparent; color: #fff; }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="../neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="../css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="../fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="../html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="../html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="../js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="../json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="../html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="../js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  <main id="main-content">
+    <aside class="sidebar" aria-label="Réglages du neumorphism">
+      <h1 class="section-label" style="font-size:0.8rem;color:var(--text); margin-top: 0;">Générateur de Neumorphism CSS</h1>
+
+      <div>
+        <div class="section-label">Couleur de base</div>
+        <div class="color-row">
+          <div class="color-swatch">
+            <div class="swatch-fill" id="colorFill" style="background:#e0e5ec"></div>
+            <input type="color" id="neuColor" value="#e0e5ec" oninput="onColorChange()">
+          </div>
+          <input type="text" class="color-hex" id="colorHex" value="#e0e5ec" maxlength="7" oninput="onHexInput()">
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Préréglages</div>
+        <div class="preset-grid">
+          <button class="preset-btn active" onclick="applyPreset('light')">Clair</button>
+          <button class="preset-btn" onclick="applyPreset('dark')">Sombre</button>
+          <button class="preset-btn" onclick="applyPreset('blue')">Bleu</button>
+          <button class="preset-btn" onclick="applyPreset('purple')">Violet</button>
+          <button class="preset-btn" onclick="applyPreset('green')">Vert</button>
+          <button class="preset-btn" onclick="applyPreset('warm')">Chaud</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Ombre</div>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-name">Distance</span>
+            <input type="range" min="5" max="40" value="15" id="neuDist" oninput="updateNeu()">
+            <span class="control-val" id="distVal">15px</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">Flou</span> <input type="range" min="10" max="60" value="30" id="neuBlur" oninput="updateNeu()"> <span class="control-val" id="blurVal">30px</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">Intensité</span> <input type="range" min="5" max="50" value="20" id="neuIntensity" oninput="updateNeu()"> <span class="control-val" id="intensityVal">20%</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">Rayon</span> <input type="range" min="0" max="50" value="20" id="neuRadius" oninput="updateNeu()"> <span class="control-val" id="radiusVal">20px</span>
+          </div>
+          <div class="control-row">
+            <span class="control-name">Taille</span> <input type="range" min="80" max="260" value="200" id="neuSize" oninput="updateNeu()"> <span class="control-val" id="sizeVal">200px</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Forme</div>
+        <div class="shape-row">
+          <button class="shape-btn active" onclick="setShape('flat',this)">Plat</button>
+          <button class="shape-btn" onclick="setShape('pressed',this)">Enfoncé</button>
+          <button class="shape-btn" onclick="setShape('concave',this)">Concave</button>
+          <button class="shape-btn" onclick="setShape('convex',this)">Convexe</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="preview-panel">
+      <div class="preview-box" id="previewBox" style="background:#e0e5ec">
+        <div id="neuCard">
+          <svg width="36" height="36" viewbox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2" opacity="0.4"></circle><path d="M18 10v8l5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"></path></svg>
+          <span>Soft UI</span>
+        </div>
+      </div>
+      <div class="code-section">
+        <div class="code-header">
+          <span class="code-label">CSS généré</span>
+          <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copier le CSS</button>
+        </div>
+        <div class="code-block" id="codeOutput"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Générateur de Neumorphism CSS</h2>
+      <p>Le neumorphism (aussi appelé Soft UI) est un style de design qui donne l'impression que les éléments sortent de l'arrière-plan, comme moulés dans la même matière. Il utilise deux box-shadow — l'une plus claire et l'autre plus sombre que l'arrière-plan — projetées depuis des coins opposés pour simuler une surface physique en relief.</p>
+      <p>Contrairement au glassmorphism, qui est transparent, le neumorphism est totalement opaque. La couleur de base de l'élément doit correspondre exactement à l'arrière-plan pour que l'effet fonctionne.</p>
+
+      <h3>Le motif CSS de base</h3>
+      <pre style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:var(--mono);font-size:0.82rem;color:#a8b8ff;overflow-x:auto;margin:10px 0 18px;">.neu-card {
+  background: #e0e5ec;
+  border-radius: 20px;
+  box-shadow:
+    15px 15px 30px #b8bec7,   /* dark shadow: bottom-right */
+    -15px -15px 30px #ffffff; /* light shadow: top-left */
+}</pre>
+
+      <h3>Neumorphism ou glassmorphism</h3>
+      <table class="info-table">
+        <thead><tr><th>Propriété</th><th>Neumorphism</th><th>Glassmorphism</th></tr></thead>
+        <tbody>
+          <tr><td>Transparence</td><td>Opaque</td><td>Semi-transparent</td></tr>
+          <tr><td>CSS clé</td><td>box-shadow (2 couches)</td><td>backdrop-filter: blur()</td></tr>
+          <tr><td>Arrière-plan</td><td>Doit correspondre à l'élément</td><td>Tous</td></tr>
+          <tr><td>Idéal sur</td><td>Interface claire et monochrome</td><td>Interface sombre ou colorée</td></tr>
+          <tr><td>Accessibilité</td><td>Difficile (faible contraste)</td><td>Gérable</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Foire aux questions</h3>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Pourquoi le neumorphism ne fonctionne-t-il pas sur mon élément ?</summary><div class="faq-body"><p>La couleur d'arrière-plan de l'élément DOIT correspondre exactement à celle de son parent. Si elles diffèrent, même légèrement, les couleurs des ombres ne s'alignent plus et l'effet est cassé. Utilisez la même valeur hexadécimale pour les deux.</p></div></details>
+        <details class="faq-item"><summary>Le neumorphism est-il accessible ?</summary><div class="faq-body"><p>Le neumorphism pose des problèmes d'accessibilité connus : le faible contraste entre les éléments le rend difficile à utiliser pour les personnes malvoyantes. Réservez-le à la décoration, jamais comme seul indice d'interaction pour des éléments interactifs. Associez-le toujours à des libellés clairs et à un contraste de texte suffisant.</p></div></details>
+        <details class="faq-item"><summary>Quelle est la différence entre neumorphism plat et enfoncé ?</summary><div class="faq-body"><p>Plat (par défaut) donne l’impression que l’élément est en relief par rapport à la surface. Enfoncé inverse la direction des ombres : l’élément semble poussé dans la surface, comme un bouton maintenu appuyé. C’est idéal pour les états actif ou sélectionné.</p></div></details>
+      </div>
+      <p>Outils associés : <a href="../glassmorphism/glassmorphism.html">générateur de glassmorphism</a> · <a href="../box-shadow/box-shadow.html">générateur de box-shadow</a> · <a href="../color-palette/color-palette.html">générateur de palette de couleurs</a></p>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-08-14">août 2026</time></div>
+    <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">CSSTools.io</div>
+        <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, des ombres et des effets.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="../gradient/gradient.html">◈ Générateur de dégradés</a></li>
+          <li><a href="../box-shadow/box-shadow.html">▣ Générateur de box-shadow</a></li>
+          <li><a href="../glassmorphism/glassmorphism.html">◻ Glassmorphism</a></li>
+          <li><a href="../neon-text/neon-text.html">✦ Générateur de texte néon</a></li>
+          <li><a href="../gradient-text/gradient-text.html">A Générateur de texte dégradé</a></li>
+          <li><a href="neumorphism.html">⬟ Générateur de neumorphism</a></li>
+          <li><a href="../scrollbar/scrollbar.html">⫿ Barre de défilement</a></li>
+          <li><a href="../css-transition/css-transition.html">⇢ Transitions CSS</a></li>
+          <li><a href="../css-triangle/css-triangle.html">▲ Triangles CSS</a></li>
+          <li><a href="../css-pattern/css-pattern.html">⊹ Motifs CSS</a></li>
+          <li><a href="../cubic-bezier/cubic-bezier.html">∿ Cubic Bezier</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/gradient-collection">🎨 Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog">📝 Blog</a></li>
+          <li><a href="https://csstools.io/privacy">🔒 Politique de confidentialité</a></li>
+          <li><a href="https://csstools.io/sitemap.xml">🗺 Plan du site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+      <div class="footer-legal">
+        <a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a> <a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  var curShape = 'flat';
+  var PRESETS = {
+    light:  '#e0e5ec', dark: '#2d2d3a', blue: '#d4e0f0',
+    purple: '#e0d4f0', green: '#d4ecd4', warm: '#f0e8d4'
+  };
+
+  function hexToRgb(hex) {
+    hex = hex.replace('#','');
+    if(hex.length===3) hex=hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+    var n=parseInt(hex,16); return [n>>16&255,n>>8&255,n&255];
+  }
+
+  function adjustColor(hex, amount) {
+    var [r,g,b]=hexToRgb(hex);
+    r=Math.min(255,Math.max(0,r+amount));
+    g=Math.min(255,Math.max(0,g+amount));
+    b=Math.min(255,Math.max(0,b+amount));
+    return '#'+[r,g,b].map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+  }
+
+  function applyPreset(name) {
+    var c=PRESETS[name];
+    document.getElementById('neuColor').value=c;
+    document.getElementById('colorHex').value=c;
+    document.getElementById('colorFill').style.background=c;
+    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active')});
+    event.target.classList.add('active');
+    updateNeu();
+  }
+
+  function onColorChange() {
+    var v=document.getElementById('neuColor').value;
+    document.getElementById('colorHex').value=v;
+    document.getElementById('colorFill').style.background=v;
+    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active')});
+    updateNeu();
+  }
+
+  function onHexInput() {
+    var v=document.getElementById('colorHex').value.trim();
+    if(/^#[0-9a-fA-F]{6}$/.test(v)){
+      document.getElementById('neuColor').value=v;
+      document.getElementById('colorFill').style.background=v;
+      updateNeu();
+    }
+  }
+
+  function setShape(name,btn) {
+    curShape=name;
+    document.querySelectorAll('.shape-btn').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    updateNeu();
+  }
+
+  function updateNeu() {
+    var color=document.getElementById('neuColor').value;
+    var dist=parseInt(document.getElementById('neuDist').value);
+    var blur=parseInt(document.getElementById('neuBlur').value);
+    var intensity=parseInt(document.getElementById('neuIntensity').value);
+    var radius=parseInt(document.getElementById('neuRadius').value);
+    var size=parseInt(document.getElementById('neuSize').value);
+
+    document.getElementById('distVal').textContent=dist+'px';
+    document.getElementById('blurVal').textContent=blur+'px';
+    document.getElementById('intensityVal').textContent=intensity+'%';
+    document.getElementById('radiusVal').textContent=radius+'px';
+    document.getElementById('sizeVal').textContent=size+'px';
+
+    var amt=Math.round(intensity*2.55);
+    var darkColor=adjustColor(color,-amt);
+    var lightColor=adjustColor(color,amt);
+
+    var shadow;
+    if(curShape==='pressed') {
+      shadow='inset '+dist+'px '+dist+'px '+blur+'px '+darkColor+', inset -'+dist+'px -'+dist+'px '+blur+'px '+lightColor;
+    } else if(curShape==='concave') {
+      shadow=dist+'px '+dist+'px '+blur+'px '+darkColor+', -'+dist+'px -'+dist+'px '+blur+'px '+lightColor;
+    } else if(curShape==='convex') {
+      shadow=dist+'px '+dist+'px '+blur+'px '+darkColor+', -'+dist+'px -'+dist+'px '+blur+'px '+lightColor;
+    } else {
+      shadow=dist+'px '+dist+'px '+blur+'px '+darkColor+', -'+dist+'px -'+dist+'px '+blur+'px '+lightColor;
+    }
+
+    var bgGradient='';
+    if(curShape==='concave') bgGradient='background: linear-gradient(145deg,'+adjustColor(color,-10)+','+adjustColor(color,10)+');';
+    if(curShape==='convex') bgGradient='background: linear-gradient(145deg,'+adjustColor(color,10)+','+adjustColor(color,-10)+');';
+
+    var card=document.getElementById('neuCard');
+    card.style.width=size+'px'; card.style.height=size+'px';
+    card.style.borderRadius=radius+'px';
+    card.style.background=bgGradient?'':color;
+    if(bgGradient) card.style.background='linear-gradient(145deg,'+adjustColor(color,curShape==='convex'?10:-10)+','+adjustColor(color,curShape==='convex'?-10:10)+')';
+    card.style.boxShadow=shadow;
+    card.style.color=adjustColor(color,-60);
+
+    var box=document.getElementById('previewBox');
+    box.style.background=color;
+
+    var css='.neu-element {\n  width: '+size+'px;\n  height: '+size+'px;\n  border-radius: '+radius+'px;\n  background: '+color+';\n  box-shadow:\n    '+shadow.replace(', -',',\n    -')+';\n}';
+    document.getElementById('codeOutput').textContent=css;
+  }
+
+    function copyCode() {
+    var code = document.getElementById('codeOutput').textContent;
+    navigator.clipboard.writeText(code).then(function() {
+      var btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copié !';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copier le CSS'; btn.classList.remove('copied'); }, 2000);
+    }).catch(function() {
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      var btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copié !';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copier le CSS'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', updateNeu);
+  </script>
+    <script>
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important');
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen = function() { set(true); };
+    window.sbClose = function() { set(false); };
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

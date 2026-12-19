@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur d’infobulles CSS — CSS pur dans les 4 directions</title>
+  <meta name="description" content="Créez des infobulles en CSS pur — 4 directions, 5 styles (dark, light, glass, accent, minimal). Aperçu en direct. Schémas accessibles avec :focus-visible.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="css-tooltip.html">
+  <link rel="alternate" hreflang="x-default" href="css-tooltip.html">
+  <link rel="alternate" hreflang="en" href="css-tooltip.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es/css-tooltip">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br/css-tooltip">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh/css-tooltip">
+  <meta property="og:title" content="Générateur d’infobulles CSS — CSS pur dans les 4 directions">
+  <meta property="og:description" content="Créez des infobulles en CSS pur — 4 directions, 5 styles (dark, light, glass, accent, minimal). Aperçu en direct. Schémas accessibles avec :focus-visible.">
+  <meta property="og:image" content="https://csstools.io/OgImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/css-tooltip">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="css tooltip, css tooltip generator, pure css tooltip, tooltip arrow css, accessible tooltip, glassmorphism tooltip">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="fonts.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28; --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0; --accent: #7c6fff; --accent2: #ff6fb0; --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace; }
+    :root.light { --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2; --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a; --accent: #6c5ce7; --accent2: #e84393; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem; z-index: 1000; border-radius: 0 0 8px 0; }
+    .skip-link:focus { top: 0; }
+
+    .app { display: grid; grid-template-columns: 290px 1fr; gap: 0; flex: 1; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+    .main-area { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+    h1.section-label { font-size: 0.8rem; color: var(--text); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .sec-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; display: block; }
+    .control-val { font-family: var(--mono); font-size: 0.73rem; color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="color"] { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: none; padding: 0; }
+    .prop-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    select.ctrl-select { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.75rem; padding: 6px 8px; border-radius: 7px; outline: none; cursor: pointer; width: 100%; margin-bottom: 10px; }
+    select.ctrl-select:focus { border-color: var(--accent); }
+    .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 4px; }
+    .preset-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.68rem; font-weight: 600; padding: 10px 8px; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .preview-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 40px; min-height: 280px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+    .preview-box::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(124,111,255,0.06), transparent 50%), radial-gradient(circle at 80% 30%, rgba(255,111,176,0.06), transparent 50%); pointer-events: none; }
+    .code-output { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .copy-btn { background: var(--accent); border: none; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.04em; }
+    .copy-btn:hover { background: var(--accent2); }
+    .copy-btn.copied { background: #2ecc71; }
+    .code-block { padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; color: #a8b8ff; white-space: pre-wrap; word-break: break-all; line-height: 1.6; background: var(--bg); min-height: 80px; }
+    @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { max-height: none; position: static; border-right: none; border-bottom: 1px solid var(--border); } }
+    @media (max-width: 768px) { .main-area { padding: 18px 14px; } }
+
+    .info-section { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 28px; }
+    .info-inner { max-width: 900px; margin: 0 auto; }
+    .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; }
+    .info-inner h4 { font-size: 0.88rem; font-weight: 700; margin: 20px 0 8px; color: var(--text); }
+    .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+    .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .info-inner code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .info-inner pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; font-family: var(--mono); font-size: 0.82rem; color: #a8b8ff; overflow-x: auto; margin: 10px 0 18px; white-space: pre; }
+    .info-inner ul, .info-inner ol { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; padding-left: 22px; margin-bottom: 20px; }
+    .info-inner li { margin-bottom: 6px; }
+    .info-inner strong { color: var(--text); }
+    .info-inner table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.8rem; }
+    .info-inner th { text-align: left; padding: 9px 12px; background: var(--surface2); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--border); }
+    .info-inner td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text); }
+    .howto-list { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 760px; margin: 0 0 22px 22px; }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list strong { color: var(--text); }
+    .faq-list { max-width: 760px; margin: 8px 0 24px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface2); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.92rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 44px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--accent); font-weight: 400; }
+    .faq-item[open] summary::after { content: '-'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 14px 18px 16px; border-top: 1px solid var(--border); }
+    .faq-body p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+    .faq-body code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+    .last-updated-badge { text-align: center; padding: 10px; font-size: 0.7rem; color: var(--muted); font-weight: 500; border-top: 1px solid var(--border); }
+    .last-updated-badge time { color: var(--accent); font-weight: 600; }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+    .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--text); text-decoration: none; font-size: 0.8rem; transition: color 0.15s; display: flex; align-items: center; gap: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--text); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+    .tt-demo-area { border-radius: 14px; min-height: 300px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; background: var(--surface); position: relative; }
+    .tt-demo-area::before { content: 'Live Preview'; position: absolute; top: 14px; left: 18px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .tt-demo-area.hover-mode .demo-trigger:not(:hover) #demoTooltip,
+    .tt-demo-area.hover-mode .demo-trigger:not(:hover) #demoArrow { opacity: 0 !important; visibility: hidden !important; }
+    .tt-demo-area.hover-mode #demoTooltip,
+    .tt-demo-area.hover-mode #demoArrow { transition: opacity 200ms ease, visibility 0ms linear 200ms !important; }
+    .tt-demo-area.hover-mode .demo-trigger:hover #demoTooltip,
+    .tt-demo-area.hover-mode .demo-trigger:hover #demoArrow { opacity: 1 !important; visibility: visible !important; transition: opacity 200ms ease !important; }
+    .tt-toggle-wrap { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; cursor: pointer; }
+    .tt-toggle-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); transition: color .2s; }
+    .tt-toggle { width: 40px; height: 22px; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 99px; cursor: pointer; position: relative; transition: background .2s, border-color .2s; flex-shrink: 0; }
+    .tt-toggle-thumb { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); transition: transform .2s, background .2s; }
+    .tt-toggle.on { background: var(--accent); border-color: var(--accent); }
+    .tt-toggle.on .tt-toggle-thumb { transform: translateX(18px); background: #fff; }
+    .tt-toggle.on + span, .tt-toggle-wrap:has(.tt-toggle.on) .tt-toggle-label { color: var(--accent); }
+    .demo-trigger { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-family: var(--font); font-weight: 700; font-size: 0.85rem; padding: 10px 20px; border-radius: 8px; cursor: default; position: relative; display: inline-block; }
+    #demoTooltip { position: absolute; white-space: nowrap; pointer-events: none; font-family: var(--font); font-size: 0.78rem; padding: 6px 12px; border-radius: 8px; z-index: 10; }
+    #demoArrow { position: absolute; width: 0; height: 0; }
+    .tt-text-input { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--font); font-size: 0.75rem; padding: 7px 10px; border-radius: 7px; outline: none; width: 100%; margin-bottom: 10px; }
+    .tt-text-input:focus { border-color: var(--accent); }
+    /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  </style>
+  <!-- Google AdSense -->
+</head>
+<body>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head"><a href="https://csstools.io/" class="sb-logo">CSS<span>Tools</span>.io</a></div>
+    <div class="sb-body">
+      <div class="sb-section-label">Outils</div>
+      <a href="../gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="../gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="../box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="../drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="../text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="../glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="../css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="../clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="../animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="../grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="../border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="../flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="../button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="../scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="../css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="../css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="../css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="../color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <a href="../css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions</span></a>
+      <a href="../cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">⌒</span><span>Cubic Bezier</span></a>
+      <a href="../css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊡</span><span>Motifs CSS</span></a>
+      <a href="../scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">↕</span><span>Barre de défilement</span></a>
+      <a href="../css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/about" class="sb-link" data-path="/about"><span class="sb-icon">ℹ</span><span>À propos</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+      <a href="https://csstools.io/privacy" class="sb-link" data-path="/privacy"><span class="sb-icon">🔒</span><span>Confidentialité</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation"><span class="hb"></span><span class="hb"></span><span class="hb"></span></button>
+  <div id="sbTopBar">
+    <a href="https://csstools.io/" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <main id="main-content">
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="section-label">Générateur d’infobulles CSS</h1>
+        <span class="sec-label">Direction</span>
+        <select class="ctrl-select" id="ttDir" onchange="updateTooltip()">
+          <option value="top">↑ Au-dessus</option>
+          <option value="bottom">↓ En dessous</option>
+          <option value="right">→ Droite</option>
+          <option value="left">← Gauche</option>
+        </select>
+        <span class="sec-label">Style</span>
+        <select class="ctrl-select" id="ttStyle" onchange="updateTooltip()">
+          <option value="dark">Sombre</option>
+          <option value="light">Clair</option>
+          <option value="accent">Dégradé d’accent</option>
+          <option value="glass">Glassmorphism</option>
+          <option value="minimal">Minimal</option>
+        </select>
+        <span class="sec-label">Texte de l'infobulle</span>
+        <input type="text" class="tt-text-input" id="ttText" value="This is a tooltip" maxlength="40" oninput="updateTooltip()">
+        <span class="sec-label">Distance par rapport au déclencheur</span>
+        <div class="prop-row">
+          <input type="range" min="4" max="20" value="10" id="ttGap" oninput="updateTooltip()">
+          <span class="control-val" id="ttGapVal">10px</span>
+        </div>
+        <span class="sec-label">Couleur d’arrière-plan</span>
+        <div class="prop-row" style="gap:10px;">
+          <input type="color" id="ttBgColor" value="#1c1c28" oninput="updateTooltip()" style="height:32px;flex:1;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:none;padding:0;">
+          <span class="control-val" id="ttBgColorVal">#1c1c28</span>
+        </div>
+
+        <span class="sec-label">Couleur du texte</span>
+        <div class="prop-row" style="gap:10px;">
+          <input type="color" id="ttTextColor" value="#f0f0ff" oninput="updateTooltip()" style="height:32px;flex:1;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:none;padding:0;">
+          <span class="control-val" id="ttTextColorVal">#f0f0ff</span>
+        </div>
+
+        <span class="sec-label">Préréglages</span>
+        <div class="presets-grid" id="ttPresets"></div>
+
+        <span class="sec-label">Aperçu au survol</span>
+        <label class="tt-toggle-wrap">
+          <span class="tt-toggle-label" id="ttModeLabel">Désactivé</span>
+          <div class="tt-toggle" id="ttModeBtn" onclick="toggleTtMode()">
+            <div class="tt-toggle-thumb"></div>
+          </div>
+        </label>
+        <p style="font-size:0.65rem;color:var(--muted);margin-top:6px;line-height:1.5;">Activez pour tester le vrai comportement au survol. Désactivez pour afficher toujours l'infobulle pendant la conception.</p>
+      </aside>
+      <div class="main-area">
+        <div class="tt-demo-area">
+          <div class="demo-trigger" id="demoTrigger">
+            Cible du survol
+            <div id="demoTooltip"></div>
+            <div id="demoArrow"></div>
+          </div>
+        </div>
+        <div class="code-output">
+          <div class="code-header">
+            <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">CSS généré</span>
+            <button class="copy-btn" id="copyBtn" onclick="copyTt()">Copier le code</button>
+          </div>
+          <div class="code-block" id="ttCode"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TRANS_INFO_START -->
+  <div class="info-section">
+    <div class="info-inner">
+      <h2>Infobulles CSS — Référence complète</h2>
+      <p>Une infobulle CSS est une petite étiquette d’information qui apparaît près d’un élément d’interface lorsque l’utilisateur le survole ou lui donne le focus au clavier. Contrairement aux bibliothèques d’infobulles en JavaScript, les infobulles en CSS pur n’exigent aucune dépendance, alourdissent très peu la page et n’ont aucun coût d’exécution JavaScript. Elles conviennent aux étiquettes et aux indications complémentaires — un texte court expliquant ce que fait un bouton ou une icône. Pour un contenu plus riche (plusieurs phrases, liens, éléments interactifs), un popover géré en JavaScript est le bon choix.</p>
+
+      <h3>La technique de base pour masquer et afficher</h3>
+      <p>La difficulté fondamentale de la visibilité des infobulles est que <code>display: none</code> ne peut pas faire l'objet d'une transition. Les éléments en display:none sont retirés instantanément de l'arbre de rendu : il n'existe pas d'état « à mi-chemin entre none et block » que le navigateur puisse interpoler. La solution consiste à combiner <code>opacity</code> et <code>visibility</code>. L'opacité passe en douceur de 0 à 1. La visibilité distingue l'état masqué (non interactif, invisible mais toujours dans la mise en page) de l'état visible et, point crucial, elle accepte un délai de transition : cela permet de ne rendre l'élément non interactif qu'une fois le fondu de disparition terminé.</p>
+
+      <p>Le principe est le suivant : à l'état de base, définissez <code>opacity: 0; visibility: hidden</code> avec une transition qui fait varier l'opacité sur 200ms et retarde le changement de visibilité de ces mêmes 200ms, afin que l'élément ne devienne pas non interactif au milieu de l'animation. À l'état hover/focus, définissez <code>opacity: 1; visibility: visible</code> avec la même transition d'opacité mais sans délai sur la visibilité, pour que l'élément devienne interactif dès son apparition. On obtient ainsi un fondu fluide à l'affichage comme au masquage, avec un élément toujours correctement interactif ou non interactif.</p>
+
+      <h3>Positionner l'infobulle</h3>
+      <p>L'élément déclencheur a besoin de <code>position: relative</code> pour que l'infobulle en position absolue soit contenue dans son système de coordonnées. L'infobulle elle-même, qu'il s'agisse d'un pseudo-élément ou d'un span enfant, utilise <code>position: absolute</code> pour se placer par rapport au déclencheur. Pour une infobulle au-dessus du déclencheur, <code>bottom: calc(100% + 10px)</code> la place 10px au-dessus de son bord supérieur. Pour en dessous, <code>top: calc(100% + 10px)</code>. Pour à droite, <code>left: calc(100% + 10px)</code>. Pour à gauche, <code>right: calc(100% + 10px)</code>. La valeur d'écart (10px dans ces exemples) contrôle l'espace entre l'infobulle et le déclencheur.</p>
+
+      <p>Le centrage dépend de la direction. Une infobulle au-dessus ou en dessous du déclencheur est centrée horizontalement avec <code>left: 50%; transform: translateX(-50%)</code>. Une infobulle à gauche ou à droite du déclencheur est centrée verticalement avec <code>top: 50%; transform: translateY(-50%)</code>. Le centrage par transformation est nécessaire car on ne peut pas utiliser <code>margin: auto</code> sur des éléments en position absolue avec des décalages directionnels explicites.</p>
+
+      <h3>L'effet d'entrée par glissement</h3>
+      <p>Ajouter un léger glissement directionnel à l’apparition de l’infobulle la rend plus réactive et plus soignée. La technique consiste à donner à l’infobulle un petit décalage dans la valeur de transform à l’état masqué — par exemple <code>transform: translateX(-50%) translateY(4px)</code> pour une infobulle apparaissant au-dessus du déclencheur — puis à la faire passer à <code>translateX(-50%) translateY(0)</code> à l’état visible. L’infobulle semble glisser de 4px vers le haut jusqu’à sa position en apparaissant en fondu. La direction du glissement doit correspondre à la position de l’infobulle : vers le haut pour les infobulles au-dessus, vers le bas pour celles en dessous, et latérale pour celles de gauche ou de droite. Gardez la distance faible — 4-6px suffisent pour un effet réactif sans distraire.</p>
+
+      <h3>Lire l'attribut data pour le texte de l'infobulle</h3>
+      <p>L'implémentation d'infobulle la plus facile à maintenir utilise le CSS pour lire le contenu de l'infobulle directement dans un attribut HTML, via la déclaration <code>content: attr(data-tooltip)</code> sur le pseudo-élément. Il suffit alors de définir <code>data-tooltip="Your hint text"</code> sur l'élément déclencheur dans le HTML, et une seule règle CSS fournit l'infobulle pour chaque élément portant cet attribut, sans CSS distinct par élément. La valeur de l'attribut apparaît comme contenu texte dans le pseudo-élément. La limite est que <code>attr()</code> ne peut être utilisé que dans la propriété <code>content</code> : cela ne fonctionne donc qu'avec des infobulles en texte seul. Pour des infobulles contenant du HTML (texte mis en forme, icônes, liens), il vous faut un élément enfant visible plutôt qu'un pseudo-élément.</p>
+
+      <h3>Ajouter un délai d’affichage</h3>
+      <p>Les infobulles qui apparaissent instantanément au survol peuvent être gênantes : chaque fois que l'utilisateur déplace la souris dans l'interface, des infobulles clignotent sur chaque élément survolé. Ajouter un délai de 300 à 500ms avant l'affichage évite cela : l'infobulle n'apparaît que si l'utilisateur s'arrête réellement sur un élément. Le délai s'implémente en ajoutant un délai correspondant aux transitions d'opacité et de visibilité dans le sens masqué vers visible. Point crucial : le sens du masquage ne doit avoir aucun délai, car les infobulles doivent disparaître immédiatement quand l'utilisateur s'éloigne. Ce délai asymétrique (affichage différé, masquage instantané) est la bonne valeur par défaut dans la plupart des contextes d'interface.</p>
+
+      <h3>Accessibilité au clavier</h3>
+      <p>Une infobulle visible uniquement au survol est inaccessible aux utilisateurs du clavier. La solution consiste à ajouter <code>:focus-within</code> ou <code>:focus-visible</code> à côté de <code>:hover</code> dans chaque sélecteur qui affiche l’infobulle. <code>:focus-visible</code> est préférable, car il n’affiche l’infobulle que lorsque l’élément reçoit le focus au clavier (navigation par tabulation), pas le focus à la souris — ce qui évite que l’infobulle apparaisse quand un utilisateur clique sur le déclencheur avec la souris, un cas où elle est généralement redondante. Les utilisateurs de lecteurs d’écran profitent du texte de l’infobulle s’il est exposé comme description accessible via <code>aria-describedby</code> pointant vers l’ID de l’infobulle, et l’infobulle elle-même doit avoir <code>role="tooltip"</code>.</p>
+
+      <h3>Problèmes de débordement et de z-index</h3>
+      <p>Le bug d'infobulle le plus courant est celui d'une infobulle coupée par un élément parent avec <code>overflow: hidden</code>. Un élément en position absolue est contraint par l'ancêtre le plus proche dont la position n'est pas static, et reste dans les limites de débordement de cet ancêtre. Si un ancêtre situé entre le déclencheur et la racine du document a <code>overflow: hidden</code>, l'infobulle sera coupée au bord de cet ancêtre. Les solutions sont les suivantes : retirer l'overflow:hidden de l'ancêtre s'il n'est pas nécessaire à la mise en page, déplacer l'infobulle en dehors de l'ancêtre problématique par repositionnement en JavaScript, ou utiliser une bibliothèque d'infobulles JavaScript qui ajoute les éléments d'infobulle au body du document, en dehors de la hiérarchie DOM.</p>
+
+      <p>Les conflits de z-index sont l'autre problème courant. Les infobulles ont besoin d'un z-index suffisamment élevé pour apparaître au-dessus de tout autre contenu. La difficulté est que z-index ne fonctionne qu'au sein d'un même contexte d'empilement. Si le déclencheur se trouve dans un élément qui crée un nouveau contexte d'empilement (via <code>transform</code>, <code>filter</code>, <code>will-change</code>, <code>isolation: isolate</code> ou équivalent), le z-index de l'infobulle est limité à ce contexte et peut encore apparaître derrière des éléments d'autres contextes d'empilement. C'est un autre cas où le positionnement par JavaScript (ajout au body) règle définitivement le problème.</p>
+
+      <h3>Infobulle ou popover : lequel choisir ?</h3>
+      <p>Les infobulles conviennent aux textes complémentaires courts qui reformulent ou précisent la fonction d'un élément d'interface : « Copier dans le presse-papiers », « Supprimer l'élément », « Basculer le mode sombre ». Elles ne conviennent pas aux informations essentielles (les utilisateurs sans souris risquent de les manquer), au contenu interactif (les liens et boutons placés dans une infobulle sont inaccessibles) ni aux longues explications (qui devraient figurer dans le texte ou dans un panneau d'aide). Lorsque le contenu est plus riche qu'une courte phrase, ou lorsqu'il doit rester visible après que l'utilisateur a déplacé la souris, le popover est le motif approprié. L'attribut HTML <code>popover</code> (désormais pris en charge nativement par tous les navigateurs modernes) offre un moyen déclaratif de créer des popovers sans JavaScript pour le comportement d'affichage et de masquage.</p>
+
+      <div class="faq-list">
+        <details class="faq-item"><summary>Pourquoi utiliser opacity et visibility plutôt que display:none ?</summary><div class="faq-body"><p><code>display: none</code> retire immédiatement l'élément de l'arbre de rendu et ne peut pas être animé par transition. <code>opacity: 0</code> rend l'élément invisible mais le conserve dans la mise en page, et la transition est fluide. <code>visibility: hidden</code> rend l'élément non interactif (les événements de pointeur ne se déclenchent pas dessus) tout en le conservant dans la mise en page. Ensemble, ils produisent le même état final que display:none, mais avec la possibilité d'animer l'apparition et la disparition.</p></div></details>
+        <details class="faq-item"><summary>Comment rendre dynamique le texte de l’infobulle ?</summary><div class="faq-body"><p>Utilisez <code>content: attr(data-tooltip)</code> dans le CSS de votre pseudo-élément et ajoutez <code>data-tooltip="Your text here"</code> à chaque élément déclencheur dans le HTML. La valeur de l'attribut est lue au moment du rendu et affichée comme contenu de l'infobulle. Vous pouvez modifier le texte de l'infobulle en changeant la valeur de l'attribut data via JavaScript, sans toucher à votre CSS.</p></div></details>
+        <details class="faq-item"><summary>Les infobulles CSS fonctionnent-elles sur les appareils mobiles tactiles ?</summary><div class="faq-body"><p>Pas de façon fiable. Les appareils tactiles n'ont pas d'état de survol : un toucher déclenche un clic simulé, pas un survol. De nombreux navigateurs mobiles affichent brièvement l'état de survol au premier toucher, puis passent au clic, mais le comportement varie selon les navigateurs et les versions. Pour des infobulles adaptées au tactile, utilisez une approche d'ouverture au toucher avec JavaScript, ou l'attribut natif <code>popover</code>, conçu pour fonctionner aussi bien à la souris qu'au toucher.</p></div></details>
+        <details class="faq-item"><summary>Mon infobulle est coupée par un parent en overflow:hidden. Comment corriger cela ?</summary><div class="faq-body"><p>La solution 100 % CSS la plus propre consiste à retirer <code>overflow: hidden</code> de l'ancêtre s'il n'est pas nécessaire. Si le débordement est indispensable à la mise en page (découpage du contenu, masquage des barres de défilement), vous devez déplacer l'infobulle en dehors de la zone de débordement. Cela nécessite généralement du JavaScript pour positionner l'infobulle : on l'ajoute au body du document et on calcule sa position par rapport au déclencheur avec <code>getBoundingClientRect()</code>.</p></div></details>
+        <details class="faq-item"><summary>De quels attributs ARIA une infobulle a-t-elle besoin ?</summary><div class="faq-body"><p>L'élément infobulle doit avoir <code>role="tooltip"</code> et un <code>id</code>. L'élément déclencheur doit avoir <code>aria-describedby</code> pointant vers l'id de l'infobulle. Cela permet aux lecteurs d'écran d'annoncer le texte de l'infobulle comme description complémentaire lorsque le déclencheur reçoit le focus. Sans cela, les utilisateurs de lecteurs d'écran n'entendent que le libellé du déclencheur et n'ont aucun accès au contenu de l'infobulle.</p></div></details>
+        <details class="faq-item"><summary>Comment ajouter un délai avant l’apparition de l’infobulle ?</summary><div class="faq-body"><p>Ajoutez une valeur de <code>transition-delay</code> correspondante aux transitions d’opacité et de visibilité, uniquement dans le sens masqué vers visible. Utilisez 300-500ms pour l’affichage, et aucun délai (ou 0ms) pour le masquage. Ce délai asymétrique évite que les infobulles clignotent quand le curseur traverse l’interface, tout en les masquant immédiatement quand le curseur les quitte.</p></div></details>
+      </div>
+    </div>
+  </div>
+  <!-- TRANS_INFO_END -->
+
+  <div class="last-updated-badge">Outil mis à jour le : <time datetime="2026-08-21">août 2026</time></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="f-logo">CSSTools.io</div><p>Outils CSS en ligne pour développeurs et designers.</p></div>
+      <div class="footer-col"><h4>Outils</h4><ul class="footer-links">
+        <li><a href="../gradient/gradient.html"><span class="tool-icon">◈</span><span>Dégradé</span></a></li>
+        <li><a href="../gradient-border/gradient-border.html"><span class="tool-icon">▥</span><span>Bordure dégradée</span></a></li>
+        <li><a href="../box-shadow/box-shadow.html"><span class="tool-icon">▣</span><span>Box Shadow</span></a></li>
+        <li><a href="../drop-shadow/drop-shadow.html"><span class="tool-icon">◑</span><span>Drop Shadow</span></a></li>
+        <li><a href="../glassmorphism/glassmorphism.html"><span class="tool-icon">◻</span><span>Glassmorphism</span></a></li>
+        <li><a href="../text-shadow/text-shadow.html"><span class="tool-icon">T</span><span>Text Shadow</span></a></li>
+        <li><a href="../css-filter/css-filter.html"><span class="tool-icon">◐</span><span>Filtres CSS</span></a></li>
+        <li><a href="../clip-path/clip-path.html"><span class="tool-icon">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="../animations/animations.html"><span class="tool-icon">▶</span><span>Animations</span></a></li>
+          <li><a href="../grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ressources</h4><ul class="footer-links">
+        <li><a href="https://csstools.io/gradient-collection">🎨 Collection de dégradés</a></li>
+        <li><a href="https://csstools.io/blog">📝 Blog</a></li>
+        <li><a href="https://csstools.io/privacy">🔒 Confidentialité</a></li>
+        <li><a href="https://csstools.io/sitemap.xml">🗺 Plan du site</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io</span>
+      <div class="footer-legal"><a href="https://csstools.io/about">À propos</a><a href="https://csstools.io/contact">Contact</a><a href="https://csstools.io/terms">Conditions d'utilisation</a><a href="https://csstools.io/privacy">Politique de confidentialité</a><a href="https://csstools.io/sitemap.xml">Plan du site</a></div>
+    </div>
+  </footer>
+
+
+  <script>
+
+  var TT_PRESETS = [
+    {name:'Sombre haut',    dir:'top',    style:'dark',    gap:10},
+    {name:'Sombre bas', dir:'bottom', style:'dark',    gap:10},
+    {name:'Sombre droite',  dir:'right',  style:'dark',    gap:10},
+    {name:'Sombre gauche',   dir:'left',   style:'dark',    gap:10},
+    {name:'Accent haut',  dir:'top',    style:'accent',  gap:10},
+    {name:'Verre haut',   dir:'top',    style:'glass',   gap:10},
+    {name:'Clair haut',   dir:'top',    style:'light',   gap:8},
+    {name:'Minimal R',   dir:'right',  style:'minimal', gap:8},
+    {name:'Accent bas',  dir:'bottom', style:'accent',  gap:10},
+    {name:'Verre droite', dir:'right',  style:'glass',   gap:10},
+  ];
+
+  function renderTtPresets() {
+    var grid = document.getElementById('ttPresets');
+    grid.innerHTML = TT_PRESETS.map(function(p, i) {
+      return '<button class="preset-btn" onclick="applyTtPreset(' + i + ')">' + p.name + '</button>';
+    }).join('');
+  }
+
+  function applyTtPreset(i) {
+    var p = TT_PRESETS[i];
+    document.getElementById('ttDir').value   = p.dir;
+    document.getElementById('ttStyle').value = p.style;
+    document.getElementById('ttGap').value   = String(p.gap);
+    // Reset colors to style defaults
+    var bgMap = {dark:'#1c1c28', light:'#ffffff', accent:'#7c6fff', glass:'#1c1c28', minimal:'#0a0a0f'};
+    var txMap = {dark:'#f0f0ff', light:'#1a1a2e', accent:'#ffffff', glass:'#f0f0ff', minimal:'#a8b8ff'};
+    document.getElementById('ttBgColor').value   = bgMap[p.style] || '#1c1c28';
+    document.getElementById('ttTextColor').value = txMap[p.style] || '#f0f0ff';
+    updateTooltip();
+  }
+
+  function updateTooltip() {
+    var dir   = document.getElementById('ttDir').value;
+    var style = document.getElementById('ttStyle').value;
+    var text  = document.getElementById('ttText').value || 'Tooltip';
+    var gap   = parseInt(document.getElementById('ttGap').value);
+    document.getElementById('ttGapVal').textContent = gap + 'px';
+
+    var tt = document.getElementById('demoTooltip');
+    var ar = document.getElementById('demoArrow');
+    tt.textContent = text;
+
+    // Reset
+    tt.style.cssText = 'position:absolute;white-space:nowrap;pointer-events:none;font-family:var(--font);font-size:0.78rem;padding:6px 12px;border-radius:8px;z-index:10;';
+    ar.style.cssText = 'position:absolute;width:0;height:0;';
+
+    var customBg   = document.getElementById('ttBgColor').value;
+    var customText = document.getElementById('ttTextColor').value;
+    document.getElementById('ttBgColorVal').textContent   = customBg;
+    document.getElementById('ttTextColorVal').textContent = customText;
+
+    var bg = customBg, color = customText, border = '1px solid #2a2a3d', shadow = '', arColor = customBg;
+    if (style === 'light')   { border='1px solid #d8d8e4'; shadow='0 4px 12px rgba(0,0,0,0.12)'; }
+    if (style === 'accent')  { bg=''; color=customText; border='none'; shadow='0 4px 14px rgba(124,111,255,0.4)'; arColor='#ff6fb0'; tt.style.background='linear-gradient(135deg,#7c6fff,#ff6fb0)'; tt.style.fontWeight='600'; }
+    if (style === 'glass')   { bg=customBg.replace(/^#/, ''); var rr=parseInt(bg.slice(0,2),16),gg=parseInt(bg.slice(2,4),16),bb2=parseInt(bg.slice(4,6),16); bg='rgba('+rr+','+gg+','+bb2+',0.75)'; border='1px solid rgba(124,111,255,0.2)'; shadow='0 8px 32px rgba(0,0,0,0.3)'; arColor=bg; tt.style.backdropFilter='blur(12px)'; tt.style.webkitBackdropFilter='blur(12px)'; }
+    if (style === 'minimal') { border='1px solid #2a2a3d'; }
+
+    if (bg && style !== 'accent') tt.style.background = bg;
+    tt.style.color = color;
+    tt.style.border = border;
+    if (shadow) tt.style.boxShadow = shadow;
+
+    if (dir === 'top') {
+      tt.style.bottom = 'calc(100% + ' + gap + 'px)'; tt.style.left = '50%'; tt.style.transform = 'translateX(-50%)';
+      ar.style.bottom = 'calc(100% + ' + (gap - 6) + 'px)'; ar.style.left = '50%'; ar.style.transform = 'translateX(-50%)';
+      ar.style.borderLeft = '6px solid transparent'; ar.style.borderRight = '6px solid transparent';
+      ar.style.borderTop = '8px solid ' + arColor;
+    } else if (dir === 'bottom') {
+      tt.style.top = 'calc(100% + ' + gap + 'px)'; tt.style.left = '50%'; tt.style.transform = 'translateX(-50%)';
+      ar.style.top = 'calc(100% + ' + (gap - 6) + 'px)'; ar.style.left = '50%'; ar.style.transform = 'translateX(-50%)';
+      ar.style.borderLeft = '6px solid transparent'; ar.style.borderRight = '6px solid transparent';
+      ar.style.borderBottom = '8px solid ' + arColor;
+    } else if (dir === 'right') {
+      tt.style.left = 'calc(100% + ' + gap + 'px)'; tt.style.top = '50%'; tt.style.transform = 'translateY(-50%)';
+      ar.style.left = 'calc(100% + ' + (gap - 6) + 'px)'; ar.style.top = '50%'; ar.style.transform = 'translateY(-50%)';
+      ar.style.borderTop = '6px solid transparent'; ar.style.borderBottom = '6px solid transparent';
+      ar.style.borderRight = '8px solid ' + arColor;
+    } else {
+      tt.style.right = 'calc(100% + ' + gap + 'px)'; tt.style.top = '50%'; tt.style.transform = 'translateY(-50%)';
+      ar.style.right = 'calc(100% + ' + (gap - 6) + 'px)'; ar.style.top = '50%'; ar.style.transform = 'translateY(-50%)';
+      ar.style.borderTop = '6px solid transparent'; ar.style.borderBottom = '6px solid transparent';
+      ar.style.borderLeft = '8px solid ' + arColor;
+    }
+
+    var bgCode = (style === 'accent') ? 'linear-gradient(135deg, #7c6fff, #ff6fb0)' : bg;
+    var hoverTX = (dir === 'top' || dir === 'bottom') ? 'translateX(-50%) translateY(0)' : 'translateY(-50%) translateX(0)';
+    var startTX = (dir === 'top') ? 'translateX(-50%) translateY(4px)' : (dir === 'bottom') ? 'translateX(-50%) translateY(-4px)' : (dir === 'right') ? 'translateY(-50%) translateX(-4px)' : 'translateY(-50%) translateX(4px)';
+
+    var posCSS = '';
+    if (dir === 'top')    posCSS = '  bottom: calc(100% + ' + gap + 'px);\n  left: 50%;\n  transform: ' + startTX + ';';
+    if (dir === 'bottom') posCSS = '  top: calc(100% + ' + gap + 'px);\n  left: 50%;\n  transform: ' + startTX + ';';
+    if (dir === 'right')  posCSS = '  left: calc(100% + ' + gap + 'px);\n  top: 50%;\n  transform: ' + startTX + ';';
+    if (dir === 'left')   posCSS = '  right: calc(100% + ' + gap + 'px);\n  top: 50%;\n  transform: ' + startTX + ';';
+
+    var arPosCSS = '';
+    if (dir === 'top')    arPosCSS = '  bottom: calc(100% + 2px);\n  left: 50%;\n  transform: translateX(-50%);\n  border-left: 6px solid transparent;\n  border-right: 6px solid transparent;\n  border-top: 8px solid ' + arColor + ';';
+    if (dir === 'bottom') arPosCSS = '  top: calc(100% + 2px);\n  left: 50%;\n  transform: translateX(-50%);\n  border-left: 6px solid transparent;\n  border-right: 6px solid transparent;\n  border-bottom: 8px solid ' + arColor + ';';
+    if (dir === 'right')  arPosCSS = '  left: calc(100% + 2px);\n  top: 50%;\n  transform: translateY(-50%);\n  border-top: 6px solid transparent;\n  border-bottom: 6px solid transparent;\n  border-right: 8px solid ' + arColor + ';';
+    if (dir === 'left')   arPosCSS = '  right: calc(100% + 2px);\n  top: 50%;\n  transform: translateY(-50%);\n  border-top: 6px solid transparent;\n  border-bottom: 6px solid transparent;\n  border-left: 8px solid ' + arColor + ';';
+
+    document.getElementById('ttCode').textContent =
+      '.trigger {\n  position: relative;\n  display: inline-block;\n}\n' +
+      '.trigger::before {\n  content: attr(data-tooltip);\n  position: absolute;\n' + posCSS + '\n  background: ' + bgCode + ';\n  color: ' + color + ';\n  font-size: 0.78rem;\n  padding: 6px 12px;\n  border-radius: 8px;\n  white-space: nowrap;\n  pointer-events: none;\n' +
+      (border !== 'none' ? '  border: ' + border + ';\n' : '') +
+      (shadow ? '  box-shadow: ' + shadow + ';\n' : '') +
+      '  opacity: 0;\n  visibility: hidden;\n  transition: opacity 200ms ease, transform 200ms ease, visibility 0ms linear 200ms;\n}\n' +
+      '.trigger::after {\n  content: \'\';\n  position: absolute;\n' + arPosCSS + '\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 200ms ease, visibility 0ms linear 200ms;\n}\n' +
+      '.trigger:hover::before,\n.trigger:focus-visible::before {\n  opacity: 1;\n  visibility: visible;\n  transform: ' + hoverTX + ';\n  transition: opacity 200ms ease, transform 200ms ease;\n}\n' +
+      '.trigger:hover::after,\n.trigger:focus-visible::after {\n  opacity: 1;\n  visibility: visible;\n  transition: opacity 200ms ease;\n}';
+  }
+
+  var ttHoverMode = false;
+
+  function toggleTtMode() {
+    ttHoverMode = !ttHoverMode;
+    var btn = document.getElementById('ttModeBtn');
+    var label = document.getElementById('ttModeLabel');
+    var area = document.querySelector('.tt-demo-area');
+    if (ttHoverMode) {
+      area.classList.add('hover-mode');
+      btn.classList.add('on');
+      label.textContent = 'On';
+    } else {
+      area.classList.remove('hover-mode');
+      btn.classList.remove('on');
+      label.textContent = 'Désactivé';
+    }
+  }
+
+  function copyTt() {
+    navigator.clipboard.writeText(document.getElementById('ttCode').textContent).then(function() {
+      var btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copié !'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copier le code'; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+
+  renderTtPresets();
+  updateTooltip();
+  </script>
+    <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

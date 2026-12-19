@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../" data-bureau="../../" data-page="experience">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ombres portées (box-shadow)</title>
+<meta name="description" content="Ombres portées (box-shadow) : Générateur de box-shadow CSS avec exemples : ombres internes, ombres sur un seul côté, bordures en ombre et lueurs. Réglez le décalage, le flou et l’étalement, puis copiez le CSS.">
+<script>
+window.POLICES=[["Calligraphie", "'Segoe Script','Brush Script MT',cursive"], ["Georgia", "Georgia,'Times New Roman',serif"], ["Segoe UI", "'Segoe UI',system-ui,sans-serif"], ["Cambria", "Cambria,Georgia,serif"], ["Palatino Linotype", "'Palatino Linotype',Palatino,serif"], ["Trebuchet MS", "'Trebuchet MS',sans-serif"], ["Garamond", "Garamond,'Times New Roman',serif"], ["Verdana", "Verdana,Geneva,sans-serif"], ["Consolas", "Consolas,'Courier New',monospace"]];
+(function(){var d=document.documentElement,t=null,p=null;try{t=localStorage.getItem('theme');p=localStorage.getItem('police')}catch(x){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';d.setAttribute('data-theme',t);
+for(var i=0;i<POLICES.length;i++)if(POLICES[i][0]===p)d.style.setProperty('--police',POLICES[i][1]);})();
+</script>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<!-- Nos fichiers APRÈS les externes : ils ont le dernier mot -->
+<link rel="stylesheet" href="../_site/site.css">
+<script src="../../11111111/_Bibliotheque_Sites/sites.js" defer></script>
+<script src="../_site/donnees.js" defer></script>
+<script src="../_site/site.js" defer></script>
+<script src="../_site/effets.js" defer></script>
+</head>
+<body>
+<nav class="social-menu" aria-label="Réseaux sociaux">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+<header class="toolbar">
+  <button id="btn-musique" type="button">♫ Musique</button>
+  <button id="btn-police" type="button">Aa Calligraphie</button>
+  <a id="btn-accueil" href="../index.html">⌂ Accueil</a>
+  <button id="btn-themes" type="button" aria-expanded="false" aria-controls="panneau-themes">◐ Thèmes</button>
+  <div id="panneau-themes" hidden></div>
+</header>
+<main id="contenu" data-disposition="pellicule">
+<section class="entete">
+  <h1>Ombres portées (box-shadow)</h1>
+  <p class="sous-titre">Ombres, lumière &amp; matières · 10 fichiers · 413,4 Ko</p>
+  <div class="trait-bezier" aria-hidden="true"><svg viewBox="0 0 560 48" width="560" height="48">
+    <path class="poignee" d="M10 40H190M550 8H370"/><circle class="ctrl" cx="190" cy="40" r="5"/><circle class="ctrl" cx="370" cy="8" r="5"/>
+    <path class="courbe" pathLength="1" d="M10 40C190 40 370 8 550 8"/>
+    <rect class="ancre" x="5" y="35" width="10" height="10"/><rect class="ancre" x="545" y="3" width="10" height="10"/></svg></div>
+</section>
+<section class="bloc fiche" aria-label="L’outil">
+  <figure class="capture-fiche media" id="m-capture"><button type="button" class="vignette capture" data-lb="../_site/captures/box-shadow.jpg" data-type="image" data-nom="Ombres portées (box-shadow) — capture" data-info="Ombres, lumière &amp; matières · 1280 × 800 px" data-couleurs="#191a2e,#15161f,#1a1a27" data-loupe="../_site/captures/box-shadow.jpg" aria-label="Agrandir la capture de Ombres portées (box-shadow)"><img src="../_site/miniatures/captures/box-shadow.webp" alt="Capture de l’outil « Ombres portées (box-shadow) »" width="384" height="240" decoding="async"></button><figcaption>Capture de l’outil à l’ouverture · 1280 × 800 px · cliquez pour agrandir (<kbd>L</kbd> : loupe)</figcaption></figure>
+  <div class="fiche-texte">
+    <p><a class="famille-puce" href="famille-ombres.html">💡 Ombres, lumière &amp; matières</a></p>
+    <p class="fiche-desc">Générateur de box-shadow CSS avec exemples : ombres internes, ombres sur un seul côté, bordures en ombre et lueurs. Réglez le décalage, le flou et l’étalement, puis copiez le CSS.</p>
+    <p class="fiche-conseil"><strong>Comment s’en servir ?</strong> Réglez décalage, flou, étalement et couleur, essayez l’ombre intérieure (inset), puis copiez le CSS.</p>
+    <p class="etat etat-ok">✔ S’ouvre en double-clic, sans Internet : 0 ressource bloquée, 0 erreur JavaScript (mesuré à l’ouverture).</p>
+    <p class="lancer"><a class="btn-lancer" href="../32_Scripts/box-shadow/box-shadow.html" target="_blank" rel="noopener"><span>▶ Lancer l’outil</span></a></p>
+    <p class="meta">Page d’entrée : <code>32_Scripts/box-shadow/box-shadow.html</code> (s’ouvre dans un nouvel onglet ; les liens de sa barre latérale mènent aux 35 autres outils) · 10 fichiers · 413,4 Ko</p>
+    
+  </div>
+</section>
+<nav class="voisins" aria-label="Outils voisins"><a href="drop-shadow.html">← Ombres découpées (drop-shadow)</a><a href="neon-text.html">Texte néon →</a></nav>
+<h2 class="titre-section">Sous le capot</h2>
+<section class="bloc fichiers" aria-label="Fichiers et code de l’outil">
+  <p>10 fichiers · 413,4 Ko — 6 police · 3 code · 1 image. L’outil tient dans une seule page : son balisage, sa feuille de style et son script sont écrits dedans ;
+  à côté, l’icône d’onglet, les polices DM Mono et Syne (<code>fonts/</code>, <code>fonts.css</code>) et la cloche des nouveautés (<code>notifications.js</code>). Aperçu coloré, lignes très longues coupées.</p>
+  <details class="code" open><summary>‹/› box-shadow.html <small>(balisage de l’outil (début du &lt;main&gt;) · 705 lignes)</small></summary><pre class="code-apercu"><code><span class="k-bal">&lt;main</span> <span class="k-att">id</span>=<span class="k-chn">&quot;main-content&quot;</span><span class="k-bal">&gt;</span>
+      <span class="k-bal">&lt;aside</span> <span class="k-att">class</span>=<span class="k-chn">&quot;sidebar&quot;</span> <span class="k-att">aria-label</span>=<span class="k-chn">&quot;Contrôles du Box Shadow&quot;</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;h1</span> <span class="k-att">class</span>=<span class="k-chn">&quot;section-label&quot;</span> <span class="k-att">style</span>=<span class="k-chn">&quot;font-size: 0.8rem; color: var(--text); margin-top: 0;&quot;</span><span class="k-bal">&gt;</span>Générateur de box-shadow CSS<span class="k-bal">&lt;/h1</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;section-label&quot;</span><span class="k-bal">&gt;</span>Couches d<span class="k-chn">&#x27;ombre&lt;/div&gt;
+          &lt;div class=&quot;shadow-layers&quot; id=&quot;shadowLayers&quot;&gt;&lt;/div&gt;
+          &lt;button class=&quot;add-layer-btn&quot; onclick=&quot;addLayer()&quot; style=&quot;margin-top: 8px&quot;&gt;+ Ajouter une couche&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;section-label&quot;&gt;Réglages des calques&lt;/div&gt;
+          &lt;div class=&quot;control-group&quot;&gt;
+            &lt;div class=&quot;control-row&quot;&gt;
+              &lt;span class=&quot;control-name&quot;&gt;Décalage X&lt;/span&gt; &lt;input type=&quot;range&quot; min=&quot;-60&quot; max=&quot;60&quot; value=&quot;0&quot; id=&quot;shadowX&quot; oninput=&quot;updateShadow()&quot;&gt; &lt;sp …
+            &lt;/div&gt;
+            &lt;div class=&quot;control-row&quot;&gt;
+              &lt;span class=&quot;control-name&quot;&gt;Décalage Y&lt;/span&gt; &lt;input type=&quot;range&quot; min=&quot;-60&quot; max=&quot;60&quot; value=&quot;10&quot; id=&quot;shadowY&quot; oninput=&quot;updateShadow()&quot;&gt; &lt;s …
+            &lt;/div&gt;
+            &lt;div class=&quot;control-row&quot;&gt;
+              &lt;span class=&quot;control-name&quot;&gt;Flou&lt;/span&gt; &lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;30&quot; id=&quot;shadowBlur&quot; oninput=&quot;updateShadow()&quot;&gt; &lt;span  …
+            &lt;/div&gt;
+            &lt;div class=&quot;control-row&quot;&gt;
+              &lt;span class=&quot;control-name&quot;&gt;Étalement&lt;/span&gt; &lt;input type=&quot;range&quot; min=&quot;-30&quot; max=&quot;30&quot; value=&quot;0&quot; id=&quot;shadowSpread&quot; oninput=&quot;updateShadow()&quot;&gt; …
+            &lt;/div&gt;
+            &lt;div class=&quot;control-row&quot;&gt;
+              &lt;span class=&quot;control-name&quot;&gt;Opacité&lt;/span&gt; &lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;30&quot; id=&quot;shadowOpacity&quot; oninput=&quot;updateShadow()&quot;&gt;  …
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;div class=&quot;section-label&quot; style=&quot;margin-bottom: 8px&quot;&gt;Couleur de l&#x27;</span>ombre<span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+              <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;color-row&quot;</span><span class="k-bal">&gt;</span>
+                <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;color-swatch&quot;</span><span class="k-bal">&gt;</span>
+                  <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;swatch-fill&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;shadowColorFill&quot;</span> <span class="k-att">style</span>=<span class="k-chn">&quot;background: #000000&quot;</span><span class="k-bal">&gt;</span><span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+                  <span class="k-bal">&lt;input</span> <span class="k-att">type</span>=<span class="k-chn">&quot;color&quot;</span> <span class="k-att">value</span>=<span class="k-chn">&quot;#000000&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;shadowColorPicker&quot;</span> <span class="k-att">oninput</span>=<span class="k-chn">&quot;onShadowColorPick(this.value)&quot;</span><span class="k-bal">&gt;</span>
+                <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+                <span class="k-bal">&lt;input</span> <span class="k-att">class</span>=<span class="k-chn">&quot;color-hex&quot;</span> <span class="k-att">type</span>=<span class="k-chn">&quot;text&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;shadowColorHex&quot;</span> <span class="k-att">value</span>=<span class="k-chn">&quot;#000000&quot;</span> <span class="k-att">maxlength</span>=<span class="k-chn">&quot;7&quot;</span> <span class="k-att">oninput</span>=<span class="k-chn">&quot;onShadowColorHex(this.value)&quot;</span><span class="k-bal">&gt;</span>
+              <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;toggle-row&quot;</span><span class="k-bal">&gt;</span>
+              <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;toggle-label&quot;</span><span class="k-bal">&gt;</span>Ombre intérieure<span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+              <span class="k-bal">&lt;label</span> <span class="k-att">class</span>=<span class="k-chn">&quot;toggle&quot;</span><span class="k-bal">&gt;</span>
+                <span class="k-bal">&lt;input</span> <span class="k-att">type</span>=<span class="k-chn">&quot;checkbox&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;shadowInset&quot;</span> <span class="k-att">onchange</span>=<span class="k-chn">&quot;updateShadow()&quot;</span><span class="k-bal">&gt;</span>
+                <span class="k-bal">&lt;span</span> <span class="k-att">class</span>=<span class="k-chn">&quot;toggle-slider&quot;</span><span class="k-bal">&gt;</span><span class="k-bal">&lt;/span</span><span class="k-bal">&gt;</span>
+              <span class="k-bal">&lt;/label</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;section-label&quot;</span><span class="k-bal">&gt;</span>Couleur de la carte<span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;color-row&quot;</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;color-swatch&quot;</span><span class="k-bal">&gt;</span>
+              <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;swatch-fill&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;cardColorFill&quot;</span> <span class="k-att">style</span>=<span class="k-chn">&quot;background: #ffffff&quot;</span><span class="k-bal">&gt;</span><span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+              <span class="k-bal">&lt;input</span> <span class="k-att">type</span>=<span class="k-chn">&quot;color&quot;</span> <span class="k-att">value</span>=<span class="k-chn">&quot;#ffffff&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;cardColorPicker&quot;</span> <span class="k-att">oninput</span>=<span class="k-chn">&quot;onCardColor(this.value)&quot;</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+            <span class="k-bal">&lt;input</span> <span class="k-att">class</span>=<span class="k-chn">&quot;color-hex&quot;</span> <span class="k-att">type</span>=<span class="k-chn">&quot;text&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;cardColorHex&quot;</span> <span class="k-att">value</span>=<span class="k-chn">&quot;#ffffff&quot;</span> <span class="k-att">maxlength</span>=<span class="k-chn">&quot;7&quot;</span> <span class="k-att">oninput</span>=<span class="k-chn">&quot;onCardColorHex(this.value)&quot;</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;div</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;section-label&quot;</span><span class="k-bal">&gt;</span>Préréglages<span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+          <span class="k-bal">&lt;div</span> <span class="k-att">class</span>=<span class="k-chn">&quot;presets-grid&quot;</span> <span class="k-att">id</span>=<span class="k-chn">&quot;presetsGrid&quot;</span><span class="k-bal">&gt;</span><span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+        <span class="k-bal">&lt;/div</span><span class="k-bal">&gt;</span>
+      <span class="k-bal">&lt;/aside</span><span class="k-bal">&gt;</span>
+… (645 lignes de plus)</code></pre></details><details class="code"><summary>‹/› box-shadow.html <small>(feuille de style en ligne (&lt;style&gt;) · 780 lignes)</small></summary><pre class="code-apercu"><code>      *,
+      *::before,
+      *::after {
+        <span class="k-att">box-sizing</span>: border-box;
+        <span class="k-att">margin</span>: <span class="k-nbr">0</span>;
+        <span class="k-att">padding</span>: <span class="k-nbr">0</span>;
+      }
+      :root {
+        <span class="k-att">--bg</span>: #0a0a0f;
+        <span class="k-att">--surface</span>: #13131a;
+        --surface2: #1c1c28;
+        <span class="k-att">--border</span>: #2a2a3d;
+        <span class="k-att">--text</span>: #f0f0ff;
+        <span class="k-att">--muted</span>: #7070a0;
+        <span class="k-att">--accent</span>: #7c6fff;
+        --accent2: #ff6fb0;
+        <span class="k-att">--font</span>: <span class="k-chn">&quot;Syne&quot;</span>, sans-serif;
+        <span class="k-att">--mono</span>: <span class="k-chn">&quot;DM Mono&quot;</span>, monospace;
+      }
+      
+    <span class="k-com">/* Light Theme */</span>
+    :root.light {
+      <span class="k-att">--bg</span>: #f5f5f8; <span class="k-att">--surface</span>: #ffffff; --surface2: #eeeef2;
+      <span class="k-att">--border</span>: #d8d8e4; <span class="k-att">--text</span>: #1a1a2e; <span class="k-att">--muted</span>: #6a6a8a;
+      <span class="k-att">--accent</span>: #6c5ce7; --accent2: #e84393;
+    }
+    :root.light header { <span class="k-att">background</span>: rgba(<span class="k-nbr">255</span>,<span class="k-nbr">255</span>,<span class="k-nbr">255</span>,<span class="k-nbr">0.88</span>); }
+
+    <span class="k-com">/* Theme Toggle */</span>
+    .theme-toggle { <span class="k-att">background</span>: var(--surface2); <span class="k-att">border</span>: <span class="k-nbr">1px</span> solid var(--border); <span class="k-att">color</span>: var(--text); <span class="k-att">width</span>: <span class="k-nbr">34px</span>; <span class="k-att">height</span>: <span class="k-nbr">34px</span>; <span class="k-att">border-radius</span>: <span class="k-nbr">8px</span>; c …
+    .theme-toggle:hover { <span class="k-att">border-color</span>: var(--accent); <span class="k-att">transform</span>: scale(<span class="k-nbr">1.05</span>); }
+    .theme-toggle .icon-sun { <span class="k-att">display</span>: none; }
+    .theme-toggle .icon-moon { <span class="k-att">display</span>: block; }
+    :root.light .theme-toggle .icon-sun { <span class="k-att">display</span>: block; }
+    :root.light .theme-toggle .icon-moon { <span class="k-att">display</span>: none; }
+    body {
+        <span class="k-att">background</span>: var(--bg);
+        <span class="k-att">color</span>: var(--text);
+        <span class="k-att">font-family</span>: var(--font);
+        <span class="k-att">min-height</span>: <span class="k-nbr">100vh</span>;
+… (740 lignes de plus)</code></pre></details><details class="code"><summary>‹/› box-shadow.html <small>(script de l’outil (&lt;script&gt; en ligne) · 190 lignes)</small></summary><pre class="code-apercu"><code>      <span class="k-mot">let</span> layers = [
+        { x: <span class="k-nbr">0</span>, y: <span class="k-nbr">10</span>, blur: <span class="k-nbr">30</span>, spread: <span class="k-nbr">0</span>, opacity: <span class="k-nbr">30</span>, color: <span class="k-chn">&quot;#000000&quot;</span>, inset: <span class="k-mot">false</span> },
+      ];
+      <span class="k-mot">let</span> activeLayer = <span class="k-nbr">0</span>, cardColor = <span class="k-chn">&quot;#ffffff&quot;</span>;
+      <span class="k-mot">function</span> hexToRgb(hex) {
+        <span class="k-mot">return</span> {
+          r: parseInt(hex.slice(<span class="k-nbr">1</span>, <span class="k-nbr">3</span>), <span class="k-nbr">16</span>),
+          g: parseInt(hex.slice(<span class="k-nbr">3</span>, <span class="k-nbr">5</span>), <span class="k-nbr">16</span>),
+          b: parseInt(hex.slice(<span class="k-nbr">5</span>, <span class="k-nbr">7</span>), <span class="k-nbr">16</span>),
+        };
+      }
+      <span class="k-mot">function</span> renderLayers() {
+        <span class="k-mot">const</span> c = document.getElementById(<span class="k-chn">&quot;shadowLayers&quot;</span>);
+        c.innerHTML = <span class="k-chn">&quot;&quot;</span>;
+        layers.forEach((l, i) =&gt; {
+          <span class="k-mot">const</span> div = document.createElement(<span class="k-chn">&quot;div&quot;</span>);
+          div.className = <span class="k-chn">&quot;shadow-layer&quot;</span> + (i === activeLayer ? <span class="k-chn">&quot; active&quot;</span> : <span class="k-chn">&quot;&quot;</span>);
+          div.innerHTML = `&lt;div <span class="k-mot">class</span>=<span class="k-chn">&quot;layer-dot&quot;</span> style=<span class="k-chn">&quot;background:${l.color};opacity:${l.opacity / 100 + 0.3}&quot;</span>&gt;&lt;/div&gt;&lt;span <span class="k-mot">class</span>=<span class="k-chn">&quot;layer-name&quot;</span>&gt;Layer  …
+          div.onclick = () =&gt; selectLayer(i);
+          c.appendChild(div);
+        });
+      }
+      <span class="k-mot">function</span> selectLayer(i) {
+        activeLayer = i;
+        <span class="k-mot">const</span> l = layers[i];
+        document.getElementById(<span class="k-chn">&quot;shadowX&quot;</span>).value = l.x;
+        document.getElementById(<span class="k-chn">&quot;shadowY&quot;</span>).value = l.y;
+        document.getElementById(<span class="k-chn">&quot;shadowBlur&quot;</span>).value = l.blur;
+        document.getElementById(<span class="k-chn">&quot;shadowSpread&quot;</span>).value = l.spread;
+        document.getElementById(<span class="k-chn">&quot;shadowOpacity&quot;</span>).value = l.opacity;
+        document.getElementById(<span class="k-chn">&quot;shadowInset&quot;</span>).checked = l.inset;
+        document.getElementById(<span class="k-chn">&quot;shadowXVal&quot;</span>).textContent = l.x + <span class="k-chn">&quot;px&quot;</span>;
+        document.getElementById(<span class="k-chn">&quot;shadowYVal&quot;</span>).textContent = l.y + <span class="k-chn">&quot;px&quot;</span>;
+        document.getElementById(<span class="k-chn">&quot;shadowBlurVal&quot;</span>).textContent = l.blur + <span class="k-chn">&quot;px&quot;</span>;
+        document.getElementById(<span class="k-chn">&quot;shadowSpreadVal&quot;</span>).textContent = l.spread + <span class="k-chn">&quot;px&quot;</span>;
+        document.getElementById(<span class="k-chn">&quot;shadowOpacityVal&quot;</span>).textContent = l.opacity + <span class="k-chn">&quot;%&quot;</span>;
+        document.getElementById(<span class="k-chn">&quot;shadowColorPicker&quot;</span>).value = l.color;
+        document.getElementById(<span class="k-chn">&quot;shadowColorHex&quot;</span>).value = l.color;
+        document.getElementById(<span class="k-chn">&quot;shadowColorFill&quot;</span>).style.background = l.color;
+        renderLayers();
+… (150 lignes de plus)</code></pre></details>
+  <details class="arbre"><summary>📂 Les 10 fichiers du dossier « 32_Scripts/box-shadow »</summary><ul class="arbre-liste"><li class="f-dossier"><span class="f-titre">📁 racine <small>(4 fichiers · 119,6 Ko)</small></span><ul><li><span class="f-nom">box-shadow.html</span><span class="f-type">code</span><span class="f-taille">96,3 Ko</span></li><li><span class="f-nom">favicon.svg</span><span class="f-type">image</span><span class="f-taille">557 o</span></li><li><span class="f-nom">fonts.css</span><span class="f-type">code</span><span class="f-taille">1,0 Ko</span></li><li><span class="f-nom">notifications.js</span><span class="f-type">code</span><span class="f-taille">21,8 Ko</span></li></ul></li><li class="f-dossier"><span class="f-titre">📁 fonts <small>(6 fichiers · 293,8 Ko)</small></span><ul><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_3fvj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,5 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_3mvj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,5 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_04uT6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,1 Ko</span></li><li><span class="f-nom">8vIS7w4qzmVxsWxjBZRjr0FKM_24vj6k.ttf</span><span class="f-type">police</span><span class="f-taille">51,6 Ko</span></li><li><span class="f-nom">aFTR7PB1QTsUX8KYvumzIYQ.ttf</span><span class="f-type">police</span><span class="f-taille">44,2 Ko</span></li><li><span class="f-nom">aFTU7PB1QTsUX8KYhh0.ttf</span><span class="f-type">police</span><span class="f-taille">43,7 Ko</span></li></ul></li></ul></details>
+</section>
+</main>
+</body>
+</html>
